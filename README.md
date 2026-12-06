@@ -1,9 +1,9 @@
 <div align="center">
   <a href="https://www.oneminutestack.com/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/oneminute-analyzer-dark.svg">
-      <source media="(prefers-color-scheme: light)" srcset="assets/oneminute-analyzer-light.svg">
-      <img src="assets/oneminute-analyzer-light.svg" alt="OneMinute Analyzer" width="420">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/One-Minute-Stack/OneMinute-Analyzer/master/assets/oneminute-analyzer-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/One-Minute-Stack/OneMinute-Analyzer/master/assets/oneminute-analyzer-light.svg">
+      <img src="https://raw.githubusercontent.com/One-Minute-Stack/OneMinute-Analyzer/master/assets/oneminute-analyzer-light.svg" alt="OneMinute Analyzer" width="420">
     </picture>
   </a>
 
@@ -14,9 +14,9 @@
   <p>
     <a href="https://www.npmjs.com/package/oneminute-analyzer"><img src="https://img.shields.io/npm/v/oneminute-analyzer?style=flat-square&amp;color=10b981" alt="npm version"></a>
     <a href="https://github.com/One-Minute-Stack/OneMinute-Analyzer/stargazers"><img src="https://img.shields.io/github/stars/One-Minute-Stack/OneMinute-Analyzer?style=flat-square&amp;color=10b981" alt="GitHub stars"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-10b981?style=flat-square" alt="MIT license"></a>
-    <a href="SETUP.md"><img src="https://img.shields.io/badge/Codex-supported-475569?style=flat-square" alt="Codex supported"></a>
-    <a href="SETUP.md"><img src="https://img.shields.io/badge/Claude_Code-supported-d97757?style=flat-square&amp;logo=claude&amp;logoColor=white" alt="Claude Code supported"></a>
+    <a href="https://github.com/One-Minute-Stack/OneMinute-Analyzer/blob/master/LICENSE"><img src="https://img.shields.io/badge/license-MIT-10b981?style=flat-square" alt="MIT license"></a>
+    <a href="https://github.com/One-Minute-Stack/OneMinute-Analyzer/blob/master/SETUP.md"><img src="https://img.shields.io/badge/Codex-supported-475569?style=flat-square" alt="Codex supported"></a>
+    <a href="https://github.com/One-Minute-Stack/OneMinute-Analyzer/blob/master/SETUP.md"><img src="https://img.shields.io/badge/Claude_Code-supported-d97757?style=flat-square&amp;logo=claude&amp;logoColor=white" alt="Claude Code supported"></a>
     <a href="#your-code-belongs-to-you"><img src="https://img.shields.io/badge/local--first-10b981?style=flat-square" alt="Local-first"></a>
   </p>
 
@@ -25,7 +25,7 @@
   <p>We built OneMinute Analyzer to solve both of these problems.</p>
 
   <p>
-    <a href="SETUP.md">Setup guide</a> ·
+    <a href="https://github.com/One-Minute-Stack/OneMinute-Analyzer/blob/master/SETUP.md">Setup guide</a> ·
     <a href="#one-project-two-kinds-of-intelligence">Features</a> ·
     <a href="https://www.oneminutestack.com/">Website</a>
   </p>
@@ -37,12 +37,12 @@ Open a terminal inside your project and run:
 npx oneminute-analyzer init
 ```
 
-> [!NOTE]
+> **Note**
 > **Already paying for Codex or Claude Code? That's all you need.**
 >
 > OneMinute Analyzer uses lightweight AI models and focused code context to keep token consumption low. No additional OneMinute Analyzer subscription required.
 
-![OneMinute Analyzer in action](assets/1.gif)
+![OneMinute Analyzer in action](https://raw.githubusercontent.com/One-Minute-Stack/OneMinute-Analyzer/master/assets/1.gif)
 
 ## Why did we build this?
 
@@ -107,7 +107,7 @@ OneMinute Analyzer uses the available project knowledge and relevant source code
 
 Whether you're an experienced engineer or someone learning programming while building with AI, the goal is the same: **understand what you're building.**
 
-![Ask OneMinute Analyzer about your code](assets/2.gif)
+![Ask OneMinute Analyzer about your code](https://raw.githubusercontent.com/One-Minute-Stack/OneMinute-Analyzer/master/assets/2.gif)
 
 ## How many tokens did it actually take to build your project?
 
@@ -121,7 +121,7 @@ Explore recorded input and output tokens, cached input, model usage, and develop
 
 You can even see how many tokens OneMinute Analyzer itself consumed, separately from your coding agents.
 
-![Project-level token consumption](assets/3.png)
+![Project-level token consumption](https://raw.githubusercontent.com/One-Minute-Stack/OneMinute-Analyzer/master/assets/3.png)
 
 Missing usage information is reported as unavailable rather than counted as zero.
 
@@ -155,7 +155,7 @@ Connect your supported AI account, approve the required agent integrations if pr
 
 You don't need to change your IDE or replace your favorite coding agent.
 
-Read the [setup guide](SETUP.md) for detailed installation instructions, supported agent versions, account connections, and troubleshooting.
+Read the [setup guide](https://github.com/One-Minute-Stack/OneMinute-Analyzer/blob/master/SETUP.md) for detailed installation instructions, supported agent versions, account connections, and troubleshooting.
 
 ## Your code belongs to you
 
@@ -181,6 +181,6 @@ If you believe in the same idea, give the repository a ⭐, try OneMinute Analyz
 
 ## License
 
-[MIT License](LICENSE). Third-party notices are included where applicable.
+[MIT License](https://github.com/One-Minute-Stack/OneMinute-Analyzer/blob/master/LICENSE). Third-party notices are included where applicable.
 
 Built with ❤️ by [OneMinute Stack](https://www.oneminutestack.com/).

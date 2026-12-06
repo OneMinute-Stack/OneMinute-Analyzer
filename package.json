@@ -1,6 +1,6 @@
 {
   "name": "oneminute-analyzer",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Understand what AI builds, explore code changes visually, and track your project's token consumption.",
   "type": "module",
   "bin": {
@@ -15,9 +15,8 @@
   "files": [
     "dist",
     "README.md",
-    "setup.readme",
+    "SETUP.md",
     "LICENSE",
-    "assets",
     "third-party/project-engine",
     ".agents/skills/oma-project-intelligence/SKILL.md"
   ],
@@ -58,5 +57,31 @@
     "tsx": "^4.20.0",
     "vite": "^6.4.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/One-Minute-Stack/OneMinute-Analyzer.git"
+  },
+  "keywords": [
+    "ai-agents",
+    "ai-coding",
+    "ast",
+    "claude-code",
+    "code-analysis",
+    "code-explainer",
+    "code-review",
+    "code-visualization",
+    "codex",
+    "developer-tools",
+    "knowledge-graph",
+    "mcp",
+    "open-source",
+    "skills",
+    "token-tracking",
+    "vibe-coding-assistant"
+  ],
+  "homepage": "https://www.oneminutestack.com/",
+  "bugs": {
+    "url": "https://github.com/One-Minute-Stack/OneMinute-Analyzer/issues"
+  }
 }
