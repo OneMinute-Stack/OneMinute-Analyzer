@@ -7,9 +7,9 @@
     </picture>
   </a>
 
-**AI writes your code. Now understand what it actually wrote.**
+  <p><strong>AI writes your code. Now understand what it actually wrote.</strong></p>
 
-A free, open-source developer tool for Codex and Claude Code.
+  <p>A free, open-source developer tool for Codex and Claude Code.</p>
 
   <p>
     <a href="https://www.npmjs.com/package/oneminute-analyzer"><img src="https://img.shields.io/npm/v/oneminute-analyzer?style=flat-square&amp;color=10b981" alt="npm version"></a>
@@ -17,12 +17,19 @@ A free, open-source developer tool for Codex and Claude Code.
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-10b981?style=flat-square" alt="MIT license"></a>
     <a href="SETUP.md"><img src="https://img.shields.io/badge/Codex-supported-475569?style=flat-square" alt="Codex supported"></a>
     <a href="SETUP.md"><img src="https://img.shields.io/badge/Claude_Code-supported-d97757?style=flat-square&amp;logo=claude&amp;logoColor=white" alt="Claude Code supported"></a>
-    <a href="#your-code-your-control"><img src="https://img.shields.io/badge/local--first-10b981?style=flat-square" alt="Local-first"></a>
+    <a href="#your-code-belongs-to-you"><img src="https://img.shields.io/badge/local--first-10b981?style=flat-square" alt="Local-first"></a>
   </p>
 
-Your AI agents understand your codebase while they're working on it. But what happens when you start a new conversation? And more importantly, how much do you actually understand about the code they're writing for you?
+  <p>Your AI agents understand your codebase while they're working on it. But what happens when you start a new conversation? And more importantly, how much do you actually understand about the code they're writing for you?</p>
 
-We built OneMinute Analyzer to solve both of these problems.
+  <p>We built OneMinute Analyzer to solve both of these problems.</p>
+
+  <p>
+    <a href="SETUP.md">Setup guide</a> ·
+    <a href="#one-project-two-kinds-of-intelligence">Features</a> ·
+    <a href="https://www.oneminutestack.com/">Website</a>
+  </p>
+</div>
 
 Open a terminal inside your project and run:
 
@@ -30,8 +37,10 @@ Open a terminal inside your project and run:
 npx oneminute-analyzer init
 ```
 
-> [!TIP]
-> **Already paying for Codex or Claude Code? That's all you need.** OneMinute Analyzer uses lightweight AI models and focused code context to keep token consumption low. No additional subscription required.
+> [!NOTE]
+> **Already paying for Codex or Claude Code? That's all you need.**
+>
+> OneMinute Analyzer uses lightweight AI models and focused code context to keep token consumption low. No additional OneMinute Analyzer subscription required.
 
 ![OneMinute Analyzer in action](assets/1.gif)
 
