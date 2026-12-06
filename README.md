@@ -68,11 +68,11 @@ It builds a relationship graph connecting your files, functions, classes, import
 
 But we don't stop there.
 
-OMA also maintains a persistent knowledge layer where AI agents can save what they've learned about your application, along with references to the actual source code.
+OneMinute Analyzer also maintains a persistent knowledge layer where AI agents can save what they've learned about your application, along with references to the actual source code.
 
 Let's say your agent understands how your application's payment system works today. That knowledge can be saved and retrieved by another agent tomorrow through MCP.
 
-And if the code supporting that knowledge changes, OMA can identify that it needs to be reviewed.
+And if the code supporting that knowledge changes, OneMinute Analyzer can identify that it needs to be reviewed.
 
 Your agents can search implementations, follow dependencies, retrieve relevant source code, and discover potentially affected parts of your application.
 
@@ -80,7 +80,7 @@ The graph stays updated as you work, without requiring AI inference to maintain 
 
 ### 2. Intelligence for you
 
-Every time you give your AI agent a coding request, OMA observes the code changes and associates them with that request when sufficient tracking evidence is available.
+Every time you give your AI agent a coding request, OneMinute Analyzer observes the code changes and associates them with that request when sufficient tracking evidence is available.
 
 Once the agent finishes, you can explore a visual explanation of what changed.
 
@@ -103,7 +103,7 @@ Or simply ask a question about your application's behavior:
 - Will this data disappear when I refresh the page?
 - How does this function actually work?
 
-OMA uses the available project knowledge and relevant source code to help answer your questions.
+OneMinute Analyzer uses the available project knowledge and relevant source code to help answer your questions.
 
 Whether you're an experienced engineer or someone learning programming while building with AI, the goal is the same: **understand what you're building.**
 
@@ -115,7 +115,7 @@ We were curious about this too.
 
 Coding agents usually provide usage information at different levels, but we wanted to understand how much AI consumption was associated with an individual project.
 
-So we built token observability directly into OMA.
+So we built token observability directly into OneMinute Analyzer.
 
 Explore recorded input and output tokens, cached input, model usage, and development activity over time.
 
@@ -163,9 +163,9 @@ OneMinute Analyzer is local-first.
 
 Code tracking, historical revisions, graph construction, project indexing, and local storage happen on your machine.
 
-When AI explanations are requested, or automatic explanations are enabled, relevant code context is sent to your connected AI provider. Your provider's existing usage limits still apply.
+When AI explanations are requested, or autOneMinute Analyzertic explanations are enabled, relevant code context is sent to your connected AI provider. Your provider's existing usage limits still apply.
 
-You can disable agent access to OMA's project intelligence without disabling code tracking.
+You can disable agent access to OneMinute Analyzer's project intelligence without disabling code tracking.
 
 Native structural analysis currently focuses on JavaScript and TypeScript.
 
@@ -177,7 +177,7 @@ We think developers should stop losing control over the software they're buildin
 
 OneMinute Analyzer is our attempt to make AI-assisted development a little more understandable, transparent, and enjoyable.
 
-If you believe in the same idea, give the repository a ⭐, try OMA in your own project, and tell us what we can improve.
+If you believe in the same idea, give the repository a ⭐, try OneMinute Analyzer in your own project, and tell us what we can improve.
 
 ## License
 
