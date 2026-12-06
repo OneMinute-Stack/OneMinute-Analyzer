@@ -1,4 +1,6 @@
 import {integrationAllowed,integrationAgent,type IntegrationAgent} from '../project-engine/integration-policy.js';
+import {realpathSync, readFileSync} from 'node:fs';
+import {packageFile} from '../runtime-paths.js';
 import { taskContext } from "../knowledge/task-context.js";
 import { withFeatureKnowledge } from "../knowledge/feature-service.js";
 import { contributionSchema } from "../knowledge/features.js";
@@ -36,6 +38,7 @@ const nodeArgs = {
   id: { type: "string", minLength: 1, maxLength: 1024 },
 };
 export const navigatorTools = [
+  {name: "oma_identity", description: "Verify this connection before requesting evidence. Returns canonical workspace identity without reading project evidence or initializing an index.", annotations, inputSchema: {type: "object" as const, properties: {}, additionalProperties: false}},
   {
     name: "oma_context",
     description:
@@ -148,7 +151,9 @@ export const navigatorTools = [
       additionalProperties: false,
     },
   })),
-];
+].map(tool => ({...tool, inputSchema: {...tool.inputSchema, properties: {...tool.inputSchema.properties,
+  expectedWorkspaceRoot: {type: "string", minLength: 1, maxLength: 4096, description: "Independently determined absolute workspace root. A mismatch rejects the request before project access."}
+}}}));
 const ajv = new Ajv();
 const validators = new Map(
   navigatorTools.map((t) => [t.name, ajv.compile(t.inputSchema)]),
@@ -179,11 +184,53 @@ export class NavigatorQueries {
     }
   >();
   private tail: Promise<unknown> = Promise.resolve();
-  constructor(readonly root: string, private readonly database?: string, private readonly agent:()=>IntegrationAgent|undefined=()=>undefined) {}
+  readonly project: {id:string; workspaceRoot:string; serverVersion:string; protocolVersion:number};
+  constructor(readonly root: string, private readonly database?: string, private readonly agent:()=>IntegrationAgent|undefined=()=>undefined) {
+    this.root = realpathSync(root);
+    this.project = {id: `workspace-v1:${hash(this.root)}`, workspaceRoot: this.root,
+      serverVersion: JSON.parse(readFileSync(packageFile('package.json'), 'utf8')).version, protocolVersion: 1};
+  }
+  private identified(response: ReturnType<typeof packet>, requested?: unknown) {
+    let data = {...JSON.parse(response.content[0].text), project: this.project};
+    const budget = typeof requested === 'number' && Number.isInteger(requested) && requested >= 1024 && requested <= 24000 ? requested : MAX_RESPONSE_BYTES;
+    while (size(data) > budget) {
+      let largest: unknown[] | undefined, bytes = 0;
+      const visit = (value: unknown) => { if (!value || typeof value !== 'object') return;
+        for (const [key, child] of Object.entries(value)) { if (key === 'project') continue;
+          if (Array.isArray(child) && child.length) { const length = JSON.stringify(child).length; if (length > bytes) {largest = child; bytes = length;} }
+          else if (child && typeof child === 'object') visit(child);
+        }
+      };
+      visit(data);
+      if (largest) {largest.pop(); data.truncated = true; data.identityBudgetNotice = 'Response items omitted to preserve workspace identity within the response budget.';}
+      else {data = {project: this.project, truncated: true, ...(data.error ? {error: data.error, code: data.code} : {}), notice: 'Response omitted to preserve workspace identity.'}; break;}
+    }
+    return packet(data, response.isError);
+  }
 
   // Serialize refresh/query operations so node IDs cannot switch mid-request.
   call(name: string, args: Record<string, unknown>) {
-    const run = this.tail.then(async () => await integrationAllowed(this.root,this.agent()) ? this.execute(name,args) : packet({error:"Project intelligence is disabled for this agent. Check Settings → AI Agent Integration. If your client is unidentified, reconnect with a supported agent identity."},true));
+    const run = this.tail.then(async () => {
+      let response: ReturnType<typeof packet>;
+      try {
+        const {expectedWorkspaceRoot, ...input} = args;
+        // Verify a supplied workspace before even reading project access settings.
+        if (expectedWorkspaceRoot !== undefined && (typeof expectedWorkspaceRoot !== 'string' || !expectedWorkspaceRoot.length || expectedWorkspaceRoot.length > 4096)) {
+          response = packet({error: 'Invalid expected workspace root', code: 'INVALID_ARGUMENTS'}, true);
+        } else if (typeof expectedWorkspaceRoot === 'string' &&
+            (!path.isAbsolute(expectedWorkspaceRoot) || await fs.realpath(expectedWorkspaceRoot) !== this.root)) {
+          response = packet({error: 'Connected OMA workspace does not match the expected workspace. Select the correct project connection.', code: 'PROJECT_MISMATCH'}, true);
+        } else if (name !== 'oma_identity' && !await integrationAllowed(this.root,this.agent())) {
+          // Preserve access-denial precedence over tool/argument validation for legacy callers.
+          response = packet({error: 'Project intelligence is disabled for this agent. Check Settings → AI Agent Integration. If your client is unidentified, reconnect with a supported agent identity.', code: 'ACCESS_DISABLED'}, true);
+        } else {
+          const validate = validators.get(name);
+          if (!validate || !validate(args)) response = packet({error: 'Invalid tool name or arguments', code: 'INVALID_ARGUMENTS'}, true);
+          else response = name === 'oma_identity' ? packet({}) : await this.execute(name,input);
+        }
+      } catch (error) { response = packet({error: String(error instanceof Error ? error.message : error).slice(0,500), code:'WORKSPACE_VALIDATION_FAILED'},true); }
+      return this.identified(response, args.maxBytes);
+    });
     this.tail = run.catch(() => {});
     return run;
   }
@@ -476,13 +523,13 @@ export class NavigatorQueries {
 }
 
 export function createNavigatorServer(root: string, database?: string) {
-  const queries = new NavigatorQueries(root, database,()=>integrationAgent(server.getClientVersion()?.name));
-  const server = new Server(
-    { name: "oma-navigator", version: "0.1.0" },
+  const queries: NavigatorQueries = new NavigatorQueries(root, database,():IntegrationAgent|undefined=>integrationAgent(server.getClientVersion()?.name));
+  const server: Server = new Server(
+    { name: "oma-navigator", version: queries.project.serverVersion },
     { capabilities: { tools: {} } },
   );
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: await integrationAllowed(root,integrationAgent(server.getClientVersion()?.name)) ? navigatorTools : [],
+    tools: await integrationAllowed(queries.root,integrationAgent(server.getClientVersion()?.name)) ? navigatorTools : navigatorTools.filter(tool => tool.name === "oma_identity"),
   }));
   server.setRequestHandler(CallToolRequestSchema, async (request) =>
     queries.call(request.params.name, request.params.arguments ?? {}),

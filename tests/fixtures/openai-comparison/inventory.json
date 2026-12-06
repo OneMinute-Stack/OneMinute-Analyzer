@@ -1,0 +1,2855 @@
+{
+  "responsibilities": {
+    "u02836916778724f9": {
+      "id": "u02836916778724f9",
+      "ownerIds": [
+        "u02836916778724f9"
+      ],
+      "primary": [
+        "evidence:cc6803eea3a78127788e5dfdd3249397033b4838b4a7fd1cd13829951623a6cc"
+      ],
+      "supporting": [],
+      "contextOwners": [],
+      "files": [
+        "apps/main-dashboard/app/api/live-metrics/route.ts"
+      ],
+      "status": "analyzed",
+      "responsibility": "Fetch and stream live metrics data to the client.",
+      "unknowns": [
+        "auth and getToken implementation details",
+        "server URI",
+        "streaming implementation details"
+      ],
+      "operationIds": [
+        "c1dbbf6f9815aa0e8",
+        "c74151410e1560832",
+        "cb5a54bab48db522a",
+        "cc1f98691974e9860"
+      ],
+      "uncertainty": "Responsibility is a saved model interpretation; source IDs validate provenance, not entailment.",
+      "role": "capability",
+      "reason": "The application fetches and streams live metrics data to the client, ensuring real-time updates.",
+      "supports": [
+        "c1dbbf6f9815aa0e8",
+        "c74151410e1560832",
+        "cb5a54bab48db522a",
+        "cc1f98691974e9860"
+      ]
+    },
+    "u04625d616c97c36d": {
+      "id": "u04625d616c97c36d",
+      "ownerIds": [
+        "u04625d616c97c36d"
+      ],
+      "primary": [
+        "evidence:0ae49f2853becd3e7008433832d1f4731c24a9bc03fad9a7245a9369f542c738",
+        "evidence:4f6775ac7923621c16db7d83fd06a3392311b536b3a4aed9d6d1925a4fbd0662",
+        "evidence:c319f10fd7b4911faa1f0765ae0f36ef0441cd005fe63d7b66eaec2de4a3fdac",
+        "evidence:d4ea7a596c0cbbdc69c7b1d94b7d14253aed51aa3b9fcb30259a4e5c9ab347d0",
+        "evidence:f5254473d7da35050192dae4394f629f87b81b38befbc75bd67488aa60d3d0f2"
+      ],
+      "supporting": [
+        "evidence:00b7ffb1c05165d80e5eaa2a0646b1a2071268001dc97ec412addfa0652b9af9",
+        "evidence:379d298e22ba0dbf114780a69eb138ea3b19570409670b84cbc048dd773fac3a",
+        "evidence:72eeda8c6f3423c085ccd47003d282aba70b373568188a3740d742fa9a8d6c75",
+        "evidence:86c4e206450b611ab45cf3158118d42f9975795ba31549d2d156dbdc954a50fc",
+        "evidence:c33a1f5f60bc83917641336fbed4b0d61c1937987f43886ad6072d9602f2ce06",
+        "evidence:e147273d7c16c035c8626e00535dc02b2f863aef04727f67ceca5afde4606b71",
+        "evidence:f532c94f2224bfbf3093ea9512d02b46a853632fb67c5a9b8e4c0e2cd8da4d40"
+      ],
+      "contextOwners": [
+        "ua4419ed72986ae6c"
+      ],
+      "files": [
+        "services/src/sse/sseRegistry.ts",
+        "services/src/sse/endpointLogLive.ts",
+        "services/src/nats/consumer.ts"
+      ],
+      "status": "analyzed",
+      "responsibility": "Publish and broadcast endpoint logs, manage SSE clients, and handle log ingestion.",
+      "unknowns": [
+        "The exact conditions under which `safeWrite` returns false.",
+        "The impact of `anomaly` on the log processing flow.",
+        "The specific implementation details of `processSystemDelivery` and `clickhouse` usage."
+      ],
+      "operationIds": [
+        "c09343856e3539ebe",
+        "c3804a4ab07d76782",
+        "c64c0e6a610887cc0",
+        "c69d1d70631fd6f83"
+      ],
+      "uncertainty": "Responsibility is a saved model interpretation; source IDs validate provenance, not entailment.",
+      "role": "supporting-responsibility",
+      "reason": "The application manages SSE clients and broadcasts logs to them, ensuring real-time log updates.",
+      "supports": [
+        "c09343856e3539ebe",
+        "c3804a4ab07d76782",
+        "c64c0e6a610887cc0",
+        "c69d1d70631fd6f83"
+      ]
+    },
+    "u20c2d4d8f3ea3636": {
+      "id": "u20c2d4d8f3ea3636",
+      "ownerIds": [
+        "u20c2d4d8f3ea3636"
+      ],
+      "primary": [
+        "evidence:2b7a94d63964b58c197683bec67a0cd4be839bf890f7722187ea9f5582863a01",
+        "evidence:98c964f8e55dc39c5aab52134b603e2aec641eff4ed096a45bfc8e2a0fe5b08f",
+        "evidence:9e482cd87220d2e270068e449635133d121155ee5e9ac9df4738e79b700d4cbc",
+        "evidence:e6c9b1e6d7f478d2b78f2a91bc811bef9e2fa1306d56faf5304e361e9a35de39"
+      ],
+      "supporting": [
+        "evidence:04692b9c462a3f4c45e436c0432e9574d83b494cc8d203e6035205a82b261ba3",
+        "evidence:6393a46de5add5c76d0c8c184d1c4dd330519528a6dfcdf526376a461ae1f6e2",
+        "evidence:64ca58feb44372587273278d4d7ed696540d4aedcc1ca53b96f64626acd1f28f",
+        "evidence:77ef93c31fb0b290905fe3ab2aed3d002abb8edafb0329505d118da9b655f308",
+        "evidence:96ccc9493ae58caec02a548133333824cded352a2f4d474a0fddd46f6774eb0b",
+        "evidence:a9efb2fcf18bb70bc095480c917fcb9bf3bb00cd89ce2cddcec38fe4919f621d",
+        "evidence:ad0668ff5d4f18e0155b9b0081ad07842446af031b2e1ad86fbcc961077e20ca",
+        "evidence:bbe1e362a21d50f808f34bd81dbb08e143c33ea00804b2dfd6dbcdaeda2de9b8"
+      ],
+      "contextOwners": [
+        "u93d5fcee4ea0b56b"
+      ],
+      "files": [
+        "services/src/modules/logs/smart-grouping/catalog.ts",
+        "services/src/modules/logs/smart-grouping/classifier.ts",
+        "services/src/telemetry-usage/persistence.ts",
+        "services/src/modules/logs/smart-grouping/ingress.ts",
+        "services/src/telemetry-usage/bytes.ts"
+      ],
+      "status": "analyzed",
+      "responsibility": "Process and categorize log entries for smart grouping and telemetry usage.",
+      "unknowns": [
+        "Error handling for invalid or conflicting subgroup definitions",
+        "Detailed error messages for failed operations",
+        "Behavior of unclassified logs"
+      ],
+      "operationIds": [
+        "c0f51caa60cf478cf",
+        "c22885061cc76c16f",
+        "c9d264346a265c102",
+        "ce2efe30588589504"
+      ],
+      "uncertainty": "Responsibility is a saved model interpretation; source IDs validate provenance, not entailment.",
+      "role": "supporting-responsibility",
+      "reason": "The application processes and categorizes log entries, ensuring they are correctly grouped and used for telemetry.",
+      "supports": [
+        "c0f51caa60cf478cf",
+        "c22885061cc76c16f",
+        "c9d264346a265c102",
+        "ce2efe30588589504"
+      ]
+    },
+    "u35658bb4da2b0450": {
+      "id": "u35658bb4da2b0450",
+      "ownerIds": [
+        "u35658bb4da2b0450"
+      ],
+      "primary": [
+        "evidence:fb89da260b2314800c8508068da496c9ccfe5806849649e7e3388873cd13b6ec"
+      ],
+      "supporting": [
+        "evidence:4507746525223cce293d469887c543f90e79d3c08a5771aaf33e8b3ebe007e5c"
+      ],
+      "contextOwners": [
+        "ua4419ed72986ae6c"
+      ],
+      "files": [
+        "services/src/nats/rum.producer.ts"
+      ],
+      "status": "analyzed",
+      "responsibility": "Generate and publish RUM (Real User Monitoring) messages to a NATS stream.",
+      "unknowns": [
+        "No direct proof of execution or call for `rumMessageId` function",
+        "No proof of runtime execution of `getNats`",
+        "Unresolved calls to `nc.jetstream().publish` and `jc.encode`"
+      ],
+      "operationIds": [
+        "c706fd58ff36fe908",
+        "cd960df1e0d30194c"
+      ],
+      "uncertainty": "Responsibility is a saved model interpretation; source IDs validate provenance, not entailment.",
+      "role": "supporting-responsibility",
+      "reason": "The `publishRumMessage` function is called within the `RumProducer` class, which is responsible for generating and publishing RUM messages.",
+      "supports": [
+        "c706fd58ff36fe908",
+        "cd960df1e0d30194c"
+      ]
+    },
+    "u4ddf77229debce61": {
+      "id": "u4ddf77229debce61",
+      "ownerIds": [
+        "u4ddf77229debce61"
+      ],
+      "primary": [
+        "evidence:17590b98fd7bcfabbb11322716526a0198a914cbd4deafb70c3219907cc572ca",
+        "evidence:81762425e6ab08c0121abe2072cb96a10abd8bdf877c0ef356756af38c692ceb",
+        "evidence:8710b442d9c20a41a0914b4d1bb58061ab2e8345e60621af118f2b981c662894",
+        "evidence:e2620d31680644afc62bba210c865cf7fe75e231d4d899cfb44d8a3a8ebcaeb6",
+        "evidence:f3f008b6c68d8c72455662917545cdc31758fc18b9331271e1cfd5a7621c50d6",
+        "evidence:fe894ce97af23233ef86e4f71b4d193bb0354d787149d9bd1f1d067c1694e115"
+      ],
+      "supporting": [
+        "evidence:0773f9752ef97f040b4dc2614b7eb9f7b892acfa0bb8d6997150c540d1e1225f",
+        "evidence:a06ca5da33f719c188f4b2c664ee18144399f075e6006b06fa0909f11437ef6a",
+        "evidence:abd581da2b1c196b2a5bed56ad330abd943ade99ab070b2b07d431f980864421",
+        "evidence:b70bdc3f7301bd05e5043478ca68f6d1a3b5c119a920b99241896b06c6da97a9",
+        "evidence:eb5682cfe48cb38eb4a1e3942cff8e9ac3253e31ec4d2df7546d16b583caf31d",
+        "evidence:eedc0abb1fc3b45e3d526e3a67bbbc5759e41c03b71c66e691656814557e5312"
+      ],
+      "contextOwners": [
+        "u30a288190d073e98",
+        "ufcfa5a1a535e84a5"
+      ],
+      "files": [
+        "services/src/modules/extension/extension.service.ts"
+      ],
+      "status": "analyzed",
+      "responsibility": "Handle extension session management and token validation.",
+      "unknowns": [
+        "Some functions are referenced but not directly called in the provided code.",
+        "Static calls to functions like `isAllowedRedirect`, `isCliRedirect`, and `measureOperation` are present but not proven to execute.",
+        "The `validateToken` function is not directly called but is referenced in the `validateSystemEvents` constructor."
+      ],
+      "operationIds": [
+        "c4d22f0219bc245b4",
+        "c5af9e38e7e7fabc9",
+        "c8c20758532e4bfed",
+        "ce7d29aacbd6a915a"
+      ],
+      "uncertainty": "Responsibility is a saved model interpretation; source IDs validate provenance, not entailment.",
+      "role": "supporting-responsibility",
+      "reason": "The `ExtensionService` class contains methods for retrieving session information and revoking sessions, which are part of session management. The `validateToken` function is referenced, indicating token validation is handled.",
+      "supports": [
+        "c4d22f0219bc245b4",
+        "c5af9e38e7e7fabc9",
+        "c8c20758532e4bfed",
+        "ce7d29aacbd6a915a"
+      ]
+    },
+    "u4e576673a24e1f96": {
+      "id": "u4e576673a24e1f96",
+      "ownerIds": [
+        "u4e576673a24e1f96"
+      ],
+      "primary": [
+        "evidence:0ca6baf3f78c7433b079dc6cd548dabb90fe7fb674b622556e8724c7dddb22ba",
+        "evidence:2ab7dcfe866e667d94b450da1cf32dc04cd5cfd78b18c0050ab2c590bcfbc938",
+        "evidence:5ddaa9a9413ce553b1a09e12db98427873135fe51070070f8f5f86ddbf5a397a",
+        "evidence:78397f3110b8b623b2e2983295447c143375903c8aaab390e51bf8bb9feadeb8",
+        "evidence:8831fa85187ca376ab8f433a11124f06527208688db584b83e504e5092081bb5",
+        "evidence:94a85c67cf4a4eb2c1f2d24d64f32e3d72d1bde36d4fc68ce7f2f2bf9c7f9624",
+        "evidence:c78840c322ba3820b46cf0d31b19fc90c4ccf66cac0b3aae2d216bd0c5436d68",
+        "evidence:ea8e04892e6bc50056c4eaf02ced4e25decd4fc63f252d5715b65f479e6e62bd",
+        "evidence:eeef9cce58972cc96d4537676378fee6b4e051caa79047d8ca0d6834e7a36d3a"
+      ],
+      "supporting": [
+        "evidence:268cae997d8b0a4dcdd1c3d13b838cc62dadf5de8a72c42f5d6b5891ecac5a07",
+        "evidence:5856ee4496e81e37fbf64b86583e6bcee15006e6f72a349e78fe4b7e8512ac2f",
+        "evidence:ee2c2d0715ef3a69477c3f1255920f315932851a4c1c2e5f21ea8b26c97ce939"
+      ],
+      "contextOwners": [
+        "ua4419ed72986ae6c"
+      ],
+      "files": [
+        "services/src/modules/extension/extension.controller.ts",
+        "services/src/modules/extension/system-telemetry.ts",
+        "services/src/nats/producer.ts",
+        "services/src/nats/system-ingestion.ts"
+      ],
+      "status": "analyzed",
+      "responsibility": "Process and validate system telemetry events, publish them to a NATS stream, and handle session-related operations.",
+      "unknowns": [
+        "Exact implementation of validation logic for specific fields in system telemetry events.",
+        "Details of session revocation logic.",
+        "Error handling for NATS publish failures."
+      ],
+      "operationIds": [
+        "c012a9ac1c1ff67b1",
+        "c18978ee10ada280e",
+        "c73b3a253a14ea309",
+        "caa2f8a9b47b57c74"
+      ],
+      "uncertainty": "Responsibility is a saved model interpretation; source IDs validate provenance, not entailment.",
+      "role": "supporting-responsibility",
+      "reason": "The `SystemTelemetry` class is responsible for validating and processing system telemetry events, and the `ExtensionController` handles session-related operations.",
+      "supports": [
+        "c012a9ac1c1ff67b1",
+        "c18978ee10ada280e",
+        "c73b3a253a14ea309",
+        "caa2f8a9b47b57c74"
+      ]
+    },
+    "u5ff39ca315d59eba": {
+      "id": "u5ff39ca315d59eba",
+      "ownerIds": [
+        "u5ff39ca315d59eba"
+      ],
+      "primary": [
+        "evidence:3f8e2a3f10798b8365fea04e701436917ffbe85cf55f6e05103e199c27acffbe",
+        "evidence:5158cc8d51b0b59b4e92efd72c4d40009f4636729cdb1a500223f931906a0c76",
+        "evidence:68545587117dbb942e4ede43b70f04ee1b9f0e27e0568ef51329e6798951c0b6"
+      ],
+      "supporting": [
+        "evidence:1cc14dc882ba1a961bb0a63fb600174b61ccde45dbdeb1e6b2bb740f712091fd",
+        "evidence:4947285d625582fb2cb8de4f2fe98f06849e702b8f79fcf44c4e251ecd25ba6d",
+        "evidence:4bf58ef6f87b6c263679d61eb1df811ccb276d6e056b4ccd3455e448cb45da3a",
+        "evidence:5f961b396bdd36f8bace57b42ae9ff4bcba0dec7aa0b3a921b1197ed5853d01e",
+        "evidence:650080dca7e2375ae0c9fe54b749388932a29d80ac812fb5db9b8aa8aee7c71d",
+        "evidence:a88851d3b2f7ae80ced26554d8296dae125b8540e08b66e11ea8a2bf7f3ee751",
+        "evidence:c441f3bbf1a18255dd9c0745f5fde5f15797a9e3a5c3cdd2f4e6cbc892fa8c69",
+        "evidence:cf56da8914f72d15d19f325ea97ee2739a1e9b64dd98240b36ede94796f6e517",
+        "evidence:d2bf3768ed1c78dd72783307388f4cfe7342177df265b73c518c21dac89e1b24"
+      ],
+      "contextOwners": [
+        "ua4419ed72986ae6c"
+      ],
+      "files": [
+        "services/src/sse/realtimeLogEvent.ts",
+        "services/src/modules/rum/rum.processor.ts",
+        "services/src/nats/rum.consumer.ts",
+        "services/src/telemetry-usage/bytes.ts"
+      ],
+      "status": "analyzed",
+      "responsibility": "Process and store RUM (Real User Monitoring) events, ensuring they are deduplicated and stored efficiently.",
+      "unknowns": [
+        "How the `createHash` function is implemented and what hashing algorithm it uses.",
+        "How the `validateRumMessage` function validates the incoming messages.",
+        "How the `anomaly` input is used to control the processing of messages."
+      ],
+      "operationIds": [
+        "c31dcb5123e2f6a0b",
+        "c86ef488b7fc15b44",
+        "c8e840fc3aeb57dc3",
+        "cf2aff8c4f44df32a"
+      ],
+      "uncertainty": "Responsibility is a saved model interpretation; source IDs validate provenance, not entailment.",
+      "role": "supporting-responsibility",
+      "reason": "This operation sets up the processor with initial state limits, which is a foundational step for processing RUM events.",
+      "supports": [
+        "c31dcb5123e2f6a0b"
+      ]
+    },
+    "u99c4090355faed4a": {
+      "id": "u99c4090355faed4a",
+      "ownerIds": [
+        "u99c4090355faed4a"
+      ],
+      "primary": [
+        "evidence:341f465ef87acf86e3d38addd088b59cf1df41181e84ae61a52b6976c9272e80"
+      ],
+      "supporting": [],
+      "contextOwners": [],
+      "files": [
+        "apps/demo/app/api/rum-test/[scenario]/route.ts"
+      ],
+      "status": "analyzed",
+      "responsibility": "Serve different HTTP responses based on the scenario parameter.",
+      "unknowns": [
+        "The exact conditions under which 'slow', 'abort', 'origin', 'failure', and 'missing' scenarios are defined.",
+        "The impact of the `setTimeout` calls on performance metrics.",
+        "The purpose and usage of the `context.params` promise."
+      ],
+      "operationIds": [
+        "c0e21025c280a12d9",
+        "c56c996ed3a756ae5",
+        "c6ce8fd0eba0dcf2b",
+        "cd8152942e28921eb"
+      ],
+      "uncertainty": "Responsibility is a saved model interpretation; source IDs validate provenance, not entailment.",
+      "role": "supporting-responsibility",
+      "reason": "This operation handles different HTTP responses based on the scenario, which is a key part of the application's behavior.",
+      "supports": [
+        "c0e21025c280a12d9",
+        "c56c996ed3a756ae5",
+        "c6ce8fd0eba0dcf2b",
+        "cd8152942e28921eb"
+      ]
+    },
+    "uc1ce23639c09848b": {
+      "id": "uc1ce23639c09848b",
+      "ownerIds": [
+        "uc1ce23639c09848b"
+      ],
+      "primary": [
+        "evidence:a0819f5080586757f5c3f242d7c9102556b7188c27edfb6bc511495f1b6b8006"
+      ],
+      "supporting": [
+        "evidence:9960dfd5a2b12497d02c6d19af041c2dcf6c74e6a4abef89e4c11ca7d4d5fae9"
+      ],
+      "contextOwners": [],
+      "files": [
+        "apps/landing-page/app/docs/configuration/page.tsx"
+      ],
+      "status": "analyzed",
+      "responsibility": "Display documentation for SDK configuration and provide interactive code blocks for copying.",
+      "unknowns": [
+        "Exact implementation of automaticBehavior array",
+        "Behavior of Link component in Next.js",
+        "Details of automaticBehavior array items"
+      ],
+      "operationIds": [
+        "c43b077815c50c379",
+        "c626bbbb209e6fbda",
+        "c968eb95b918128bc",
+        "ca46afacf3c6a0705"
+      ],
+      "uncertainty": "Responsibility is a saved model interpretation; source IDs validate provenance, not entailment.",
+      "role": "supporting-responsibility",
+      "reason": "This operation renders the documentation and interactive code blocks, which are essential for user guidance and interaction.",
+      "supports": [
+        "c43b077815c50c379",
+        "c626bbbb209e6fbda",
+        "c968eb95b918128bc",
+        "ca46afacf3c6a0705"
+      ]
+    },
+    "ue09762855dab9f51": {
+      "id": "ue09762855dab9f51",
+      "ownerIds": [
+        "ue09762855dab9f51"
+      ],
+      "primary": [
+        "evidence:a1b15d56cacd139d58f55d87343a185d12d09732c0d03023bfb9beaec2eafe9c"
+      ],
+      "supporting": [],
+      "contextOwners": [],
+      "files": [
+        "apps/admin-dashboard/app/api/explorer/clickhouse/route.ts"
+      ],
+      "status": "analyzed",
+      "responsibility": "Fetch and return ClickHouse explorer data based on query parameters.",
+      "unknowns": [
+        "How the internal API key is managed and secured.",
+        "What happens if the upstream API is down or unavailable.",
+        "How the dynamic import is used and its impact on performance."
+      ],
+      "operationIds": [
+        "c8870b822689e61cd",
+        "ca404505f87385e6e",
+        "ccbb2debd13fb4bca",
+        "cd4aef6c18c020ad7"
+      ],
+      "uncertainty": "Responsibility is a saved model interpretation; source IDs validate provenance, not entailment.",
+      "role": "uncertain",
+      "reason": "This operation ensures that the API request is handled gracefully, providing a meaningful error response if the request fails.",
+      "supports": [
+        "cd4aef6c18c020ad7"
+      ]
+    },
+    "uee64ce3844ab8b1b": {
+      "id": "uee64ce3844ab8b1b",
+      "ownerIds": [
+        "uee64ce3844ab8b1b"
+      ],
+      "primary": [
+        "evidence:4e8fc6f95f08d7d1dff3514ef974b4ee5a2a9c06240773896cc8b626593d3006",
+        "evidence:5a91a1813bd93e1efb622392b5c40e779ce8462ad67f6ab4134400dd802318ea",
+        "evidence:d0088bd2b2bbce153b9f82fc26afd869b2c4136070bcda09791695a44842c730"
+      ],
+      "supporting": [
+        "evidence:09cd11495e6dc05ade3d6f5b33eab2a7b03abe221e3001c9d1286fb804c6efac",
+        "evidence:2087195cb56f0f1ff1227c65cd6d248b82afdde22984ada7ded2652f5f0b387a",
+        "evidence:7182f6df7274905cb0ceea1df57044203f9d1776f993062dce73bb271a07a339",
+        "evidence:7fd40dc0d691157ca64152eab4c8b189312cb4e8cf82eff58efda2d76a0e4278",
+        "evidence:ad5673b64bc58116a15f2808ab1046af7449df9727fc2acec294f4a32fe134e0",
+        "evidence:b7dd4bd639395db2aa9af9ecbb1408d4988235c36426545315c5a7e35664e774",
+        "evidence:bca47e23888fcba5e561e31fffc2ddd34e1bcd04a5eb92e0cb1fd6faec140a98",
+        "evidence:c7e6ca683822629a82520b6aa2d0dd91b6b36f6b35f58be62d32d92560d8be96",
+        "evidence:de93f5868f2ff8f4a1e75a178a70a3fdfc03b3d62b13676114408996ccc97d8b"
+      ],
+      "contextOwners": [],
+      "files": [
+        "services/src/modules/logs/transformers/log-event.transformer.ts",
+        "services/src/sse/realtimeLogEvent.ts",
+        "services/src/sse/endpointLogIdentity.ts"
+      ],
+      "status": "analyzed",
+      "responsibility": "Transform ClickHouse log rows into normalized LogEvent objects for real-time logging.",
+      "unknowns": [
+        "How `clickhouse-log.transformer.ts` is used in the product.",
+        "The exact conditions under which `backendLiveLog` is called.",
+        "The impact of `rumRowEvent` and `historyFilters` on the transformation process."
+      ],
+      "operationIds": [
+        "c8b4302b73ae2ab5b",
+        "c96c003bcafba5845",
+        "ca0affafa0b97c88a",
+        "cf6bd2bd90626389b"
+      ],
+      "uncertainty": "Responsibility is a saved model interpretation; source IDs validate provenance, not entailment.",
+      "role": "capability",
+      "reason": "This operation transforms raw ClickHouse log rows into structured LogEvent objects for real-time logging and analysis.",
+      "supports": [
+        "c8b4302b73ae2ab5b",
+        "c96c003bcafba5845",
+        "ca0affafa0b97c88a",
+        "cf6bd2bd90626389b"
+      ]
+    }
+  },
+  "reusableFindings": {
+    "ua4419ed72986ae6c": {
+      "responsibility": "Establish and manage a connection to a NATS server for logging and monitoring purposes.",
+      "operationIds": [
+        "c10ff36e40e56373c",
+        "cce717be0d1eb552b",
+        "ceba81ca0b870d102",
+        "cf4f98b07aeec4a1c"
+      ],
+      "unknowns": [
+        "Potential issues with the `connect` function if the environment variable is not set or the connection fails.",
+        "Assumption that the `console.log` function is available and used for logging.",
+        "Assumption that the returned objects are used elsewhere in the system."
+      ],
+      "role": "reusable-context"
+    }
+  },
+  "operations": {
+    "c012a9ac1c1ff67b1": {
+      "id": "c012a9ac1c1ff67b1",
+      "unit": "u4e576673a24e1f96",
+      "text": "Validate and process system telemetry events.",
+      "inputs": [
+        "body"
+      ],
+      "outputs": [
+        "events",
+        "ServiceUnavailableException",
+        "BadRequestException"
+      ],
+      "unknowns": [
+        "Validation logic for specific fields"
+      ],
+      "citations": [
+        {
+          "source": "evidence:268cae997d8b0a4dcdd1c3d13b838cc62dadf5de8a72c42f5d6b5891ecac5a07",
+          "file": "services/src/modules/extension/system-telemetry.ts",
+          "startLine": 88,
+          "endLine": 254,
+          "contentHash": "285d9be83b3a305b934ba5c8c0c1acc9f39c6f553f907dbca71d4f2efb2dfd36",
+          "fileHash": "25578762a98ee50d39b29fdf50a82a7949f05827e889007deee7e24ace3882cf",
+          "kind": "implementation",
+          "quote": "export function validateSystemEvents(body: unknown): SystemEvent[] {\n  const fail = () => {\n    throw new BadRequestException('Invalid system telemetry batch');\n  };\n  if (\n    !body ||\n    typeof body !== 'object' ||\n    Array.isArray(body) ||\n    Object.keys(body).some((key) => key !== 'events')\n  )\n    return fail();\n  const events = (body as any).events;\n  if (\n    !Array.isArray(events) ||\n    !events.length ||\n    events.length > 50 ||\n    Buffer.byteLength(JSON.stringify(body)) > 64 * 1024\n  )\n    return fail();\n  const ids = new Set<string>();\n  return events.map((event) => {\n    if (\n      !event ||\n      typeof event !== 'object' ||\n      Array.isArray(event) ||\n      Object.keys(event).some(\n        (key) =>\n          ![\n            'eventId',\n            'executionId',\n            'stage',\n            'decision',\n            'reasons',\n            'counts',\n            'durationMs',\n            'costUsd',\n            'costKind',\n            'errorCode',\n            'operationId',\n            'operationCategory',\n            'operationType',\n          ].includes(key),\n      )\n    )\n      return fail();\n    if (\n      typeof event.eventId !== 'string' ||\n      !uuid.test(event.eventId) ||\n      ids.has(event.eventId) ||\n      typeof event.executionId !== 'string' ||\n      !uuid.test(event.executionId) ||\n      !SYSTEM_STAGES.includes(event.stage) ||\n      !SYSTEM_DECISIONS.includes(event.decision)\n    )\n      return fail();\n    ids.add(event.eventId);\n    if (\n      !Array.isArray(event.reasons) ||\n      event.reasons.length > 12 ||\n      event.reasons.some((reason) => !SYSTEM_REASONS.includes(reason))\n    )\n      return fail();\n    if (\n      !event.counts ||\n      typeof event.counts !== 'object' ||\n      Array.isArray(event.counts) ||\n      Object.entries(event.counts).some(\n        ([key, value]) =>\n          !counters.includes(key as any) ||\n          !Number.isSafeInteger(value) ||\n          (value as number) < 0 ||\n          (value as number) > 1e9,\n      )\n    )\n      return fail();\n    for (const [key, max] of [\n      ['durationMs', 86400000],\n      ['costUsd', 1000],\n    ] as const)\n      if (\n        event[key] !== undefined &&\n        (typeof event[key] !== 'number' ||\n          !Number.isFinite(event[key]) ||\n          event[key] < 0 ||\n          event[key] > max)\n      )\n        return fail();\n    if (\n      event.costKind !== undefined &&\n      !['estimated', 'reported'].includes(event.costKind)\n    )\n      return fail();\n    if ((event.costUsd !== undefined) !== (event.costKind !== undefined))\n      return fail();\n    const operationFields = [\n      event.operationId,\n      event.operationCategory,\n      event.operationType,\n    ];\n    if (\n      operationFields.some((value) => value !== undefined) &&\n      operationFields.some((value) => value === undefined)\n    )\n      return fail();\n    if (\n      event.operationId !== undefined &&\n      (typeof event.operationId !== 'string' ||\n        !/^[a-f0-9]{64}$/.test(event.operationId))\n    )\n      return fail();\n    if (\n      event.operationCategory !== undefined &&\n      !['database', 'http', 'storage', 'queue'].includes(\n        event.operationCategory,\n      )\n    )\n      return fail();\n    if (\n      event.operationType !== undefined &&\n      ![\n        'SELECT',\n        'INSERT',\n        'UPDATE',\n        'DELETE',\n        'TRANSACTION',\n        'GET',\n        'POST',\n        'PUT',\n        'PATCH',\n        'HEAD',\n        'OPTIONS',\n        'SDK_REQUEST',\n        'UPLOAD',\n        'DOWNLOAD',\n        'READ',\n        'WRITE',\n        'PUBLISH',\n        'PROCESS',\n        'RETRY',\n      ].includes(event.operationType)\n    )\n      return fail();\n    if (event.errorCode !== undefined && !errors.includes(event.errorCode))\n      return fail();\n    return {\n      eventId: event.eventId,\n      executionId: event.executionId,\n      stage: event.stage,\n      decision: event.decision,\n      reasons: [...new Set<string>(event.reasons)],\n      counts: { ...event.counts },\n      ...(event.operationId\n        ? {\n            operationId: event.operationId,\n            operationCategory: event.operationCategory,\n            operationType: event.operationType,\n          }\n        : {}),\n      ...(event.costKind ? { costKind: event.costKind } : {}),\n      ...(event.durationMs !== undefined\n        ? { durationMs: event.durationMs }\n        : {}),\n      ...(event.costUsd !== undefined ? { costUsd: event.costUsd } : {}),\n      ...(event.errorCode !== undefined ? { errorCode: event.errorCode } : {}),\n    };\n  });\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c09343856e3539ebe": {
+      "id": "c09343856e3539ebe",
+      "unit": "u04625d616c97c36d",
+      "text": "Broadcast logs to connected clients.",
+      "inputs": [
+        "BroadcastLog[]"
+      ],
+      "outputs": [],
+      "unknowns": [],
+      "citations": [
+        {
+          "source": "evidence:f532c94f2224bfbf3093ea9512d02b46a853632fb67c5a9b8e4c0e2cd8da4d40",
+          "file": "services/src/sse/sseRegistry.ts",
+          "startLine": 63,
+          "endLine": 107,
+          "contentHash": "0f75358faed9118349ecbb7d9e7e0447e9dcc36c0dcc69f5460f1566e8be186a",
+          "fileHash": "a27ebe3b20823533ca7389ea85e8c65d540b703ccf6fc0ff0a94278a4d99f5d7",
+          "kind": "implementation",
+          "quote": "export function broadcastLogs(items: BroadcastLog[]): void {\n  const CHUNK_SIZE = 50;\n\n  for (const client of clients) {\n    const { res, filters } = client;\n\n    if (res.writableEnded || res.destroyed) {\n      clients.delete(client);\n      continue;\n    }\n\n    const allowed = new Set(filters.projectIds);\n    const search = filters.search?.toLowerCase();\n\n    const matched = [...items]\n      .reverse()\n      .filter(({ projectId, event }) => {\n        if (!allowed.has(projectId)) return false;\n        if (filters.type && event.level !== filters.type) return false;\n        if (filters.env && event.environment !== filters.env) return false;\n        if (filters.appName && event.serviceName !== filters.appName) {\n          return false;\n        }\n        if (search && !event.message.toLowerCase().includes(search)) {\n          return false;\n        }\n        return true;\n      })\n      .map(({ event }) => event);\n\n    if (matched.length === 0) continue;\n\n    for (let i = 0; i < matched.length; i += CHUNK_SIZE) {\n      const slice = matched.slice(i, i + CHUNK_SIZE);\n      const ok = safeWrite(\n        res,\n        `data: ${JSON.stringify({ type: 'live', logs: slice })}\\n\\n`,\n      );\n      if (!ok) {\n        clients.delete(client);\n        break;\n      }\n    }\n  }\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c0e21025c280a12d9": {
+      "id": "c0e21025c280a12d9",
+      "unit": "u99c4090355faed4a",
+      "text": "Wait for 750ms if the scenario is 'slow' or 'abort'.",
+      "inputs": [
+        "scenario"
+      ],
+      "outputs": [],
+      "unknowns": [],
+      "citations": [
+        {
+          "source": "evidence:341f465ef87acf86e3d38addd088b59cf1df41181e84ae61a52b6976c9272e80",
+          "file": "apps/demo/app/api/rum-test/[scenario]/route.ts",
+          "startLine": 2,
+          "endLine": 17,
+          "contentHash": "520099d74adbd1ca6e7c6ae38eda5d3fa53d5c4ac7c29a34fd4bd84608d0d629",
+          "fileHash": "e32c01d6cb6cd452ac0cb782f18a7c4c044bca88db25559814de0df953de629d",
+          "kind": "implementation",
+          "quote": "export async function GET(\n  _request: Request,\n  context: { params: Promise<{ scenario: string }> },\n) {\n  if (process.env.NODE_ENV !== \"development\")\n    return new Response(null, { status: 404 });\n  const { scenario } = await context.params;\n  if (scenario === \"slow\" || scenario === \"abort\")\n    await new Promise((resolve) => setTimeout(resolve, 750));\n  if (scenario === \"origin\")\n    await new Promise((resolve) => setTimeout(resolve, 2000));\n  return new Response(null, {\n    status: scenario === \"failure\" ? 500 : scenario === \"missing\" ? 404 : 200,\n    headers: { \"Cache-Control\": \"no-store\" },\n  });\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c0f51caa60cf478cf": {
+      "id": "c0f51caa60cf478cf",
+      "unit": "u20c2d4d8f3ea3636",
+      "text": "Validate and write subgroup definitions to the database.",
+      "inputs": [
+        "SubgroupDefinition[]"
+      ],
+      "outputs": [
+        "{ inserted: number; skipped: number }"
+      ],
+      "unknowns": [
+        "Error handling for conflicting definitions"
+      ],
+      "citations": [
+        {
+          "source": "evidence:e6c9b1e6d7f478d2b78f2a91bc811bef9e2fa1306d56faf5304e361e9a35de39",
+          "file": "services/src/modules/logs/smart-grouping/catalog.ts",
+          "startLine": 152,
+          "endLine": 206,
+          "contentHash": "eb06c98c486779d188830b3d0493d5f70bc68ed880b3b7cb843e84f76d3ac980",
+          "fileHash": "e60aa0b1b11cdc98b71eecc17bc408517f2a03eb90c067c0341966121ea9b0b2",
+          "kind": "implementation",
+          "quote": "async write(\n    projectId: string,\n    inputs: readonly SubgroupDefinition[],\n  ): Promise<{ inserted: number; skipped: number }> {\n    if (inputs.length > 5000) return fail();\n    const distinct = new Map<string, SubgroupDefinition>();\n    let bytes = 0;\n    for (const input of inputs) {\n      const row = validateSubgroupDefinition(projectId, input);\n      bytes += Buffer.byteLength(JSON.stringify(row), 'utf8');\n      if (bytes > 8_000_000) return fail();\n      const prior = distinct.get(row.SubgroupId);\n      if (\n        prior &&\n        (immutable(prior) !== immutable(row) ||\n          (prior.NameRevision === row.NameRevision &&\n            prior.SubgroupName !== row.SubgroupName))\n      )\n        return fail();\n      if (!prior || row.NameRevision > prior.NameRevision)\n        distinct.set(row.SubgroupId, row);\n    }\n    const rows = [...distinct.values()],\n      pending: SubgroupDefinition[] = [];\n    // Validate all chunks before any insertion; never query once per source log.\n    for (let i = 0; i < rows.length; i += 500) {\n      const chunk = rows.slice(i, i + 500),\n        saved = await this.lookup(\n          projectId,\n          chunk.map((row) => row.SubgroupId),\n        );\n      const existing = new Map(saved.map((row) => [row.SubgroupId, row]));\n      for (const row of chunk) {\n        const old = existing.get(row.SubgroupId);\n        if (\n          old &&\n          (immutable(old) !== immutable(row) ||\n            (old.NameRevision === row.NameRevision &&\n              old.SubgroupName !== row.SubgroupName))\n        )\n          return fail();\n        if (!old || row.NameRevision > old.NameRevision) pending.push(row);\n      }\n    }\n    for (let i = 0; i < pending.length; i += 500)\n      await this.client.insert({\n        table: 'logs.subgroups',\n        values: pending.slice(i, i + 500),\n        format: 'JSONEachRow',\n      });\n    return {\n      inserted: pending.length,\n      skipped: inputs.length - pending.length,\n    };\n  }",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c10ff36e40e56373c": {
+      "id": "c10ff36e40e56373c",
+      "unit": "ua4419ed72986ae6c",
+      "text": "Return a NATS connection object and JSON codec.",
+      "inputs": [],
+      "outputs": [
+        "NATS connection object",
+        "JSON codec object"
+      ],
+      "unknowns": [
+        "Assumption that the returned objects are used elsewhere in the system."
+      ],
+      "citations": [
+        {
+          "source": "evidence:ffa260ff62978fe9e1719b5e83103ed326e47248718795181f1a8d72c5e4fde2",
+          "file": "services/src/nats/index.ts",
+          "startLine": 6,
+          "endLine": 15,
+          "contentHash": "3a6e3664b0e4dc6b61037ea82dd3d1f3b97699d8463df17d99a123719fbc68f6",
+          "fileHash": "404aa0bb975442415368b97fd8a63425fdbf8d6fd5627fd06a91f16e9d22a9a6",
+          "kind": "implementation",
+          "quote": "export async function getNats() {\n  if (!natsConnection) {\n    natsConnection = await connect({\n      servers: process.env.NATS_URL || 'nats://localhost:4222',\n      name: 'oml-server',\n    });\n    console.log('Connected to Nats');\n  }\n  return { nc: natsConnection, jc };\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c18978ee10ada280e": {
+      "id": "c18978ee10ada280e",
+      "unit": "u4e576673a24e1f96",
+      "text": "Handle session-related operations such as getting session information and revoking sessions.",
+      "inputs": [
+        "req.user.id"
+      ],
+      "outputs": [
+        "getSessionInfo",
+        "revokeSession"
+      ],
+      "unknowns": [
+        "Session revocation logic"
+      ],
+      "citations": [
+        {
+          "source": "evidence:0ca6baf3f78c7433b079dc6cd548dabb90fe7fb674b622556e8724c7dddb22ba",
+          "file": "services/src/modules/extension/extension.controller.ts",
+          "startLine": 43,
+          "endLine": 47,
+          "contentHash": "4094dee900f858d16404434ac5d77eeb9ad5bfaed0148c95f2f782a0bec53f79",
+          "fileHash": "b3009317ce18f9dd328a06fc1e69cf4e487873b75e2b343c612a5bb5f2197781",
+          "kind": "implementation",
+          "quote": "@Get('session')\n  @UseGuards(ExtensionAuthGuard)\n  session(@Req() req: any) {\n    return this.extension.getSessionInfo(req.user.id);\n  }",
+          "citationScope": "captured-symbol-or-context-range"
+        },
+        {
+          "source": "evidence:ea8e04892e6bc50056c4eaf02ced4e25decd4fc63f252d5715b65f479e6e62bd",
+          "file": "services/src/modules/extension/extension.controller.ts",
+          "startLine": 82,
+          "endLine": 90,
+          "contentHash": "1b1bab36617a7bdca5a2324242d506721717582215aa43b7b362bfe1849bd451",
+          "fileHash": "b3009317ce18f9dd328a06fc1e69cf4e487873b75e2b343c612a5bb5f2197781",
+          "kind": "implementation",
+          "quote": "@Delete('session')\n  @UseGuards(ExtensionAuthGuard)\n  async revoke(@Req() req: any) {\n    await this.extension.revokeSession(\n      req.extensionSession.id,\n      req.extensionSession.userId,\n    );\n    return { ok: true };\n  }",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c1dbbf6f9815aa0e8": {
+      "id": "c1dbbf6f9815aa0e8",
+      "unit": "u02836916778724f9",
+      "text": "Authenticate the user and retrieve a token.",
+      "inputs": [
+        "auth",
+        "getToken"
+      ],
+      "outputs": [
+        "token"
+      ],
+      "unknowns": [
+        "auth implementation details"
+      ],
+      "citations": [
+        {
+          "source": "evidence:cc6803eea3a78127788e5dfdd3249397033b4838b4a7fd1cd13829951623a6cc",
+          "file": "apps/main-dashboard/app/api/live-metrics/route.ts",
+          "startLine": 3,
+          "endLine": 41,
+          "contentHash": "d03e4f382602f5c7749d9db2f0eede3f786c83b1eef50cd526990842e0a7f308",
+          "fileHash": "2ad3765b445c22469cba456bb432193582b7f0568a0998754d3fb641601c8eb7",
+          "kind": "implementation",
+          "quote": "export async function GET() {\n  try {\n    const { getToken } = await auth();\n    const token = await getToken();\n\n    if (!token) {\n      return Response.json({ error: \"Unauthorized\" }, { status: 401 });\n    }\n\n    const res = await fetch(\n      `${process.env.NEXT_PUBLIC_SERVER_URI}/logs/metrics/stream`,\n      {\n        headers: {\n          Authorization: `Bearer ${token}`,\n        },\n        cache: \"no-store\",\n        next: { revalidate: 0 },\n      },\n    );\n\n    if (!res.body) {\n      return Response.json(\n        { error: \"Upstream stream unavailable\" },\n        { status: res.status },\n      );\n    }\n\n    return new Response(res.body, {\n      headers: {\n        \"Content-Type\": \"text/event-stream\",\n        \"Cache-Control\": \"no-cache\",\n        Connection: \"keep-alive\",\n      },\n    });\n  } catch (error) {\n    console.error(\"System metrics error:\", error);\n    return Response.json({ error: \"Internal Server Error\" }, { status: 500 });\n  }\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c22885061cc76c16f": {
+      "id": "c22885061cc76c16f",
+      "unit": "u20c2d4d8f3ea3636",
+      "text": "Lookup subgroup definitions from a database.",
+      "inputs": [
+        "projectId",
+        "ids"
+      ],
+      "outputs": [
+        "SubgroupDefinition[]"
+      ],
+      "unknowns": [
+        "Error handling for invalid inputs"
+      ],
+      "citations": [
+        {
+          "source": "evidence:04692b9c462a3f4c45e436c0432e9574d83b494cc8d203e6035205a82b261ba3",
+          "file": "services/src/modules/logs/smart-grouping/catalog.ts",
+          "startLine": 131,
+          "endLine": 151,
+          "contentHash": "987dc66dcbb1d9e0eecfc6b57afea5bc453558644e52f1e52e60e9938b138d9f",
+          "fileHash": "e60aa0b1b11cdc98b71eecc17bc408517f2a03eb90c067c0341966121ea9b0b2",
+          "kind": "implementation",
+          "quote": "async lookup(\n    projectId: string,\n    ids: readonly string[],\n  ): Promise<SubgroupDefinition[]> {\n    if (\n      typeof projectId !== 'string' ||\n      !projectId ||\n      projectId.length > 512 ||\n      ids.length > 500 ||\n      ids.some((id) => !/^[a-f0-9]{64}$/.test(id))\n    )\n      return fail();\n    if (!ids.length) return [];\n    const result = await this.client.query({\n      query:\n        'SELECT * FROM logs.subgroups FINAL WHERE ProjectId={project:String} AND SubgroupId IN {ids:Array(String)}',\n      query_params: { project: projectId, ids: [...new Set(ids)] },\n      format: 'JSONEachRow',\n    });\n    return result.json<SubgroupDefinition>();\n  }",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c31dcb5123e2f6a0b": {
+      "id": "c31dcb5123e2f6a0b",
+      "unit": "u5ff39ca315d59eba",
+      "text": "Initialize the RUM processor with state limits.",
+      "inputs": [
+        "options"
+      ],
+      "outputs": [
+        "RumProcessor"
+      ],
+      "unknowns": [
+        "What the `options` input contains and how it affects the processor's behavior."
+      ],
+      "citations": [
+        {
+          "source": "evidence:3f8e2a3f10798b8365fea04e701436917ffbe85cf55f6e05103e199c27acffbe",
+          "file": "services/src/modules/rum/rum.processor.ts",
+          "startLine": 52,
+          "endLine": 70,
+          "contentHash": "d27463df3e867a517cea3a8a8115c816e5c9edf20292ad1153afeaf8cb828692",
+          "fileHash": "97fb0b78cd939c43f232e6a95b1e5bb975de1ae6c4be8a02ca4ec79f069f73da",
+          "kind": "implementation",
+          "quote": "constructor(\n    options: {\n      now?: () => number;\n      ttlMs?: number;\n      limits?: { batches: number; events: number };\n    } = {},\n  ) {\n    this.now = options.now ?? Date.now;\n    this.ttl = options.ttlMs ?? 7_200_000;\n    this.limits = options.limits ?? { batches: 10_000, events: 100_000 };\n    if (\n      !(this.ttl > 0) ||\n      !Number.isFinite(this.ttl) ||\n      Object.values(this.limits).some(\n        (value) => !Number.isSafeInteger(value) || value < 1,\n      )\n    )\n      throw new Error('Invalid RUM state limits');\n  }",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c3804a4ab07d76782": {
+      "id": "c3804a4ab07d76782",
+      "unit": "u04625d616c97c36d",
+      "text": "Add client to SSE registry.",
+      "inputs": [
+        "Response",
+        "Filters"
+      ],
+      "outputs": [
+        "SSEClient"
+      ],
+      "unknowns": [],
+      "citations": [
+        {
+          "source": "evidence:4f6775ac7923621c16db7d83fd06a3392311b536b3a4aed9d6d1925a4fbd0662",
+          "file": "services/src/sse/sseRegistry.ts",
+          "startLine": 46,
+          "endLine": 57,
+          "contentHash": "c97b734616d1e364085598dac3bea31684abfc0bd04c9fa4c1de46e44eccff71",
+          "fileHash": "a27ebe3b20823533ca7389ea85e8c65d540b703ccf6fc0ff0a94278a4d99f5d7",
+          "kind": "implementation",
+          "quote": "export function addClient(res: Response, filters: Filters): SSEClient {\n  const client: SSEClient = { res, filters };\n  clients.add(client);\n\n  // A socket error (EPIPE/ECONNRESET) emits on the response stream; without a\n  // listener Node treats it as uncaught. Drop the client on any terminal event.\n  const drop = () => clients.delete(client);\n  res.on('error', drop);\n  res.on('close', drop);\n\n  return client;\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c43b077815c50c379": {
+      "id": "c43b077815c50c379",
+      "unit": "uc1ce23639c09848b",
+      "text": "Update the active section based on the scroll position.",
+      "inputs": [
+        "window scroll event",
+        "window resize event"
+      ],
+      "outputs": [
+        "Active section state updated"
+      ],
+      "unknowns": [
+        "Activation offset value",
+        "Section elements availability"
+      ],
+      "citations": [
+        {
+          "source": "evidence:a0819f5080586757f5c3f242d7c9102556b7188c27edfb6bc511495f1b6b8006",
+          "file": "apps/landing-page/app/docs/configuration/page.tsx",
+          "startLine": 98,
+          "endLine": 418,
+          "contentHash": "d13d34240aa3fad6288916d4cc553f834662c680333cfa49e10a7f893097897e",
+          "fileHash": "ac5672af5b71ee802e88a1fbd6b849a67b9a4443c3b595f687a30a958365164d",
+          "kind": "implementation",
+          "quote": "export default function ConfigurationPage() {\n  const [activeSection, setActiveSection] = useState(pageSections[0].id);\n\n  useEffect(() => {\n    const updateActiveSection = () => {\n      const activationOffset = 120;\n      const sections = pageSections\n        .map((section) => ({\n          ...section,\n          element: document.getElementById(section.id),\n        }))\n        .filter(\n          (\n            section,\n          ): section is (typeof pageSections)[number] & {\n            element: HTMLElement;\n          } => Boolean(section.element),\n        );\n\n      let nextActiveSection = sections[0]?.id || pageSections[0].id;\n\n      for (const section of sections) {\n        const top = section.element.getBoundingClientRect().top;\n        if (top <= activationOffset) {\n          nextActiveSection = section.id;\n        } else {\n          break;\n        }\n      }\n\n      setActiveSection(nextActiveSection);\n    };\n\n    updateActiveSection();\n    window.addEventListener(\"scroll\", updateActiveSection, { passive: true });\n    window.addEventListener(\"resize\", updateActiveSection);\n\n    return () => {\n      window.removeEventListener(\"scroll\", updateActiveSection);\n      window.removeEventListener(\"resize\", updateActiveSection);\n    };\n  }, []);\n\n  return (\n    <div className=\"grid gap-10 xl:grid-cols-[minmax(0,1fr)_200px]\">\n      <article className=\"max-w-3xl\">\n        <div id=\"overview\" className=\"scroll-mt-28 mb-10\">\n          <p className=\"mb-3 text-sm font-medium text-sky-400\">\n            SDK Configuration\n          </p>\n          <h1 className=\"text-4xl font-semibold tracking-tight text-slate-50\">\n            Initialize OneMinute Logs\n          </h1>\n          <p className=\"mt-5 text-lg leading-8 text-slate-300\">\n            Initialize OneMinute Logs once when your application starts.\n          </p>\n          <p className=\"mt-4 text-base leading-7 text-slate-400\">\n            After initialization, you can import the logger anywhere in your\n            project and start sending events.\n          </p>\n        </div>\n\n        <section\n          id=\"create-logger\"\n          className=\"scroll-mt-28 border-t border-white/10 py-8\"\n        >\n          <h2 className=\"text-xl font-semibold tracking-tight text-slate-50\">\n            Create a logger\n          </h2>\n          <CodeBlock>{`// lib/logs.ts\nimport { createLogger } from \"@oneminutelogs/next\";\n\nexport const log = createLogger({\n  apiKey: process.env.ONE_MINUTE_LOGS_API_KEY!,\n  projectName: \"my-next-app\",\n  environment: process.env.NODE_ENV ?? \"development\",\n});`}</CodeBlock>\n        </section>\n\n        <section\n          id=\"options\"\n          className=\"scroll-mt-28 border-t border-white/10 py-8\"\n        >\n          <h2 className=\"text-xl font-semibold tracking-tight text-slate-50\">\n            Configuration options\n          </h2>\n          <div className=\"mt-5 overflow-hidden rounded-xl border border-white/10\">\n            <table className=\"w-full text-left text-sm\">\n              <thead className=\"border-b border-white/10 bg-white/3 text-slate-400\">\n                <tr>\n                  <th className=\"px-4 py-3 font-medium\">Option</th>\n                  <th className=\"px-4 py-3 font-medium\">Required</th>\n                  <th className=\"px-4 py-3 font-medium\">Description</th>\n                </tr>\n              </thead>\n              <tbody className=\"divide-y divide-white/10\">\n                {options.map((option) => (\n                  <tr key={option.name}>\n                    <td className=\"px-4 py-3 font-mono text-slate-200\">\n                      {option.name}\n                    </td>\n                    <td className=\"px-4 py-3 text-slate-300\">\n                      {option.required ? \"Yes\" : \"No\"}\n                    </td>\n                    <td className=\"px-4 py-3 leading-6 text-slate-400\">\n                      {option.description}\n                    </td>\n                  </tr>\n                ))}\n              </tbody>\n            </table>\n          </div>\n        </section>\n\n        <section\n          id=\"using-logger\"\n          className=\"scroll-mt-28 border-t border-white/10 py-8\"\n        >\n          <h2 className=\"text-xl font-semibold tracking-tight text-slate-50\">\n            Using the logger\n          </h2>\n          <p className=\"mt-4 text-base leading-7 text-slate-400\">\n            Once configured, import it anywhere.\n          </p>\n          <CodeBlock>{`import { log } from \"@/lib/logs\";`}</CodeBlock>\n          <p className=\"mt-5 text-base leading-7 text-slate-400\">\n            Now you&apos;re ready to send events.\n          </p>\n          <div className=\"mt-5 rounded-xl border border-amber-400/20 bg-amber-400/5 p-5\">\n            <p className=\"text-sm font-semibold text-amber-200\">Important</p>\n            <p className=\"mt-2 text-sm leading-6 text-slate-400\">\n              Do not call <code>log.info()</code>, <code>log.error()</code>, or\n              any other logging method from client-side or frontend code. Keep\n              your logger on the server so your API key stays private.\n            </p>\n          </div>\n        </section>\n\n        <section\n          id=\"best-practices\"\n          className=\"scroll-mt-28 border-t border-white/10 py-8\"\n        >\n          <h2 className=\"text-xl font-semibold tracking-tight text-slate-50\">\n            Best practices\n          </h2>\n\n          <div className=\"mt-6 space-y-8\">\n            <div>\n              <h3 className=\"text-base font-semibold text-slate-100\">\n                Initialize only once\n              </h3>\n              <p className=\"mt-2 text-sm leading-6 text-slate-400\">\n                Create a single logger instance and reuse it throughout your\n                application.\n              </p>\n              <p className=\"mt-4 text-sm font-medium text-emerald-300\">Good</p>\n              <CodeBlock>{`export const log = createLogger({...});`}</CodeBlock>\n              <p className=\"mt-4 text-sm font-medium text-rose-300\">\n                Don&apos;t\n              </p>\n              <CodeBlock>{`createLogger({...});\ncreateLogger({...});\ncreateLogger({...});`}</CodeBlock>\n            </div>\n\n            <div>\n              <h3 className=\"text-base font-semibold text-slate-100\">\n                Never hardcode your API key\n              </h3>\n              <p className=\"mt-2 text-sm leading-6 text-slate-400\">\n                Always load it from environment variables.\n              </p>\n              <CodeBlock>{`apiKey: process.env.ONE_MINUTE_LOGS_API_KEY`}</CodeBlock>\n            </div>\n\n            <div>\n              <h3 className=\"text-base font-semibold text-slate-100\">\n                Use a meaningful project name\n              </h3>\n              <p className=\"mt-2 text-sm leading-6 text-slate-400\">\n                <code>projectName</code> is your logical product. Use{\" \"}\n                <code>serviceName</code> to distinguish services inside it.\n              </p>\n              <div className=\"mt-4 grid gap-4 md:grid-cols-2\">\n                <div className=\"rounded-xl border border-emerald-400/15 bg-emerald-400/5 p-4\">\n                  <p className=\"text-sm font-medium text-emerald-300\">Good</p>\n                  <div className=\"mt-3 space-y-1 font-mono text-sm text-slate-300\">\n                    <p>{`projectName: \"becodemy\"`}</p>\n                    <p>{`serviceName: \"billing-api\"`}</p>\n                    <p>{`serviceName: \"reconcile-worker\"`}</p>\n                  </div>\n                </div>\n                <div className=\"rounded-xl border border-rose-400/15 bg-rose-400/5 p-4\">\n                  <p className=\"text-sm font-medium text-rose-300\">Avoid</p>\n                  <div className=\"mt-3 space-y-1 font-mono text-sm text-slate-300\">\n                    <p>{`projectName: \"app\"`}</p>\n                    <p>{`projectName: \"test\"`}</p>\n                    <p>{`projectName: \"project\"`}</p>\n                  </div>\n                </div>\n              </div>\n            </div>\n\n            <div>\n              <h3 className=\"text-base font-semibold text-slate-100\">\n                Set the correct environment\n              </h3>\n              <CodeBlock>{`environment: \"production\"\nenvironment: \"staging\"\nenvironment: \"development\"`}</CodeBlock>\n              <p className=\"mt-4 text-sm leading-6 text-slate-400\">\n                This makes filtering events much easier later.\n              </p>\n            </div>\n          </div>\n        </section>\n\n        <section\n          id=\"after-init\"\n          className=\"scroll-mt-28 border-t border-white/10 py-8\"\n        >\n          <h2 className=\"text-xl font-semibold tracking-tight text-slate-50\">\n            What happens after initialization?\n          </h2>\n          <p className=\"mt-4 text-base leading-7 text-slate-400\">\n            Once the logger is initialized, OneMinute Logs automatically:\n          </p>\n          <ul className=\"mt-5 space-y-3 text-base text-slate-400\">\n            {automaticBehavior.map((item) => (\n              <li key={item} className=\"flex gap-3\">\n                <span className=\"mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400\" />\n                <span>{item}</span>\n              </li>\n            ))}\n          </ul>\n          <p className=\"mt-5 text-base leading-7 text-slate-400\">\n            You only need to call <code>log.info()</code>,{\" \"}\n            <code>log.error()</code>, or the other level methods. See{\" \"}\n            <Link\n              href=\"/docs/event-fields\"\n              className=\"text-sky-300 underline underline-offset-4 hover:text-sky-200\"\n            >\n              Event Fields\n            </Link>{\" \"}\n            for the full event shape.\n          </p>\n        </section>\n\n        <section\n          id=\"no-manual-setup\"\n          className=\"scroll-mt-28 border-t border-white/10 py-8\"\n        >\n          <div className=\"rounded-xl border border-sky-400/20 bg-sky-400/5 p-5\">\n            <h2 className=\"text-base font-semibold text-slate-100\">\n              No manual setup required\n            </h2>\n            <p className=\"mt-2 text-sm leading-6 text-slate-400\">\n              Once initialized, OneMinute Logs automatically batches events,\n              retries failed requests, and flushes them in the background. There\n              are no background workers, queues, or cron jobs for you to\n              configure.\n            </p>\n          </div>\n        </section>\n\n        <section\n          id=\"whats-next\"\n          className=\"scroll-mt-28 border-t border-white/10 py-8\"\n        >\n          <h2 className=\"text-xl font-semibold tracking-tight text-slate-50\">\n            What&apos;s next?\n          </h2>\n          <p className=\"mt-4 text-base leading-7 text-slate-400\">\n            Now that your logger is configured, let&apos;s send your first\n            production event.\n          </p>\n        </section>\n\n        <div className=\"border-t border-white/10 pt-6\">\n          <Link\n            href=\"/docs/sending-events\"\n            className=\"group flex items-center justify-between rounded-xl border border-white/10 bg-white/3 p-4 transition-colors hover:border-white/20 hover:bg-white/5\"\n          >\n            <span>\n              <span className=\"block text-xs font-medium uppercase tracking-[0.16em] text-slate-500\">\n                Next\n              </span>\n              <span className=\"mt-1 block text-base font-semibold text-slate-100\">\n                Sending Events\n              </span>\n            </span>\n            <ArrowRight className=\"h-4 w-4 text-slate-500 transition-transform group-hover:translate-x-1 group-hover:text-slate-200\" />\n          </Link>\n        </div>\n      </article>\n\n      <aside className=\"hidden xl:block\">\n        <nav className=\"sticky top-24 border-l border-white/10 pl-5\">\n          <p className=\"mb-3 text-xs font-medium text-slate-500\">\n            On this page\n          </p>\n          <div className=\"space-y-2\">\n            {pageSections.map((section) => (\n              <a\n                key={section.id}\n                href={`#${section.id}`}\n                className={`block text-sm transition-colors ${\n                  activeSection === section.id\n                    ? \"text-slate-50\"\n                    : \"text-slate-500 hover:text-slate-300\"\n                }`}\n              >\n                {section.label}\n              </a>\n            ))}\n          </div>\n        </nav>\n      </aside>\n    </div>\n  );\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c4d22f0219bc245b4": {
+      "id": "c4d22f0219bc245b4",
+      "unit": "u4ddf77229debce61",
+      "text": "Retrieve session information for a given user ID.",
+      "inputs": [
+        "string"
+      ],
+      "outputs": [
+        "SessionInfo"
+      ],
+      "unknowns": [
+        "No direct calls to this function, but referenced in other functions."
+      ],
+      "citations": [
+        {
+          "source": "evidence:17590b98fd7bcfabbb11322716526a0198a914cbd4deafb70c3219907cc572ca",
+          "file": "services/src/modules/extension/extension.service.ts",
+          "startLine": 248,
+          "endLine": 250,
+          "contentHash": "6364737baca5f7b808411ca895fb1d304e3d0993820d63eb21cda84c821c38a7",
+          "fileHash": "d2712d602b6fd1b66602635182d830c374d901f79eff1fc2972a2f7ab2e50b75",
+          "kind": "implementation",
+          "quote": "async getSessionInfo(userId: string): Promise<SessionInfo> {\n    return this.resolveSessionInfo(userId);\n  }",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c56c996ed3a756ae5": {
+      "id": "c56c996ed3a756ae5",
+      "unit": "u99c4090355faed4a",
+      "text": "Serve a 404 response if the environment is not 'development'.",
+      "inputs": [
+        "process.env.NODE_ENV"
+      ],
+      "outputs": [
+        "Response with status 404"
+      ],
+      "unknowns": [],
+      "citations": [
+        {
+          "source": "evidence:341f465ef87acf86e3d38addd088b59cf1df41181e84ae61a52b6976c9272e80",
+          "file": "apps/demo/app/api/rum-test/[scenario]/route.ts",
+          "startLine": 2,
+          "endLine": 17,
+          "contentHash": "520099d74adbd1ca6e7c6ae38eda5d3fa53d5c4ac7c29a34fd4bd84608d0d629",
+          "fileHash": "e32c01d6cb6cd452ac0cb782f18a7c4c044bca88db25559814de0df953de629d",
+          "kind": "implementation",
+          "quote": "export async function GET(\n  _request: Request,\n  context: { params: Promise<{ scenario: string }> },\n) {\n  if (process.env.NODE_ENV !== \"development\")\n    return new Response(null, { status: 404 });\n  const { scenario } = await context.params;\n  if (scenario === \"slow\" || scenario === \"abort\")\n    await new Promise((resolve) => setTimeout(resolve, 750));\n  if (scenario === \"origin\")\n    await new Promise((resolve) => setTimeout(resolve, 2000));\n  return new Response(null, {\n    status: scenario === \"failure\" ? 500 : scenario === \"missing\" ? 404 : 200,\n    headers: { \"Cache-Control\": \"no-store\" },\n  });\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c5af9e38e7e7fabc9": {
+      "id": "c5af9e38e7e7fabc9",
+      "unit": "u4ddf77229debce61",
+      "text": "Revoke a session for a given session ID and user ID.",
+      "inputs": [
+        "string",
+        "string"
+      ],
+      "outputs": [
+        "void"
+      ],
+      "unknowns": [
+        "No direct calls to this function, but referenced in other functions."
+      ],
+      "citations": [
+        {
+          "source": "evidence:81762425e6ab08c0121abe2072cb96a10abd8bdf877c0ef356756af38c692ceb",
+          "file": "services/src/modules/extension/extension.service.ts",
+          "startLine": 252,
+          "endLine": 270,
+          "contentHash": "12339e68972580ea267f2c872d2587febab94890d082612eea7426c7ffd2e2bd",
+          "fileHash": "d2712d602b6fd1b66602635182d830c374d901f79eff1fc2972a2f7ab2e50b75",
+          "kind": "implementation",
+          "quote": "async revokeSession(sessionId: string, userId: string): Promise<void> {\n    await measureOperation(\"extension.extensionSessionUpdate\", () => this.db\n      .update(extension_session)\n      .set({ revoked_at: new Date() })\n      .where(\n        and(\n          eq(extension_session.id, sessionId),\n          eq(extension_session.user_id, userId),\n        ),\n      ), { category: \"database\", type: \"UPDATE\", target: \"extension_session\" });\n    sessionCache.delete(sessionId);\n    lastUsedAt.delete(sessionId);\n\n    await this.logger.info({\n      message: 'Extension session revoked',\n      eventName: 'extension.session_revoked',\n      attributes: { 'user.id': userId, 'extension.session_id': sessionId },\n    });\n  }",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c626bbbb209e6fbda": {
+      "id": "c626bbbb209e6fbda",
+      "unit": "uc1ce23639c09848b",
+      "text": "Render a navigation sidebar for sections.",
+      "inputs": [
+        "pageSections: array of section objects"
+      ],
+      "outputs": [
+        "Navigation links for each section"
+      ],
+      "unknowns": [
+        "Section labels and IDs"
+      ],
+      "citations": [
+        {
+          "source": "x68bd13903489e901:prefix",
+          "file": "apps/landing-page/app/docs/configuration/page.tsx",
+          "startLine": 1,
+          "endLine": 22,
+          "contentHash": "1dd13d47cde5cffab22011ea3538f024d5cf33af6f5482f2c4d351d04f9d683e",
+          "fileHash": "ac5672af5b71ee802e88a1fbd6b849a67b9a4443c3b595f687a30a958365164d",
+          "kind": "implementation",
+          "quote": "\"use client\";\n\nimport Link from \"next/link\";\nimport { useEffect, useState } from \"react\";\nimport { ArrowRight, Check, Copy } from \"lucide-react\";\n\nconst pageSections = [\n  { id: \"overview\", label: \"Overview\" },\n  { id: \"create-logger\", label: \"Create a logger\" },\n  { id: \"options\", label: \"Options\" },\n  { id: \"using-logger\", label: \"Using the logger\" },\n  { id: \"best-practices\", label: \"Best practices\" },\n  { id: \"after-init\", label: \"After initialization\" },\n  { id: \"no-manual-setup\", label: \"No manual setup\" },\n  { id: \"whats-next\", label: \"What's next?\" },\n];\n\nconst options = [\n  {\n    name: \"apiKey\",\n    required: true,\n",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c64c0e6a610887cc0": {
+      "id": "c64c0e6a610887cc0",
+      "unit": "u04625d616c97c36d",
+      "text": "Safe write to response stream.",
+      "inputs": [
+        "Response",
+        "string"
+      ],
+      "outputs": [
+        "boolean"
+      ],
+      "unknowns": [],
+      "citations": [
+        {
+          "source": "evidence:00b7ffb1c05165d80e5eaa2a0646b1a2071268001dc97ec412addfa0652b9af9",
+          "file": "services/src/sse/sseRegistry.ts",
+          "startLine": 36,
+          "endLine": 44,
+          "contentHash": "b8aaca1a28ecda7b1b0fdd3d8eb9e2b73420b7e039bf7f731d073dcc85f79a2a",
+          "fileHash": "a27ebe3b20823533ca7389ea85e8c65d540b703ccf6fc0ff0a94278a4d99f5d7",
+          "kind": "implementation",
+          "quote": "export function safeWrite(res: Response, chunk: string): boolean {\n  if (res.writableEnded || res.destroyed) return false;\n  try {\n    res.write(chunk);\n    return true;\n  } catch {\n    return false;\n  }\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c69d1d70631fd6f83": {
+      "id": "c69d1d70631fd6f83",
+      "unit": "u04625d616c97c36d",
+      "text": "Publish endpoint logs to NATS stream.",
+      "inputs": [
+        "any",
+        "any",
+        "BroadcastLog[]"
+      ],
+      "outputs": [],
+      "unknowns": [],
+      "citations": [
+        {
+          "source": "evidence:0ae49f2853becd3e7008433832d1f4731c24a9bc03fad9a7245a9369f542c738",
+          "file": "services/src/sse/endpointLogLive.ts",
+          "startLine": 7,
+          "endLine": 21,
+          "contentHash": "eb85cbd5ee47313adcb899335087ce632680833f8a31726cce7364a33b7dee4c",
+          "fileHash": "f74d24f73eaf3243a3e366be99c3b060935e74391d56974b7ff6150e561648a3",
+          "kind": "implementation",
+          "quote": "export function publishEndpointLogs(\n  nc: any,\n  codec: any,\n  items: BroadcastLog[],\n): void {\n  publishProjectLogs(\n    nc,\n    codec,\n    items.filter(\n      (item) =>\n        item.event.attributes['http.request.method'] &&\n        item.event.attributes['http.route'],\n    ),\n  );\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c6ce8fd0eba0dcf2b": {
+      "id": "c6ce8fd0eba0dcf2b",
+      "unit": "u99c4090355faed4a",
+      "text": "Wait for 2000ms if the scenario is 'origin'.",
+      "inputs": [
+        "scenario"
+      ],
+      "outputs": [],
+      "unknowns": [],
+      "citations": [
+        {
+          "source": "evidence:341f465ef87acf86e3d38addd088b59cf1df41181e84ae61a52b6976c9272e80",
+          "file": "apps/demo/app/api/rum-test/[scenario]/route.ts",
+          "startLine": 2,
+          "endLine": 17,
+          "contentHash": "520099d74adbd1ca6e7c6ae38eda5d3fa53d5c4ac7c29a34fd4bd84608d0d629",
+          "fileHash": "e32c01d6cb6cd452ac0cb782f18a7c4c044bca88db25559814de0df953de629d",
+          "kind": "implementation",
+          "quote": "export async function GET(\n  _request: Request,\n  context: { params: Promise<{ scenario: string }> },\n) {\n  if (process.env.NODE_ENV !== \"development\")\n    return new Response(null, { status: 404 });\n  const { scenario } = await context.params;\n  if (scenario === \"slow\" || scenario === \"abort\")\n    await new Promise((resolve) => setTimeout(resolve, 750));\n  if (scenario === \"origin\")\n    await new Promise((resolve) => setTimeout(resolve, 2000));\n  return new Response(null, {\n    status: scenario === \"failure\" ? 500 : scenario === \"missing\" ? 404 : 200,\n    headers: { \"Cache-Control\": \"no-store\" },\n  });\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c706fd58ff36fe908": {
+      "id": "c706fd58ff36fe908",
+      "unit": "u35658bb4da2b0450",
+      "text": "Generate a unique RUM message ID based on project ID and batch ID.",
+      "inputs": [
+        "projectId: string",
+        "batchId: string"
+      ],
+      "outputs": [
+        "rumMessageId: string"
+      ],
+      "unknowns": [
+        "No direct proof of execution or call"
+      ],
+      "citations": [
+        {
+          "source": "evidence:4507746525223cce293d469887c543f90e79d3c08a5771aaf33e8b3ebe007e5c",
+          "file": "services/src/nats/rum.producer.ts",
+          "startLine": 6,
+          "endLine": 7,
+          "contentHash": "136b31aa3cf7e7b4a0668e9f469dea3d25d95e0d8205bdc29b927f0938622e9c",
+          "fileHash": "311d4dd9853b68b904dda883d3c205691ed1172d442490356685316a45ec6625",
+          "kind": "implementation",
+          "quote": "(projectId: string, batchId: string) =>\n  `rum:${projectId}:${batchId}`",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c73b3a253a14ea309": {
+      "id": "c73b3a253a14ea309",
+      "unit": "u4e576673a24e1f96",
+      "text": "Process system telemetry events from NATS and store them in a database.",
+      "inputs": [
+        "message",
+        "decode",
+        "storage"
+      ],
+      "outputs": [
+        "boolean"
+      ],
+      "unknowns": [
+        "Error handling for storage insert failures"
+      ],
+      "citations": [
+        {
+          "source": "evidence:94a85c67cf4a4eb2c1f2d24d64f32e3d72d1bde36d4fc68ce7f2f2bf9c7f9624",
+          "file": "services/src/nats/system-ingestion.ts",
+          "startLine": 7,
+          "endLine": 72,
+          "contentHash": "427e39e4955f77ffa4a1c447d1b5740e31c27854727afc3b5a92c16a2b2db33a",
+          "fileHash": "f00a39be9bf034a65696f132cb4add0a62d9ce0a67c1b00ca17582f78d16912a",
+          "kind": "implementation",
+          "quote": "export async function processSystemDelivery(\n  message: Pick<JsMsg, 'data' | 'ack' | 'nak' | 'term'>,\n  decode: (data: Uint8Array) => unknown,\n  storage: { insert(options: any): Promise<unknown> },\n): Promise<boolean> {\n  let envelope: SystemEnvelope;\n  try {\n    envelope = decode(message.data) as SystemEnvelope;\n    if (\n      envelope?.version !== 1 ||\n      !['pilot', 'mcp'].includes(envelope.source) ||\n      typeof envelope.userId !== 'string' ||\n      !envelope.userId ||\n      typeof envelope.sessionId !== 'string' ||\n      !envelope.sessionId ||\n      !Number.isSafeInteger(envelope.receivedAt) ||\n      Math.abs(Date.now() - envelope.receivedAt) > 3 * 86400000\n    )\n      throw Error('Invalid system envelope');\n    envelope = {\n      ...envelope,\n      events: validateSystemEvents({ events: envelope.events }),\n    };\n  } catch {\n    message.term();\n    return false;\n  }\n  try {\n    await storage.insert({\n      table: 'logs.system_logs',\n      format: 'JSONEachRow',\n      values: envelope.events.map((event) => ({\n        EventId: event.eventId,\n        ExecutionId: event.executionId,\n        UserId: envelope.userId,\n        SessionId: envelope.sessionId,\n        Source: envelope.source,\n        Stage: event.stage,\n        Decision: event.decision,\n        ReasonCodes: event.reasons,\n        Counts: event.counts,\n        DurationMs: event.durationMs ?? null,\n        CostUsd: event.costUsd ?? null,\n        ErrorCode: event.errorCode ?? 'none',\n        CostKind: event.costKind ?? 'unknown',\n        OperationId: event.operationId ?? '',\n        OperationCategory: event.operationCategory ?? '',\n        OperationType: event.operationType ?? '',\n        RecordedAt: new Date(envelope.receivedAt)\n          .toISOString()\n          .replace('T', ' ')\n          .replace('Z', ''),\n      })),\n      clickhouse_settings: {\n        insert_deduplication_token: envelope.userId + ':' + envelope.sessionId + ':' + envelope.events\n          .map((event) => event.eventId)\n          .join(':'),\n      },\n    });\n    message.ack();\n    return true;\n  } catch {\n    message.nak(1000);\n    return false;\n  }\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c74151410e1560832": {
+      "id": "c74151410e1560832",
+      "unit": "u02836916778724f9",
+      "text": "Handle errors and return appropriate responses.",
+      "inputs": [
+        "error"
+      ],
+      "outputs": [
+        "Response"
+      ],
+      "unknowns": [
+        "error handling implementation details"
+      ],
+      "citations": [
+        {
+          "source": "evidence:cc6803eea3a78127788e5dfdd3249397033b4838b4a7fd1cd13829951623a6cc",
+          "file": "apps/main-dashboard/app/api/live-metrics/route.ts",
+          "startLine": 3,
+          "endLine": 41,
+          "contentHash": "d03e4f382602f5c7749d9db2f0eede3f786c83b1eef50cd526990842e0a7f308",
+          "fileHash": "2ad3765b445c22469cba456bb432193582b7f0568a0998754d3fb641601c8eb7",
+          "kind": "implementation",
+          "quote": "export async function GET() {\n  try {\n    const { getToken } = await auth();\n    const token = await getToken();\n\n    if (!token) {\n      return Response.json({ error: \"Unauthorized\" }, { status: 401 });\n    }\n\n    const res = await fetch(\n      `${process.env.NEXT_PUBLIC_SERVER_URI}/logs/metrics/stream`,\n      {\n        headers: {\n          Authorization: `Bearer ${token}`,\n        },\n        cache: \"no-store\",\n        next: { revalidate: 0 },\n      },\n    );\n\n    if (!res.body) {\n      return Response.json(\n        { error: \"Upstream stream unavailable\" },\n        { status: res.status },\n      );\n    }\n\n    return new Response(res.body, {\n      headers: {\n        \"Content-Type\": \"text/event-stream\",\n        \"Cache-Control\": \"no-cache\",\n        Connection: \"keep-alive\",\n      },\n    });\n  } catch (error) {\n    console.error(\"System metrics error:\", error);\n    return Response.json({ error: \"Internal Server Error\" }, { status: 500 });\n  }\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c86ef488b7fc15b44": {
+      "id": "c86ef488b7fc15b44",
+      "unit": "u5ff39ca315d59eba",
+      "text": "Create a log event from RUM events.",
+      "inputs": [
+        "projectId",
+        "event",
+        "observedAt"
+      ],
+      "outputs": [
+        "LogEvent"
+      ],
+      "unknowns": [
+        "How the `event` input is structured and validated."
+      ],
+      "citations": [
+        {
+          "source": "evidence:1cc14dc882ba1a961bb0a63fb600174b61ccde45dbdeb1e6b2bb740f712091fd",
+          "file": "services/src/sse/realtimeLogEvent.ts",
+          "startLine": 42,
+          "endLine": 109,
+          "contentHash": "c491e8394777b2f4a1966a9815d10c86325f1121404d998155f47cc6dd2fc7f9",
+          "fileHash": "2dec32657ab04bb32ba71a727ea7bbba08fd05566162f7fce54097f4b704050a",
+          "kind": "implementation",
+          "quote": "export function rumLiveLog(\n  projectId: string,\n  event: RumEvent,\n  observedAt: string,\n  retentionDays: number,\n  ingestedAt = observedAt,\n): LogEvent {\n  const network = event as NetworkEvent,\n    js = event as JavaScriptErrorEvent;\n  const isJs = event.type === 'javascript_error',\n    isSummary = event.type === 'network_summary';\n  const slow = !isSummary && network.reason === 'slow_response';\n  const level =\n    isJs || (!isSummary && !slow) ? 'error' : slow ? 'warn' : 'info';\n  const subgroup = isJs\n    ? 'javascript_error'\n    : isSummary\n      ? 'network_summary'\n      : network.reason!;\n  const label = isJs\n    ? 'JavaScript error'\n    : isSummary\n      ? 'Network summary'\n      : slow\n        ? 'Slow response'\n        : network.reason === 'transport_failure'\n          ? 'Transport failure'\n          : 'HTTP 5xx';\n  const message = isJs\n    ? `${js.name}: ${js.message}`\n    : `${label} · ${network.method} ${network.endpoint}${network.status == null ? '' : ` · HTTP ${network.status}`}${isSummary ? ` · ${network.requests} requests` : ''}`;\n  return {\n    id: rumLogId(projectId, event.eventId),\n    timestamp: new Date(event.timestamp).toISOString(),\n    observedTimestamp: observedAt,\n    ingestedAt,\n    level,\n    severityNumber: level === 'error' ? 17 : level === 'warn' ? 13 : 9,\n    message,\n    eventName: event.type,\n    serviceName: 'Browser',\n    source: 'browser',\n    environment: event.environment ?? 'development',\n    attributes: {\n      ...event,\n      ...(isJs\n        ? {}\n        : {\n            'http.request.method': network.method,\n            'http.route': network.endpoint,\n            'http.response.status_code': network.status,\n          }),\n    },\n    resource: { 'service.name': 'Browser' },\n    scope: { name: 'oneminutelogs/browser', version: null },\n    traceId: null,\n    spanId: null,\n    traceFlags: 0,\n    fingerprint: isJs ? js.fingerprint : null,\n    retentionDays,\n    grouping: {\n      parentGroup: isJs ? 'application' : 'api_network',\n      subgroupId: `rum:${subgroup}`,\n      subgroupName: label,\n      classification: 'matched',\n    },\n  };\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c8870b822689e61cd": {
+      "id": "c8870b822689e61cd",
+      "unit": "ue09762855dab9f51",
+      "text": "Return the fetched data if the request is successful.",
+      "inputs": [
+        "res"
+      ],
+      "outputs": [
+        "NextResponse.json(data)"
+      ],
+      "unknowns": [],
+      "citations": [
+        {
+          "source": "evidence:a1b15d56cacd139d58f55d87343a185d12d09732c0d03023bfb9beaec2eafe9c",
+          "file": "apps/admin-dashboard/app/api/explorer/clickhouse/route.ts",
+          "startLine": 5,
+          "endLine": 40,
+          "contentHash": "85cbf1389098d3f38e8c2e5296accaa54972a2e6c7fdc9acf235facd4a949180",
+          "fileHash": "b42ca1bc93c2d173cd70ec59e8fa49119af27bdeaa6c9fe56f81aeaaf251d6f0",
+          "kind": "implementation",
+          "quote": "export async function GET(request: Request) {\n  try {\n    const { searchParams } = new URL(request.url);\n    const upstreamUrl = new URL(\n      `${process.env.NEXT_PUBLIC_API_URL}/explore-clickhouse`,\n    );\n\n    for (const key of [\"page\", \"pageSize\"]) {\n      const value = searchParams.get(key);\n      if (value) upstreamUrl.searchParams.set(key, value);\n    }\n\n    const res = await fetch(upstreamUrl, {\n      headers: {\n        \"x-internal-key\": `${process.env.INTERNAL_API_KEY}`,\n      },\n      cache: \"no-store\",\n    });\n\n    if (!res.ok) {\n      return NextResponse.json(\n        { error: \"Failed to fetch ClickHouse explorer data\" },\n        { status: res.status },\n      );\n    }\n\n    const data = await res.json();\n    return NextResponse.json(data);\n  } catch (error) {\n    console.error(\"ClickHouse explorer error:\", error);\n    return NextResponse.json(\n      { error: \"Internal Server Error\" },\n      { status: 500 },\n    );\n  }\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c8b4302b73ae2ab5b": {
+      "id": "c8b4302b73ae2ab5b",
+      "unit": "uee64ce3844ab8b1b",
+      "text": "Converts a ClickHouse row into a LogEvent object.",
+      "inputs": [
+        "ProductionRow"
+      ],
+      "outputs": [
+        "LogEvent"
+      ],
+      "unknowns": [
+        "How `clickhouse-log.transformer.ts` is used in the product."
+      ],
+      "citations": [
+        {
+          "source": "evidence:c7e6ca683822629a82520b6aa2d0dd91b6b36f6b35f58be62d32d92560d8be96",
+          "file": "services/src/modules/logs/transformers/log-event.transformer.ts",
+          "startLine": 148,
+          "endLine": 184,
+          "contentHash": "b7903d3e8002ae7343553bd4c34c30e61ce64334c1079e5aaa7e2549fd58520f",
+          "fileHash": "549d17e38dbedc6fe28a7d5db5b9fb2e000ea443de0ef1f3aa4f65f4976c1c60",
+          "kind": "implementation",
+          "quote": "export function toLogEvent(row: ProductionRow): LogEvent {\n  const severityNumber = Number(row.SeverityNumber) || 0;\n  const resource = coerceMap(row.ResourceAttributes);\n  const observedTimestamp = toIso(row.ObservedTimestamp);\n\n  return {\n    id: createHash('sha1')\n      .update(`${row.ProjectId}|${row.Timestamp}|${row.SpanId}|${row.Body}`)\n      .digest('hex')\n      .slice(0, 24),\n    timestamp: toIso(row.Timestamp),\n    observedTimestamp,\n    ingestedAt: toIso(row.IngestedAt) || observedTimestamp,\n    level: levelFromSeverity(row.SeverityText, severityNumber),\n    severityNumber,\n    message: row.Body ?? '',\n    eventName: nonEmpty(row.EventName),\n    serviceName: row.ServiceName ?? '',\n    environment:\n      stringOrNull(resource['deployment.environment.name']) ??\n      stringOrNull(resource['deployment.environment']),\n    attributes: coerceMap(row.LogAttributes),\n    resource,\n    scope: {\n      name: nonEmpty(row.ScopeName),\n      version: nonEmpty(row.ScopeVersion),\n    },\n    traceId: nonEmpty(row.TraceId),\n    spanId: nonEmpty(row.SpanId),\n    traceFlags: Number(row.TraceFlags) || 0,\n    fingerprint:\n      row.Fingerprint && String(row.Fingerprint) !== '0'\n        ? String(row.Fingerprint)\n        : null,\n    retentionDays: Number(row.RetentionDays) || 0,\n  };\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c8c20758532e4bfed": {
+      "id": "c8c20758532e4bfed",
+      "unit": "u4ddf77229debce61",
+      "text": "Generate a SHA-256 hash of a given string.",
+      "inputs": [
+        "string"
+      ],
+      "outputs": [
+        "string"
+      ],
+      "unknowns": [
+        "No direct calls to this function, but referenced in other functions."
+      ],
+      "citations": [
+        {
+          "source": "evidence:0773f9752ef97f040b4dc2614b7eb9f7b892acfa0bb8d6997150c540d1e1225f",
+          "file": "services/src/modules/extension/extension.service.ts",
+          "startLine": 366,
+          "endLine": 368,
+          "contentHash": "0520c56022a548d3a2ca3cf92d33db50b05c962493b574bd897d26400ff0b662",
+          "fileHash": "d2712d602b6fd1b66602635182d830c374d901f79eff1fc2972a2f7ab2e50b75",
+          "kind": "implementation",
+          "quote": "function sha256Hex(input: string): string {\n  return createHash('sha256').update(input).digest('hex');\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c8e840fc3aeb57dc3": {
+      "id": "c8e840fc3aeb57dc3",
+      "unit": "u5ff39ca315d59eba",
+      "text": "Process incoming RUM messages and handle them according to their state.",
+      "inputs": [
+        "message",
+        "decode",
+        "processor"
+      ],
+      "outputs": [
+        "RumProcessingResult"
+      ],
+      "unknowns": [
+        "How the `message` is decoded and validated, and how the `processor` processes the message."
+      ],
+      "citations": [
+        {
+          "source": "evidence:650080dca7e2375ae0c9fe54b749388932a29d80ac812fb5db9b8aa8aee7c71d",
+          "file": "services/src/nats/rum.consumer.ts",
+          "startLine": 18,
+          "endLine": 79,
+          "contentHash": "bb414ebd5c2c6fe0fc8c54da9cd59ee07390134ffe57e8243e7e8ee89f3cd563",
+          "fileHash": "5bc26a22f5ee752bcf8576bae122c151261a0961c752734a87a89a0a3bce1592",
+          "kind": "implementation",
+          "quote": "export async function processRumDelivery(\n  message: Pick<JsMsg, 'data' | 'ack' | 'nak' | 'term'>,\n  decode: (data: Uint8Array) => unknown,\n  processor: RumProcessor,\n  print: (\n    result: RumProcessingResult,\n    input: ReturnType<typeof validateRumMessage>,\n  ) => void | Promise<void> = () => {},\n  validate: typeof validateRumMessage = validateRumMessage,\n  storage?: Pick<RumStorage, 'persist'>,\n  telemetryUsage?: Pick<TelemetryUsageService, 'record'>,\n  handoff?: {\n    accepted(\n      input: ReturnType<typeof validateRumMessage>,\n      persisted?: Awaited<ReturnType<RumStorage['persist']>>,\n    ): Promise<void>;\n    rejected(): Promise<void>;\n  },\n): Promise<boolean> {\n  let input: ReturnType<typeof validateRumMessage>;\n  try {\n    input = validate(decode(message.data));\n  } catch {\n    // Invalid/retired wire schemas cannot recover on redelivery.\n    console.warn(\n      handoff\n        ? '[RUM message rejected] invalid schema; durable invalid-source outcome required'\n        : '[RUM message rejected] unsupported or invalid schema; delivery terminated',\n    );\n    try {\n      await handoff?.rejected();\n    } catch {\n      message.nak(1000);\n      return false;\n    }\n    message.term();\n    return false;\n  }\n  try {\n    const persisted = await storage?.persist(input);\n    const rejected = new Set([\n      ...(persisted?.conflicts ?? []),\n      ...(persisted?.expired ?? []),\n    ]);\n    if (telemetryUsage)\n      await telemetryUsage.record(\n        input.accounting,\n        input.events\n          .filter((event) => !rejected.has(event.eventId))\n          .map(billableRum),\n      );\n    const result = processor.process(input, persisted);\n    await print(result, input);\n    await handoff?.accepted(input, persisted);\n    message.ack();\n    return true;\n  } catch {\n    console.warn('[RUM processing failed] message retained for retry');\n    message.nak(1000);\n    return false;\n  }\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        },
+        {
+          "source": "evidence:68545587117dbb942e4ede43b70f04ee1b9f0e27e0568ef51329e6798951c0b6",
+          "file": "services/src/nats/rum.consumer.ts",
+          "startLine": 82,
+          "endLine": 163,
+          "contentHash": "c3078fe13d98102bc9bf0adfeb07c11a49ad1d34a6ab51ed94f85347d4185104",
+          "fileHash": "5bc26a22f5ee752bcf8576bae122c151261a0961c752734a87a89a0a3bce1592",
+          "kind": "implementation",
+          "quote": "export async function startRumConsumer(\n  retention?: RumRetention,\n  telemetryUsage?: TelemetryUsageService,\n  anomaly?: AnomalySourceHandoff,\n) {\n  if (running) throw new Error('RUM consumer is already running');\n  running = true;\n  let timer: ReturnType<typeof setInterval> | undefined;\n  try {\n    const { nc, jc } = await getNats();\n    const js = nc.jetstream();\n    const options = consumerOpts();\n    options.durable(RUM_DURABLE);\n    options.manualAck();\n    options.ackExplicit();\n    options.deliverTo('oml.rum.worker');\n    options.maxAckPending(1);\n    options.ackWait(30_000);\n    options.bindStream(RUM_STREAM);\n    // No queue group: JetStream refuses an additional binding to an active push durable.\n    const subscription = await js.subscribe(RUM_SUBJECT, options);\n    const processor = new RumProcessor();\n    const storage = new RumStorage(\n      undefined,\n      retention ? (projectId) => retention.forProject(projectId) : undefined,\n    );\n    console.log('[RUM worker] ready (single instance, ClickHouse persistence)');\n    timer = setInterval(() => {\n      try {\n        processor.expire();\n      } catch {\n        console.warn('[RUM cleanup failed]');\n      }\n    }, 60_000);\n    timer.unref();\n    for await (const message of subscription) {\n      try {\n        if (anomaly && (await anomaly.control(message, 'rum'))) continue;\n      } catch {\n        message.nak(1000);\n        continue;\n      }\n      await processRumDelivery(\n        message,\n        (data) => jc.decode(data),\n        processor,\n        (result, input) => {\n          try {\n            publishProjectLogs(\n              nc,\n              jc,\n              result.events.map((event) => ({\n                projectId: result.projectId,\n                event: rumLiveLog(\n                  result.projectId,\n                  event,\n                  new Date(input.receivedAt).toISOString(),\n                  input.storage?.retentionDays ?? 0,\n                ),\n              })),\n            );\n          } catch {\n            console.warn('[RUM live delivery interrupted]');\n          }\n        },\n        validateRumMessage,\n        storage,\n        telemetryUsage,\n        anomaly\n          ? {\n              accepted: (input, persisted) =>\n                anomaly.rum(message, input, persisted),\n              rejected: () => anomaly.rejected(message, 'rum'),\n            }\n          : undefined,\n      );\n    }\n  } finally {\n    clearInterval(timer);\n    running = false;\n  }\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c968eb95b918128bc": {
+      "id": "c968eb95b918128bc",
+      "unit": "uc1ce23639c09848b",
+      "text": "Provide documentation for SDK configuration options and best practices.",
+      "inputs": [
+        "pageSections: array of section objects",
+        "options: array of configuration options"
+      ],
+      "outputs": [
+        "Documentation content rendered"
+      ],
+      "unknowns": [
+        "Exact content of options array"
+      ],
+      "citations": [
+        {
+          "source": "x68bd13903489e901:prefix",
+          "file": "apps/landing-page/app/docs/configuration/page.tsx",
+          "startLine": 1,
+          "endLine": 22,
+          "contentHash": "1dd13d47cde5cffab22011ea3538f024d5cf33af6f5482f2c4d351d04f9d683e",
+          "fileHash": "ac5672af5b71ee802e88a1fbd6b849a67b9a4443c3b595f687a30a958365164d",
+          "kind": "implementation",
+          "quote": "\"use client\";\n\nimport Link from \"next/link\";\nimport { useEffect, useState } from \"react\";\nimport { ArrowRight, Check, Copy } from \"lucide-react\";\n\nconst pageSections = [\n  { id: \"overview\", label: \"Overview\" },\n  { id: \"create-logger\", label: \"Create a logger\" },\n  { id: \"options\", label: \"Options\" },\n  { id: \"using-logger\", label: \"Using the logger\" },\n  { id: \"best-practices\", label: \"Best practices\" },\n  { id: \"after-init\", label: \"After initialization\" },\n  { id: \"no-manual-setup\", label: \"No manual setup\" },\n  { id: \"whats-next\", label: \"What's next?\" },\n];\n\nconst options = [\n  {\n    name: \"apiKey\",\n    required: true,\n",
+          "citationScope": "captured-symbol-or-context-range"
+        },
+        {
+          "source": "brief:f5d6c59270cb9fbd2e451b78",
+          "file": "apps/landing-page/CLAUDE.md",
+          "startLine": 1,
+          "endLine": 1,
+          "contentHash": "918b1c90559355ef78f33fdf3562f2b021ef8bdfd8a5c8415e5decd44934de55",
+          "fileHash": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+          "kind": "documentation-claim",
+          "quote": "@AGENTS.md",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "mixed",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c96c003bcafba5845": {
+      "id": "c96c003bcafba5845",
+      "unit": "uee64ce3844ab8b1b",
+      "text": "Maps an array of ClickHouse rows into an array of LogEvent objects.",
+      "inputs": [
+        "ProductionRow[]"
+      ],
+      "outputs": [
+        "LogEvent[]"
+      ],
+      "unknowns": [],
+      "citations": [
+        {
+          "source": "evidence:d0088bd2b2bbce153b9f82fc26afd869b2c4136070bcda09791695a44842c730",
+          "file": "services/src/modules/logs/transformers/log-event.transformer.ts",
+          "startLine": 186,
+          "endLine": 188,
+          "contentHash": "8da5aa78daa0ead69888de361ed73058b379ffe2e265d396e89f6ffd987fb8d8",
+          "fileHash": "549d17e38dbedc6fe28a7d5db5b9fb2e000ea443de0ef1f3aa4f65f4976c1c60",
+          "kind": "implementation",
+          "quote": "export function toLogEvents(rows: ProductionRow[]): LogEvent[] {\n  return rows.map(toLogEvent);\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "c9d264346a265c102": {
+      "id": "c9d264346a265c102",
+      "unit": "u20c2d4d8f3ea3636",
+      "text": "Classify log entries into subgroups.",
+      "inputs": [
+        "ClickHouseLogRow[]"
+      ],
+      "outputs": [
+        "ClassificationResult[]"
+      ],
+      "unknowns": [
+        "Error handling for unclassifiable logs"
+      ],
+      "citations": [
+        {
+          "source": "evidence:98c964f8e55dc39c5aab52134b603e2aec641eff4ed096a45bfc8e2a0fe5b08f",
+          "file": "services/src/modules/logs/smart-grouping/ingress.ts",
+          "startLine": 16,
+          "endLine": 67,
+          "contentHash": "c0d6ba688ac2494604a3086634544025b17489836a5f98c71d7444f2a281e78d",
+          "fileHash": "14d0ee2d12025d7ee3af9f0a8a79d6e9622869fd0ba76ceea29dd3d494c08f33",
+          "kind": "implementation",
+          "quote": "export function groupLogBatch(rows: readonly ClickHouseLogRow[]) {\n  if (rows.length > 5000) throw new Error('Grouping batch exceeds limit');\n  const definitions = new Map<string, SubgroupDefinition>();\n  const events = rows.map((row) => {\n    let result: ClassificationResult;\n    try {\n      result = classifyLog(row);\n    } catch {\n      const identity: SubgroupIdentity = {\n        projectId: row.ProjectId,\n        serviceName: row.ServiceName,\n        environment:\n          row.ResourceAttributes['deployment.environment.name'] ?? '',\n        category: 'other',\n        operationId: 'unclassified',\n        outcome: 'unknown',\n        severityText: row.SeverityText,\n        dimensions: {},\n        identityVersion: IDENTITY_VERSION,\n      };\n      result = {\n        category: 'other',\n        status: 'error',\n        matchedRule: null,\n        evidence: [],\n        reasonCode: 'invalid_normalized_input',\n        classifierVersion: CLASSIFIER_VERSION,\n        subgroup: {\n          id: subgroupFingerprint(identity),\n          name: 'Unclassified Logs',\n          patternTemplate: 'unclassified',\n          identity,\n        },\n      };\n    }\n    let definition: SubgroupDefinition;\n    try {\n      definition = validateSubgroupDefinition(\n        row.ProjectId,\n        subgroupDefinition(result, 1),\n      );\n    } catch {\n      return { ...row, SubgroupId: '' };\n    } // Valid logs outside catalog bounds remain unclassified.\n    const prior = definitions.get(definition.SubgroupId);\n    if (prior && JSON.stringify(prior) !== JSON.stringify(definition))\n      throw new Error('Conflicting subgroup definitions');\n    definitions.set(definition.SubgroupId, definition);\n    return { ...row, SubgroupId: definition.SubgroupId };\n  });\n  return { events, subgroupDefinitions: [...definitions.values()] };\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "ca0affafa0b97c88a": {
+      "id": "ca0affafa0b97c88a",
+      "unit": "uee64ce3844ab8b1b",
+      "text": "Converts a string value to an ISO 8601 timestamp.",
+      "inputs": [
+        "string | undefined | null"
+      ],
+      "outputs": [
+        "string"
+      ],
+      "unknowns": [],
+      "citations": [
+        {
+          "source": "evidence:2087195cb56f0f1ff1227c65cd6d248b82afdde22984ada7ded2652f5f0b387a",
+          "file": "services/src/modules/logs/transformers/log-event.transformer.ts",
+          "startLine": 103,
+          "endLine": 111,
+          "contentHash": "801448a9607ace60f3f313f3b599a24b1f3f48b1c13ad61d46874222724a08d4",
+          "fileHash": "549d17e38dbedc6fe28a7d5db5b9fb2e000ea443de0ef1f3aa4f65f4976c1c60",
+          "kind": "implementation",
+          "quote": "function toIso(value: string | undefined | null): string {\n  if (!value) return '';\n  let v = String(value).trim();\n  if (!v) return '';\n  v = v.replace(' ', 'T').replace(/(\\.\\d{3})\\d+/, '$1');\n  if (!/[zZ]$|[+-]\\d{2}:?\\d{2}$/.test(v)) v += 'Z';\n  const date = new Date(v);\n  return Number.isNaN(date.getTime()) ? String(value) : date.toISOString();\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "ca404505f87385e6e": {
+      "id": "ca404505f87385e6e",
+      "unit": "ue09762855dab9f51",
+      "text": "Send a request to the upstream API with headers and cache settings.",
+      "inputs": [
+        "upstreamUrl",
+        "INTERNAL_API_KEY"
+      ],
+      "outputs": [
+        "res"
+      ],
+      "unknowns": [
+        "What happens if the upstream API returns non-200 status codes."
+      ],
+      "citations": [
+        {
+          "source": "evidence:a1b15d56cacd139d58f55d87343a185d12d09732c0d03023bfb9beaec2eafe9c",
+          "file": "apps/admin-dashboard/app/api/explorer/clickhouse/route.ts",
+          "startLine": 5,
+          "endLine": 40,
+          "contentHash": "85cbf1389098d3f38e8c2e5296accaa54972a2e6c7fdc9acf235facd4a949180",
+          "fileHash": "b42ca1bc93c2d173cd70ec59e8fa49119af27bdeaa6c9fe56f81aeaaf251d6f0",
+          "kind": "implementation",
+          "quote": "export async function GET(request: Request) {\n  try {\n    const { searchParams } = new URL(request.url);\n    const upstreamUrl = new URL(\n      `${process.env.NEXT_PUBLIC_API_URL}/explore-clickhouse`,\n    );\n\n    for (const key of [\"page\", \"pageSize\"]) {\n      const value = searchParams.get(key);\n      if (value) upstreamUrl.searchParams.set(key, value);\n    }\n\n    const res = await fetch(upstreamUrl, {\n      headers: {\n        \"x-internal-key\": `${process.env.INTERNAL_API_KEY}`,\n      },\n      cache: \"no-store\",\n    });\n\n    if (!res.ok) {\n      return NextResponse.json(\n        { error: \"Failed to fetch ClickHouse explorer data\" },\n        { status: res.status },\n      );\n    }\n\n    const data = await res.json();\n    return NextResponse.json(data);\n  } catch (error) {\n    console.error(\"ClickHouse explorer error:\", error);\n    return NextResponse.json(\n      { error: \"Internal Server Error\" },\n      { status: 500 },\n    );\n  }\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "ca46afacf3c6a0705": {
+      "id": "ca46afacf3c6a0705",
+      "unit": "uc1ce23639c09848b",
+      "text": "Display a code block with a copy button that copies the code to the clipboard.",
+      "inputs": [
+        "children: string"
+      ],
+      "outputs": [
+        "Copied state updated",
+        "Code copied to clipboard"
+      ],
+      "unknowns": [
+        "Exact timing of the copied state update"
+      ],
+      "citations": [
+        {
+          "source": "evidence:9960dfd5a2b12497d02c6d19af041c2dcf6c74e6a4abef89e4c11ca7d4d5fae9",
+          "file": "apps/landing-page/app/docs/configuration/page.tsx",
+          "startLine": 63,
+          "endLine": 96,
+          "contentHash": "512baa5a19cc5832148578e5f3048f30bff6e0d532d7be7e56a52f1afcef5932",
+          "fileHash": "ac5672af5b71ee802e88a1fbd6b849a67b9a4443c3b595f687a30a958365164d",
+          "kind": "implementation",
+          "quote": "function CodeBlock({ children }: { children: string }) {\n  const [copied, setCopied] = useState(false);\n\n  const copyCode = async () => {\n    await navigator.clipboard.writeText(children);\n    setCopied(true);\n    window.setTimeout(() => setCopied(false), 1400);\n  };\n\n  return (\n    <div className=\"group relative mt-3 rounded-xl border border-white/10 bg-[#17171a] shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]\">\n      <button\n        type=\"button\"\n        onClick={copyCode}\n        className=\"absolute right-3 top-3 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-white/10 bg-[#202025] px-2.5 text-xs font-medium text-slate-400 transition-colors hover:border-white/20 hover:bg-[#25252b] hover:text-slate-100\"\n      >\n        {copied ? (\n          <>\n            <Check className=\"h-3.5 w-3.5 text-emerald-300\" />\n            Copied\n          </>\n        ) : (\n          <>\n            <Copy className=\"h-3.5 w-3.5\" />\n            Copy\n          </>\n        )}\n      </button>\n      <pre className=\"overflow-x-auto p-4 pr-24 text-sm leading-6 text-slate-300\">\n        <code>{children}</code>\n      </pre>\n    </div>\n  );\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "caa2f8a9b47b57c74": {
+      "id": "caa2f8a9b47b57c74",
+      "unit": "u4e576673a24e1f96",
+      "text": "Publish validated system telemetry events to a NATS stream.",
+      "inputs": [
+        "events",
+        "userId",
+        "sessionId"
+      ],
+      "outputs": [
+        "accepted"
+      ],
+      "unknowns": [
+        "Error handling for NATS publish failures"
+      ],
+      "citations": [
+        {
+          "source": "evidence:5ddaa9a9413ce553b1a09e12db98427873135fe51070070f8f5f86ddbf5a397a",
+          "file": "services/src/modules/extension/extension.controller.ts",
+          "startLine": 57,
+          "endLine": 79,
+          "contentHash": "c44d535cf739d5052546460ec28b155abc5c7a7fca0df595ccc5e2cd34be3c88",
+          "fileHash": "b3009317ce18f9dd328a06fc1e69cf4e487873b75e2b343c612a5bb5f2197781",
+          "kind": "implementation",
+          "quote": "@Post('system-telemetry')\n  @UseGuards(ExtensionAuthGuard)\n  @HttpCode(202)\n  @Header('Cache-Control', 'no-store')\n  async systemTelemetry(@Req() req: any, @Body() body: unknown) {\n    const source = systemSessionSource(req.extensionSession);\n    const events = validateSystemEvents(body);\n    try {\n      await publishSystemBatch({\n        version: 1,\n        userId: req.extensionSession.userId,\n        sessionId: req.extensionSession.id,\n        source,\n        receivedAt: Date.now(),\n        events,\n      });\n    } catch {\n      throw new ServiceUnavailableException(\n        'System telemetry temporarily unavailable',\n      );\n    }\n    return { accepted: events.length };\n  }",
+          "citationScope": "captured-symbol-or-context-range"
+        },
+        {
+          "source": "evidence:ee2c2d0715ef3a69477c3f1255920f315932851a4c1c2e5f21ea8b26c97ce939",
+          "file": "services/src/nats/producer.ts",
+          "startLine": 54,
+          "endLine": 58,
+          "contentHash": "c31b433229545bd48622e42d1692c9238d86cd3cb3030410e5432749aad2c573",
+          "fileHash": "9e57f60cedd88b3b80589469b8e0b7a15406118260c104cc9649f28a58dd0809",
+          "kind": "implementation",
+          "quote": "export async function publishSystemBatch(payload:import('../modules/extension/system-telemetry').SystemEnvelope){\n const {nc,jc}=await getNats();const encoded=jc.encode(payload);\n if(!nc.info?.max_payload||encoded.byteLength>nc.info.max_payload)throw new LogPayloadTooLargeError();\n await nc.jetstream().publish(SYSTEM_SUBJECT,encoded,{msgID:payload.sessionId+':'+payload.events.map(event=>event.eventId).join(':')});\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "cb5a54bab48db522a": {
+      "id": "cb5a54bab48db522a",
+      "unit": "u02836916778724f9",
+      "text": "Stream the fetched metrics data to the client.",
+      "inputs": [
+        "res.body"
+      ],
+      "outputs": [
+        "Response"
+      ],
+      "unknowns": [
+        "streaming implementation details"
+      ],
+      "citations": [
+        {
+          "source": "evidence:cc6803eea3a78127788e5dfdd3249397033b4838b4a7fd1cd13829951623a6cc",
+          "file": "apps/main-dashboard/app/api/live-metrics/route.ts",
+          "startLine": 3,
+          "endLine": 41,
+          "contentHash": "d03e4f382602f5c7749d9db2f0eede3f786c83b1eef50cd526990842e0a7f308",
+          "fileHash": "2ad3765b445c22469cba456bb432193582b7f0568a0998754d3fb641601c8eb7",
+          "kind": "implementation",
+          "quote": "export async function GET() {\n  try {\n    const { getToken } = await auth();\n    const token = await getToken();\n\n    if (!token) {\n      return Response.json({ error: \"Unauthorized\" }, { status: 401 });\n    }\n\n    const res = await fetch(\n      `${process.env.NEXT_PUBLIC_SERVER_URI}/logs/metrics/stream`,\n      {\n        headers: {\n          Authorization: `Bearer ${token}`,\n        },\n        cache: \"no-store\",\n        next: { revalidate: 0 },\n      },\n    );\n\n    if (!res.body) {\n      return Response.json(\n        { error: \"Upstream stream unavailable\" },\n        { status: res.status },\n      );\n    }\n\n    return new Response(res.body, {\n      headers: {\n        \"Content-Type\": \"text/event-stream\",\n        \"Cache-Control\": \"no-cache\",\n        Connection: \"keep-alive\",\n      },\n    });\n  } catch (error) {\n    console.error(\"System metrics error:\", error);\n    return Response.json({ error: \"Internal Server Error\" }, { status: 500 });\n  }\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "cc1f98691974e9860": {
+      "id": "cc1f98691974e9860",
+      "unit": "u02836916778724f9",
+      "text": "Fetch live metrics data from the server.",
+      "inputs": [
+        "process.env.NEXT_PUBLIC_SERVER_URI",
+        "auth",
+        "getToken"
+      ],
+      "outputs": [
+        "res.body"
+      ],
+      "unknowns": [
+        "server URI",
+        "auth and getToken implementation details"
+      ],
+      "citations": [
+        {
+          "source": "evidence:cc6803eea3a78127788e5dfdd3249397033b4838b4a7fd1cd13829951623a6cc",
+          "file": "apps/main-dashboard/app/api/live-metrics/route.ts",
+          "startLine": 3,
+          "endLine": 41,
+          "contentHash": "d03e4f382602f5c7749d9db2f0eede3f786c83b1eef50cd526990842e0a7f308",
+          "fileHash": "2ad3765b445c22469cba456bb432193582b7f0568a0998754d3fb641601c8eb7",
+          "kind": "implementation",
+          "quote": "export async function GET() {\n  try {\n    const { getToken } = await auth();\n    const token = await getToken();\n\n    if (!token) {\n      return Response.json({ error: \"Unauthorized\" }, { status: 401 });\n    }\n\n    const res = await fetch(\n      `${process.env.NEXT_PUBLIC_SERVER_URI}/logs/metrics/stream`,\n      {\n        headers: {\n          Authorization: `Bearer ${token}`,\n        },\n        cache: \"no-store\",\n        next: { revalidate: 0 },\n      },\n    );\n\n    if (!res.body) {\n      return Response.json(\n        { error: \"Upstream stream unavailable\" },\n        { status: res.status },\n      );\n    }\n\n    return new Response(res.body, {\n      headers: {\n        \"Content-Type\": \"text/event-stream\",\n        \"Cache-Control\": \"no-cache\",\n        Connection: \"keep-alive\",\n      },\n    });\n  } catch (error) {\n    console.error(\"System metrics error:\", error);\n    return Response.json({ error: \"Internal Server Error\" }, { status: 500 });\n  }\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "ccbb2debd13fb4bca": {
+      "id": "ccbb2debd13fb4bca",
+      "unit": "ue09762855dab9f51",
+      "text": "Parse query parameters from the request URL.",
+      "inputs": [
+        "request"
+      ],
+      "outputs": [
+        "upstreamUrl"
+      ],
+      "unknowns": [
+        "How query parameters are used in the upstream URL."
+      ],
+      "citations": [
+        {
+          "source": "evidence:a1b15d56cacd139d58f55d87343a185d12d09732c0d03023bfb9beaec2eafe9c",
+          "file": "apps/admin-dashboard/app/api/explorer/clickhouse/route.ts",
+          "startLine": 5,
+          "endLine": 40,
+          "contentHash": "85cbf1389098d3f38e8c2e5296accaa54972a2e6c7fdc9acf235facd4a949180",
+          "fileHash": "b42ca1bc93c2d173cd70ec59e8fa49119af27bdeaa6c9fe56f81aeaaf251d6f0",
+          "kind": "implementation",
+          "quote": "export async function GET(request: Request) {\n  try {\n    const { searchParams } = new URL(request.url);\n    const upstreamUrl = new URL(\n      `${process.env.NEXT_PUBLIC_API_URL}/explore-clickhouse`,\n    );\n\n    for (const key of [\"page\", \"pageSize\"]) {\n      const value = searchParams.get(key);\n      if (value) upstreamUrl.searchParams.set(key, value);\n    }\n\n    const res = await fetch(upstreamUrl, {\n      headers: {\n        \"x-internal-key\": `${process.env.INTERNAL_API_KEY}`,\n      },\n      cache: \"no-store\",\n    });\n\n    if (!res.ok) {\n      return NextResponse.json(\n        { error: \"Failed to fetch ClickHouse explorer data\" },\n        { status: res.status },\n      );\n    }\n\n    const data = await res.json();\n    return NextResponse.json(data);\n  } catch (error) {\n    console.error(\"ClickHouse explorer error:\", error);\n    return NextResponse.json(\n      { error: \"Internal Server Error\" },\n      { status: 500 },\n    );\n  }\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "cce717be0d1eb552b": {
+      "id": "cce717be0d1eb552b",
+      "unit": "ua4419ed72986ae6c",
+      "text": "Log a message indicating connection to the NATS server.",
+      "inputs": [],
+      "outputs": [],
+      "unknowns": [
+        "Assumption that console.log is available and used for logging."
+      ],
+      "citations": [
+        {
+          "source": "evidence:ffa260ff62978fe9e1719b5e83103ed326e47248718795181f1a8d72c5e4fde2",
+          "file": "services/src/nats/index.ts",
+          "startLine": 6,
+          "endLine": 15,
+          "contentHash": "3a6e3664b0e4dc6b61037ea82dd3d1f3b97699d8463df17d99a123719fbc68f6",
+          "fileHash": "404aa0bb975442415368b97fd8a63425fdbf8d6fd5627fd06a91f16e9d22a9a6",
+          "kind": "implementation",
+          "quote": "export async function getNats() {\n  if (!natsConnection) {\n    natsConnection = await connect({\n      servers: process.env.NATS_URL || 'nats://localhost:4222',\n      name: 'oml-server',\n    });\n    console.log('Connected to Nats');\n  }\n  return { nc: natsConnection, jc };\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "cd4aef6c18c020ad7": {
+      "id": "cd4aef6c18c020ad7",
+      "unit": "ue09762855dab9f51",
+      "text": "Log and return an error response if the request fails.",
+      "inputs": [
+        "error"
+      ],
+      "outputs": [
+        "NextResponse.json({ error: \"Internal Server Error\" }, { status: 500 })"
+      ],
+      "unknowns": [
+        "What error handling is in place for the internal API key."
+      ],
+      "citations": [
+        {
+          "source": "evidence:a1b15d56cacd139d58f55d87343a185d12d09732c0d03023bfb9beaec2eafe9c",
+          "file": "apps/admin-dashboard/app/api/explorer/clickhouse/route.ts",
+          "startLine": 5,
+          "endLine": 40,
+          "contentHash": "85cbf1389098d3f38e8c2e5296accaa54972a2e6c7fdc9acf235facd4a949180",
+          "fileHash": "b42ca1bc93c2d173cd70ec59e8fa49119af27bdeaa6c9fe56f81aeaaf251d6f0",
+          "kind": "implementation",
+          "quote": "export async function GET(request: Request) {\n  try {\n    const { searchParams } = new URL(request.url);\n    const upstreamUrl = new URL(\n      `${process.env.NEXT_PUBLIC_API_URL}/explore-clickhouse`,\n    );\n\n    for (const key of [\"page\", \"pageSize\"]) {\n      const value = searchParams.get(key);\n      if (value) upstreamUrl.searchParams.set(key, value);\n    }\n\n    const res = await fetch(upstreamUrl, {\n      headers: {\n        \"x-internal-key\": `${process.env.INTERNAL_API_KEY}`,\n      },\n      cache: \"no-store\",\n    });\n\n    if (!res.ok) {\n      return NextResponse.json(\n        { error: \"Failed to fetch ClickHouse explorer data\" },\n        { status: res.status },\n      );\n    }\n\n    const data = await res.json();\n    return NextResponse.json(data);\n  } catch (error) {\n    console.error(\"ClickHouse explorer error:\", error);\n    return NextResponse.json(\n      { error: \"Internal Server Error\" },\n      { status: 500 },\n    );\n  }\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "cd8152942e28921eb": {
+      "id": "cd8152942e28921eb",
+      "unit": "u99c4090355faed4a",
+      "text": "Return a response with appropriate status code and headers based on the scenario.",
+      "inputs": [
+        "scenario"
+      ],
+      "outputs": [
+        "Response with status 200, 404, or 500 and headers"
+      ],
+      "unknowns": [],
+      "citations": [
+        {
+          "source": "evidence:341f465ef87acf86e3d38addd088b59cf1df41181e84ae61a52b6976c9272e80",
+          "file": "apps/demo/app/api/rum-test/[scenario]/route.ts",
+          "startLine": 2,
+          "endLine": 17,
+          "contentHash": "520099d74adbd1ca6e7c6ae38eda5d3fa53d5c4ac7c29a34fd4bd84608d0d629",
+          "fileHash": "e32c01d6cb6cd452ac0cb782f18a7c4c044bca88db25559814de0df953de629d",
+          "kind": "implementation",
+          "quote": "export async function GET(\n  _request: Request,\n  context: { params: Promise<{ scenario: string }> },\n) {\n  if (process.env.NODE_ENV !== \"development\")\n    return new Response(null, { status: 404 });\n  const { scenario } = await context.params;\n  if (scenario === \"slow\" || scenario === \"abort\")\n    await new Promise((resolve) => setTimeout(resolve, 750));\n  if (scenario === \"origin\")\n    await new Promise((resolve) => setTimeout(resolve, 2000));\n  return new Response(null, {\n    status: scenario === \"failure\" ? 500 : scenario === \"missing\" ? 404 : 200,\n    headers: { \"Cache-Control\": \"no-store\" },\n  });\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "cd960df1e0d30194c": {
+      "id": "cd960df1e0d30194c",
+      "unit": "u35658bb4da2b0450",
+      "text": "Publish RUM messages to a NATS stream.",
+      "inputs": [
+        "message: RumMessage"
+      ],
+      "outputs": [
+        "Promise<void>"
+      ],
+      "unknowns": [
+        "Unresolved calls to `nc.jetstream().publish` and `jc.encode`",
+        "No proof of runtime execution of `getNats`"
+      ],
+      "citations": [
+        {
+          "source": "evidence:fb89da260b2314800c8508068da496c9ccfe5806849649e7e3388873cd13b6ec",
+          "file": "services/src/nats/rum.producer.ts",
+          "startLine": 11,
+          "endLine": 19,
+          "contentHash": "c08bc1bdc6b2b4bae338fe75041fff9c0f8004e949caa88f8c7958e58df26518",
+          "fileHash": "311d4dd9853b68b904dda883d3c205691ed1172d442490356685316a45ec6625",
+          "kind": "implementation",
+          "quote": "async publish(message: RumMessage): Promise<void> {\n    const { nc, jc } = await getNats();\n    const ack = await nc.jetstream().publish(RUM_SUBJECT, jc.encode(message), {\n      msgID: rumMessageId(message.projectId, message.batchId),\n      timeout: 3000,\n    });\n    if (ack.stream !== RUM_STREAM)\n      throw new Error('Unexpected RUM stream acknowledgement');\n  }",
+          "citationScope": "captured-symbol-or-context-range"
+        },
+        {
+          "source": "xefd79c9aaef20f83:prefix",
+          "file": "services/src/nats/rum.producer.ts",
+          "startLine": 1,
+          "endLine": 6,
+          "contentHash": "afe73a44d4c5d093acc34c69e27c36ee8c61f8c5cb9112af13213f5c6bf6b4b9",
+          "fileHash": "311d4dd9853b68b904dda883d3c205691ed1172d442490356685316a45ec6625",
+          "kind": "implementation",
+          "quote": "import { Injectable } from '@nestjs/common';\nimport type { RumMessage } from '../modules/rum/rum.types';\nimport { getNats } from './index';\nimport { RUM_STREAM, RUM_SUBJECT } from './rum.stream';\n\nexport const rumMessageId = ",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "ce2efe30588589504": {
+      "id": "ce2efe30588589504",
+      "unit": "u20c2d4d8f3ea3636",
+      "text": "Persist backend telemetry data.",
+      "inputs": [
+        "LogIngestMessage",
+        "TelemetryUsageService",
+        "SubgroupCatalog"
+      ],
+      "outputs": [
+        "void"
+      ],
+      "unknowns": [
+        "Error handling for invalid grouping envelopes"
+      ],
+      "citations": [
+        {
+          "source": "evidence:9e482cd87220d2e270068e449635133d121155ee5e9ac9df4738e79b700d4cbc",
+          "file": "services/src/telemetry-usage/persistence.ts",
+          "startLine": 9,
+          "endLine": 55,
+          "contentHash": "f0f4470b22fa44940bcf5ceaea77179994ef93e72c91b614a50c62ca437f10d7",
+          "fileHash": "04e1ace5eff1ff396220ebe444d5d52fde6a74cc84681765e745e7adb7982632",
+          "kind": "implementation",
+          "quote": "export async function persistBackendTelemetry(\n  data: LogIngestMessage,\n  storage: { insert(options: any): Promise<any> },\n  usage?: Pick<TelemetryUsageService, 'record'>,\n  catalog?: Pick<SubgroupCatalog, 'write'>,\n) {\n  if (data.accounting && data.accounting.userId !== data.userId)\n    throw new Error('Accounting owner mismatch');\n  backendOccurrenceCount(data);\n  let events = data.events.map(({ SubgroupId: _id, ...row }) => row);\n  if (data.subgroupDefinitions !== undefined) {\n    if (\n      !Array.isArray(data.subgroupDefinitions) ||\n      data.subgroupDefinitions.length > 5000\n    )\n      throw new Error('Invalid grouping envelope');\n    const project = data.events[0]?.ProjectId;\n    if (!project || data.events.some((row) => row.ProjectId !== project))\n      throw new Error('Invalid grouping project');\n    const definitions = data.subgroupDefinitions.map((row) =>\n      validateSubgroupDefinition(project, row),\n    );\n    const ids = new Set(definitions.map((row) => row.SubgroupId));\n    const referenced = new Set(\n      data.events.map((row) => row.SubgroupId).filter(Boolean),\n    );\n    if (\n      ids.size !== definitions.length ||\n      data.events.some(\n        (row) =>\n          typeof row.SubgroupId !== 'string' ||\n          (row.SubgroupId !== '' && !ids.has(row.SubgroupId)),\n      ) ||\n      [...ids].some((id) => !referenced.has(id))\n    )\n      throw new Error('Invalid grouping references');\n    if (!catalog) throw new Error('Subgroup catalog unavailable');\n    await catalog.write(project, definitions);\n    events = data.events;\n  }\n  await storage.insert({\n    table: 'logs.production',\n    values: events,\n    format: 'JSONEachRow',\n  });\n  await usage?.record(data.accounting, [data.events.map(billableLog)]);\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "ce7d29aacbd6a915a": {
+      "id": "ce7d29aacbd6a915a",
+      "unit": "u4ddf77229debce61",
+      "text": "Authorize a user based on provided credentials and session constraints.",
+      "inputs": [
+        "string",
+        "AuthorizeDto"
+      ],
+      "outputs": [
+        "{ code: string; expiresIn: number }"
+      ],
+      "unknowns": [
+        "No direct calls to this function, but referenced in other functions."
+      ],
+      "citations": [
+        {
+          "source": "evidence:8710b442d9c20a41a0914b4d1bb58061ab2e8345e60621af118f2b981c662894",
+          "file": "services/src/modules/extension/extension.service.ts",
+          "startLine": 85,
+          "endLine": 128,
+          "contentHash": "3ceb2b33a85a2f674bcd0ee1b3f26b01bd7c035286759ca6f5ae88f0b1762df0",
+          "fileHash": "d2712d602b6fd1b66602635182d830c374d901f79eff1fc2972a2f7ab2e50b75",
+          "kind": "implementation",
+          "quote": "async authorize(\n    userId: string,\n    dto: AuthorizeDto,\n  ): Promise<{ code: string; expiresIn: number }> {\n    if (!isAllowedRedirect(dto.redirect_uri)) {\n      throw new BadRequestException('redirect_uri is not allowed');\n    }\n\n    // Housekeeping: drop this user's stale grants, then cap pending ones.\n    await this.db\n      .delete(extension_device_grant)\n      .where(\n        and(\n          eq(extension_device_grant.user_id, userId),\n          lt(extension_device_grant.expires_at, new Date()),\n        ),\n      );\n\n    const pending = await this.db\n      .select({ id: extension_device_grant.id })\n      .from(extension_device_grant)\n      .where(\n        and(\n          eq(extension_device_grant.user_id, userId),\n          isNull(extension_device_grant.consumed_at),\n        ),\n      );\n    if (pending.length >= MAX_PENDING_GRANTS_PER_USER) {\n      throw new BadRequestException(\n        'Too many pending sign-in attempts. Try again in a minute.',\n      );\n    }\n\n    const code = randomBytes(32).toString('base64url');\n    await this.db.insert(extension_device_grant).values({\n      code_hash: sha256Hex(code),\n      user_id: userId,\n      code_challenge: dto.code_challenge,\n      redirect_uri: dto.redirect_uri,\n      expires_at: new Date(Date.now() + GRANT_TTL_MS),\n    });\n\n    return { code, expiresIn: Math.floor(GRANT_TTL_MS / 1000) };\n  }",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "ceba81ca0b870d102": {
+      "id": "ceba81ca0b870d102",
+      "unit": "ua4419ed72986ae6c",
+      "text": "Initialize or retrieve an existing NATS connection.",
+      "inputs": [
+        "NATS_URL environment variable"
+      ],
+      "outputs": [
+        "NATS connection object"
+      ],
+      "unknowns": [
+        "Potential issues if the environment variable is not set or the connection fails."
+      ],
+      "citations": [
+        {
+          "source": "evidence:ffa260ff62978fe9e1719b5e83103ed326e47248718795181f1a8d72c5e4fde2",
+          "file": "services/src/nats/index.ts",
+          "startLine": 6,
+          "endLine": 15,
+          "contentHash": "3a6e3664b0e4dc6b61037ea82dd3d1f3b97699d8463df17d99a123719fbc68f6",
+          "fileHash": "404aa0bb975442415368b97fd8a63425fdbf8d6fd5627fd06a91f16e9d22a9a6",
+          "kind": "implementation",
+          "quote": "export async function getNats() {\n  if (!natsConnection) {\n    natsConnection = await connect({\n      servers: process.env.NATS_URL || 'nats://localhost:4222',\n      name: 'oml-server',\n    });\n    console.log('Connected to Nats');\n  }\n  return { nc: natsConnection, jc };\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "cf2aff8c4f44df32a": {
+      "id": "cf2aff8c4f44df32a",
+      "unit": "u5ff39ca315d59eba",
+      "text": "Start the RUM consumer to process incoming messages.",
+      "inputs": [
+        "retention",
+        "telemetryUsage",
+        "anomaly"
+      ],
+      "outputs": [
+        "void"
+      ],
+      "unknowns": [
+        "How the `retention`, `telemetryUsage`, and `anomaly` inputs are used, and how the consumer handles messages."
+      ],
+      "citations": [
+        {
+          "source": "evidence:a88851d3b2f7ae80ced26554d8296dae125b8540e08b66e11ea8a2bf7f3ee751",
+          "file": "services/src/modules/rum/rum.processor.ts",
+          "startLine": 84,
+          "endLine": 194,
+          "contentHash": "99bc0b666aac6a04f4469de95d66f269483f3ba24d0df43455d9001190d3eb72",
+          "fileHash": "97fb0b78cd939c43f232e6a95b1e5bb975de1ae6c4be8a02ca4ec79f069f73da",
+          "kind": "implementation",
+          "quote": "process(\n    message: RumMessage,\n    persisted?: PersistenceResult,\n  ): RumProcessingResult {\n    // Reject a retired/unrecognized category before mutating any deduplication state.\n    for (const event of message.events)\n      if (event.schemaVersion !== 2 || !HEALTH_EVENT_TYPES.includes(event.type))\n        throw new Error('Unsupported RUM event');\n    const fingerprints = message.events.map((event) => hash(event));\n    this.expire();\n    const result: RumProcessingResult = {\n      projectId: message.projectId,\n      batchId: message.batchId,\n      counts: counts(),\n      events: [],\n    };\n    result.counts.received = message.events.length;\n    const batchKey = JSON.stringify([message.projectId, message.batchId]);\n    const fingerprint = hash(fingerprints);\n    const previous = this.batches.get(batchKey);\n    if (previous) {\n      this.touch(this.batches, batchKey, previous);\n      result.counts[\n        previous.fingerprint === fingerprint ? 'duplicate' : 'conflicting'\n      ] = message.events.length;\n    } else {\n      this.batches.set(batchKey, { fingerprint, touchedAt: this.clock });\n      if (this.batches.size > this.limits.batches)\n        this.batches.delete(this.batches.keys().next().value!);\n      message.events.forEach((event, index) => {\n        if (persisted?.conflicts.includes(event.eventId)) {\n          result.counts.conflicting++;\n          return;\n        }\n        if (persisted?.expired.includes(event.eventId)) {\n          result.counts.expired++;\n          return;\n        }\n        const key = JSON.stringify([message.projectId, event.eventId]);\n        const seen = this.events.get(key);\n        if (seen) {\n          this.touch(this.events, key, seen);\n          result.counts[\n            seen.fingerprint === fingerprints[index]\n              ? 'duplicate'\n              : 'conflicting'\n          ]++;\n          return;\n        }\n        this.events.set(key, {\n          fingerprint: fingerprints[index],\n          touchedAt: this.clock,\n        });\n        if (this.events.size > this.limits.events)\n          this.events.delete(this.events.keys().next().value!);\n        if (persisted?.duplicates.includes(event.eventId)) {\n          result.counts.duplicate++;\n          return;\n        }\n        result.counts.consolidated++;\n        const error = event as JavaScriptErrorEvent;\n        if (\n          event.type === 'javascript_error' &&\n          typeof error.occurrences === 'number'\n        ) {\n          result.counts.occurrences += error.occurrences;\n          result.events.push({\n            ...event,\n            source: error.source,\n            name: error.name,\n            message: error.message,\n            frames: error.frames.map((frame) => ({ ...frame })),\n            fingerprint: error.fingerprint,\n            occurrences: error.occurrences,\n            firstSeenAt: error.firstSeenAt,\n            lastSeenAt: error.lastSeenAt,\n          } as JavaScriptErrorEvent);\n        } else if (\n          event.type === 'network_summary' ||\n          event.type === 'network_error'\n        ) {\n          const network = event as NetworkEvent;\n          if (network.type === 'network_summary')\n            result.counts.networkRequests += network.requests ?? 0;\n          else\n            result.counts.networkDiagnosticOccurrences +=\n              network.occurrences ?? 0;\n          result.events.push({\n            ...network,\n            statusBuckets: network.statusBuckets\n              ? { ...network.statusBuckets }\n              : undefined,\n          } as NetworkEvent);\n        } else {\n          result.events.push({\n            schemaVersion: 2,\n            type: event.type,\n            eventId: event.eventId,\n            sessionId: event.sessionId,\n            viewId: event.viewId,\n            tabId: event.tabId,\n            route: event.route,\n            timestamp: event.timestamp,\n          });\n        }\n      });\n    }\n    for (const key of Object.keys(this.totals) as (keyof RumCounts)[])\n      this.totals[key] += result.counts[key];\n    return result;\n  }",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "cf4f98b07aeec4a1c": {
+      "id": "cf4f98b07aeec4a1c",
+      "unit": "ua4419ed72986ae6c",
+      "text": "Import necessary modules for NATS connection and JSON codec.",
+      "inputs": [],
+      "outputs": [],
+      "unknowns": [
+        "No explicit usage of the imported modules in the provided code."
+      ],
+      "citations": [
+        {
+          "source": "x05274a77bfa75f3a:prefix",
+          "file": "services/src/nats/index.ts",
+          "startLine": 1,
+          "endLine": 6,
+          "contentHash": "eaf9a706bc6325022017383e6740b777504d2c1c0027675301dd6ab5a5bd7e82",
+          "fileHash": "404aa0bb975442415368b97fd8a63425fdbf8d6fd5627fd06a91f16e9d22a9a6",
+          "kind": "implementation",
+          "quote": "import { JSONCodec, connect } from 'nats';\n\nconst jc = JSONCodec();\nlet natsConnection: any = null;\n\n",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    },
+    "cf6bd2bd90626389b": {
+      "id": "cf6bd2bd90626389b",
+      "unit": "uee64ce3844ab8b1b",
+      "text": "Converts a string value to a string or null.",
+      "inputs": [
+        "unknown"
+      ],
+      "outputs": [
+        "string | null"
+      ],
+      "unknowns": [],
+      "citations": [
+        {
+          "source": "evidence:09cd11495e6dc05ade3d6f5b33eab2a7b03abe221e3001c9d1286fb804c6efac",
+          "file": "services/src/modules/logs/transformers/log-event.transformer.ts",
+          "startLine": 144,
+          "endLine": 146,
+          "contentHash": "c10562d500afcc79671652557e640827bfc6d1adf25af8ea1b33fbc078565748",
+          "fileHash": "549d17e38dbedc6fe28a7d5db5b9fb2e000ea443de0ef1f3aa4f65f4976c1c60",
+          "kind": "implementation",
+          "quote": "function stringOrNull(value: unknown): string | null {\n  return typeof value === 'string' && value.length > 0 ? value : null;\n}",
+          "citationScope": "captured-symbol-or-context-range"
+        }
+      ],
+      "basis": "implementation-interpretation",
+      "validation": "Supplied source ID and exact host-captured range bound; semantic entailment not automatically proven"
+    }
+  },
+  "capabilities": {
+    "capbb35ce66bc7b80eb": {
+      "id": "capbb35ce66bc7b80eb",
+      "title": "Fetch and stream live metrics data to the client.",
+      "responsibility": "Fetch and stream live metrics data to the client.",
+      "scopeIds": [
+        "u02836916778724f9"
+      ],
+      "operationIds": [
+        "c1dbbf6f9815aa0e8",
+        "c74151410e1560832",
+        "cb5a54bab48db522a",
+        "cc1f98691974e9860"
+      ],
+      "supports": [
+        "c1dbbf6f9815aa0e8",
+        "c74151410e1560832",
+        "cb5a54bab48db522a",
+        "cc1f98691974e9860"
+      ],
+      "status": "provisional",
+      "kind": "responsibility-level-hypothesis",
+      "uncertainty": "Saved responsibility is a hypothesis, not a verified product feature.",
+      "unknowns": [
+        "auth and getToken implementation details",
+        "server URI",
+        "streaming implementation details"
+      ],
+      "assessment": {
+        "role": "capability",
+        "title": "Fetch and stream live metrics data to the client",
+        "outcome": "Provide real-time metrics data to the client",
+        "reason": "The application fetches and streams live metrics data to the client, ensuring real-time updates.",
+        "supports": [
+          "c1dbbf6f9815aa0e8",
+          "c74151410e1560832",
+          "cb5a54bab48db522a",
+          "cc1f98691974e9860"
+        ]
+      },
+      "challenges": [
+        {
+          "id": "capbb35ce66bc7b80eb",
+          "reason": "The exact URI and authentication details are unknown.",
+          "supports": [
+            "c1dbbf6f9815aa0e8",
+            "c74151410e1560832",
+            "cb5a54bab48db522a",
+            "cc1f98691974e9860"
+          ]
+        }
+      ]
+    },
+    "cap94058d645a9d7fdc": {
+      "id": "cap94058d645a9d7fdc",
+      "title": "Publish and broadcast endpoint logs, manage SSE clients, and handle log ingestion.",
+      "responsibility": "Publish and broadcast endpoint logs, manage SSE clients, and handle log ingestion.",
+      "scopeIds": [
+        "u04625d616c97c36d"
+      ],
+      "operationIds": [
+        "c09343856e3539ebe",
+        "c3804a4ab07d76782",
+        "c64c0e6a610887cc0",
+        "c69d1d70631fd6f83"
+      ],
+      "supports": [
+        "c09343856e3539ebe",
+        "c3804a4ab07d76782",
+        "c64c0e6a610887cc0",
+        "c69d1d70631fd6f83"
+      ],
+      "status": "provisional",
+      "kind": "responsibility-level-hypothesis",
+      "uncertainty": "Saved responsibility is a hypothesis, not a verified product feature.",
+      "unknowns": [
+        "The exact conditions under which `safeWrite` returns false.",
+        "The impact of `anomaly` on the log processing flow.",
+        "The specific implementation details of `processSystemDelivery` and `clickhouse` usage."
+      ],
+      "assessment": {
+        "role": "supporting-responsibility",
+        "title": "Manage SSE clients and broadcast logs",
+        "outcome": "Ensure logs are broadcasted and clients are managed",
+        "reason": "The application manages SSE clients and broadcasts logs to them, ensuring real-time log updates.",
+        "supports": [
+          "c09343856e3539ebe",
+          "c3804a4ab07d76782",
+          "c64c0e6a610887cc0",
+          "c69d1d70631fd6f83"
+        ]
+      },
+      "challenges": [
+        {
+          "reason": "The application manages SSE clients and broadcasts logs to them, ensuring real-time log updates.",
+          "supports": [
+            "c09343856e3539ebe",
+            "c3804a4ab07d76782",
+            "c64c0e6a610887cc0",
+            "c69d1d70631fd6f83"
+          ],
+          "status": "unresolved-role-assessment"
+        },
+        {
+          "id": "cap94058d645a9d7fdc",
+          "reason": "Exact conditions under which `safeWrite` returns false and impact of `anomaly` on the log processing flow are unknown.",
+          "supports": [
+            "c09343856e3539ebe",
+            "c3804a4ab07d76782",
+            "c64c0e6a610887cc0",
+            "c69d1d70631fd6f83"
+          ]
+        }
+      ]
+    },
+    "cap07431697266b7a4a": {
+      "id": "cap07431697266b7a4a",
+      "title": "Process and categorize log entries for smart grouping and telemetry usage.",
+      "responsibility": "Process and categorize log entries for smart grouping and telemetry usage.",
+      "scopeIds": [
+        "u20c2d4d8f3ea3636"
+      ],
+      "operationIds": [
+        "c0f51caa60cf478cf",
+        "c22885061cc76c16f",
+        "c9d264346a265c102",
+        "ce2efe30588589504"
+      ],
+      "supports": [
+        "c0f51caa60cf478cf",
+        "c22885061cc76c16f",
+        "c9d264346a265c102",
+        "ce2efe30588589504"
+      ],
+      "status": "provisional",
+      "kind": "responsibility-level-hypothesis",
+      "uncertainty": "Saved responsibility is a hypothesis, not a verified product feature.",
+      "unknowns": [
+        "Error handling for invalid or conflicting subgroup definitions",
+        "Detailed error messages for failed operations",
+        "Behavior of unclassified logs"
+      ],
+      "assessment": {
+        "role": "supporting-responsibility",
+        "title": "Process and categorize log entries",
+        "outcome": "Classify and persist log entries for smart grouping and telemetry",
+        "reason": "The application processes and categorizes log entries, ensuring they are correctly grouped and used for telemetry.",
+        "supports": [
+          "c0f51caa60cf478cf",
+          "c22885061cc76c16f",
+          "c9d264346a265c102",
+          "ce2efe30588589504"
+        ]
+      },
+      "challenges": [
+        {
+          "reason": "The application processes and categorizes log entries, ensuring they are correctly grouped and used for telemetry.",
+          "supports": [
+            "c0f51caa60cf478cf",
+            "c22885061cc76c16f",
+            "c9d264346a265c102",
+            "ce2efe30588589504"
+          ],
+          "status": "unresolved-role-assessment"
+        },
+        {
+          "id": "cap07431697266b7a4a",
+          "reason": "Error handling for invalid or conflicting subgroup definitions is not fully addressed.",
+          "supports": [
+            "c0f51caa60cf478cf",
+            "c22885061cc76c16f",
+            "c9d264346a265c102",
+            "ce2efe30588589504"
+          ]
+        }
+      ],
+      "mergedInto": "capmerge53dd2284485d8ebd"
+    },
+    "cap3a971bc992e9d223": {
+      "id": "cap3a971bc992e9d223",
+      "title": "Generate and publish RUM (Real User Monitoring) messages to a NATS stream.",
+      "responsibility": "Generate and publish RUM (Real User Monitoring) messages to a NATS stream.",
+      "scopeIds": [
+        "u35658bb4da2b0450"
+      ],
+      "operationIds": [
+        "c706fd58ff36fe908",
+        "cd960df1e0d30194c"
+      ],
+      "supports": [
+        "c706fd58ff36fe908",
+        "cd960df1e0d30194c"
+      ],
+      "status": "provisional",
+      "kind": "responsibility-level-hypothesis",
+      "uncertainty": "Saved responsibility is a hypothesis, not a verified product feature.",
+      "unknowns": [
+        "No direct proof of execution or call for `rumMessageId` function",
+        "No proof of runtime execution of `getNats`",
+        "Unresolved calls to `nc.jetstream().publish` and `jc.encode`"
+      ],
+      "assessment": {
+        "role": "supporting-responsibility",
+        "title": "Publish RUM messages to a NATS stream",
+        "outcome": "Supports the responsibility of generating and publishing RUM messages.",
+        "reason": "The `publishRumMessage` function is called within the `RumProducer` class, which is responsible for generating and publishing RUM messages.",
+        "supports": [
+          "c706fd58ff36fe908",
+          "cd960df1e0d30194c"
+        ]
+      },
+      "challenges": [
+        {
+          "reason": "The `publishRumMessage` function is called within the `RumProducer` class, which is responsible for generating and publishing RUM messages.",
+          "supports": [
+            "c706fd58ff36fe908",
+            "cd960df1e0d30194c"
+          ],
+          "status": "unresolved-role-assessment"
+        },
+        {
+          "id": "cap3a971bc992e9d223",
+          "reason": "No direct proof of execution or call for `rumMessageId` function.",
+          "supports": [
+            "c706fd58ff36fe908",
+            "cd960df1e0d30194c"
+          ]
+        }
+      ]
+    },
+    "cap0a15417eb5ccd308": {
+      "id": "cap0a15417eb5ccd308",
+      "title": "Handle extension session management and token validation.",
+      "responsibility": "Handle extension session management and token validation.",
+      "scopeIds": [
+        "u4ddf77229debce61"
+      ],
+      "operationIds": [
+        "c4d22f0219bc245b4",
+        "c5af9e38e7e7fabc9",
+        "c8c20758532e4bfed",
+        "ce7d29aacbd6a915a"
+      ],
+      "supports": [
+        "c4d22f0219bc245b4",
+        "c5af9e38e7e7fabc9",
+        "c8c20758532e4bfed",
+        "ce7d29aacbd6a915a"
+      ],
+      "status": "provisional",
+      "kind": "responsibility-level-hypothesis",
+      "uncertainty": "Saved responsibility is a hypothesis, not a verified product feature.",
+      "unknowns": [
+        "Some functions are referenced but not directly called in the provided code.",
+        "Static calls to functions like `isAllowedRedirect`, `isCliRedirect`, and `measureOperation` are present but not proven to execute.",
+        "The `validateToken` function is not directly called but is referenced in the `validateSystemEvents` constructor."
+      ],
+      "assessment": {
+        "role": "supporting-responsibility",
+        "title": "Handle session management and token validation",
+        "outcome": "Supports the responsibility of handling extension session management and token validation.",
+        "reason": "The `ExtensionService` class contains methods for retrieving session information and revoking sessions, which are part of session management. The `validateToken` function is referenced, indicating token validation is handled.",
+        "supports": [
+          "c4d22f0219bc245b4",
+          "c5af9e38e7e7fabc9",
+          "c8c20758532e4bfed",
+          "ce7d29aacbd6a915a"
+        ]
+      },
+      "challenges": [
+        {
+          "reason": "The `ExtensionService` class contains methods for retrieving session information and revoking sessions, which are part of session management. The `validateToken` function is referenced, indicating token validation is handled.",
+          "supports": [
+            "c4d22f0219bc245b4",
+            "c5af9e38e7e7fabc9",
+            "c8c20758532e4bfed",
+            "ce7d29aacbd6a915a"
+          ],
+          "status": "unresolved-role-assessment"
+        }
+      ]
+    },
+    "cap1b88a345ce861b63": {
+      "id": "cap1b88a345ce861b63",
+      "title": "Process and validate system telemetry events, publish them to a NATS stream, and handle session-related operations.",
+      "responsibility": "Process and validate system telemetry events, publish them to a NATS stream, and handle session-related operations.",
+      "scopeIds": [
+        "u4e576673a24e1f96"
+      ],
+      "operationIds": [
+        "c012a9ac1c1ff67b1",
+        "c18978ee10ada280e",
+        "c73b3a253a14ea309",
+        "caa2f8a9b47b57c74"
+      ],
+      "supports": [
+        "c012a9ac1c1ff67b1",
+        "c18978ee10ada280e",
+        "c73b3a253a14ea309",
+        "caa2f8a9b47b57c74"
+      ],
+      "status": "provisional",
+      "kind": "responsibility-level-hypothesis",
+      "uncertainty": "Saved responsibility is a hypothesis, not a verified product feature.",
+      "unknowns": [
+        "Exact implementation of validation logic for specific fields in system telemetry events.",
+        "Details of session revocation logic.",
+        "Error handling for NATS publish failures."
+      ],
+      "assessment": {
+        "role": "supporting-responsibility",
+        "title": "Process and validate system telemetry events",
+        "outcome": "Supports the responsibility of processing and validating system telemetry events.",
+        "reason": "The `SystemTelemetry` class is responsible for validating and processing system telemetry events, and the `ExtensionController` handles session-related operations.",
+        "supports": [
+          "c012a9ac1c1ff67b1",
+          "c18978ee10ada280e",
+          "c73b3a253a14ea309",
+          "caa2f8a9b47b57c74"
+        ]
+      },
+      "challenges": [
+        {
+          "reason": "The `SystemTelemetry` class is responsible for validating and processing system telemetry events, and the `ExtensionController` handles session-related operations.",
+          "supports": [
+            "c012a9ac1c1ff67b1",
+            "c18978ee10ada280e",
+            "c73b3a253a14ea309",
+            "caa2f8a9b47b57c74"
+          ],
+          "status": "unresolved-role-assessment"
+        },
+        {
+          "id": "cap1b88a345ce861b63",
+          "reason": "Exact implementation of validation logic for specific fields in system telemetry events is not fully understood.",
+          "supports": [
+            "c012a9ac1c1ff67b1",
+            "c18978ee10ada280e",
+            "c73b3a253a14ea309",
+            "caa2f8a9b47b57c74"
+          ]
+        }
+      ],
+      "mergedInto": "capmerge53dd2284485d8ebd"
+    },
+    "capa87453e2750de69d": {
+      "id": "capa87453e2750de69d",
+      "title": "Process and store RUM (Real User Monitoring) events, ensuring they are deduplicated and stored efficiently.",
+      "responsibility": "Process and store RUM (Real User Monitoring) events, ensuring they are deduplicated and stored efficiently.",
+      "scopeIds": [
+        "u5ff39ca315d59eba"
+      ],
+      "operationIds": [
+        "c31dcb5123e2f6a0b",
+        "c86ef488b7fc15b44",
+        "c8e840fc3aeb57dc3",
+        "cf2aff8c4f44df32a"
+      ],
+      "supports": [
+        "c31dcb5123e2f6a0b",
+        "c86ef488b7fc15b44",
+        "c8e840fc3aeb57dc3",
+        "cf2aff8c4f44df32a"
+      ],
+      "status": "provisional",
+      "kind": "responsibility-level-hypothesis",
+      "uncertainty": "Saved responsibility is a hypothesis, not a verified product feature.",
+      "unknowns": [
+        "How the `createHash` function is implemented and what hashing algorithm it uses.",
+        "How the `validateRumMessage` function validates the incoming messages.",
+        "How the `anomaly` input is used to control the processing of messages."
+      ],
+      "assessment": {
+        "role": "supporting-responsibility",
+        "title": "Initialize RUM processor with state limits",
+        "outcome": "Initialize the RUM processor with state limits",
+        "reason": "This operation sets up the processor with initial state limits, which is a foundational step for processing RUM events.",
+        "supports": [
+          "c31dcb5123e2f6a0b"
+        ]
+      },
+      "challenges": [
+        {
+          "reason": "This operation sets up the processor with initial state limits, which is a foundational step for processing RUM events.",
+          "supports": [
+            "c31dcb5123e2f6a0b"
+          ],
+          "status": "unresolved-role-assessment"
+        },
+        {
+          "id": "capa87453e2750de69d",
+          "reason": "The deduplication and efficient storage mechanisms are not fully understood.",
+          "supports": [
+            "c31dcb5123e2f6a0b",
+            "c86ef488b7fc15b44",
+            "c8e840fc3aeb57dc3",
+            "cf2aff8c4f44df32a"
+          ]
+        }
+      ]
+    },
+    "capa1afd312cec6a46f": {
+      "id": "capa1afd312cec6a46f",
+      "title": "Serve different HTTP responses based on the scenario parameter.",
+      "responsibility": "Serve different HTTP responses based on the scenario parameter.",
+      "scopeIds": [
+        "u99c4090355faed4a"
+      ],
+      "operationIds": [
+        "c0e21025c280a12d9",
+        "c56c996ed3a756ae5",
+        "c6ce8fd0eba0dcf2b",
+        "cd8152942e28921eb"
+      ],
+      "supports": [
+        "c0e21025c280a12d9",
+        "c56c996ed3a756ae5",
+        "c6ce8fd0eba0dcf2b",
+        "cd8152942e28921eb"
+      ],
+      "status": "provisional",
+      "kind": "responsibility-level-hypothesis",
+      "uncertainty": "Saved responsibility is a hypothesis, not a verified product feature.",
+      "unknowns": [
+        "The exact conditions under which 'slow', 'abort', 'origin', 'failure', and 'missing' scenarios are defined.",
+        "The impact of the `setTimeout` calls on performance metrics.",
+        "The purpose and usage of the `context.params` promise."
+      ],
+      "assessment": {
+        "role": "supporting-responsibility",
+        "title": "Serve HTTP responses based on scenario",
+        "outcome": "Serve different HTTP responses based on the scenario parameter",
+        "reason": "This operation handles different HTTP responses based on the scenario, which is a key part of the application's behavior.",
+        "supports": [
+          "c0e21025c280a12d9",
+          "c56c996ed3a756ae5",
+          "c6ce8fd0eba0dcf2b",
+          "cd8152942e28921eb"
+        ]
+      },
+      "challenges": [
+        {
+          "reason": "This operation handles different HTTP responses based on the scenario, which is a key part of the application's behavior.",
+          "supports": [
+            "c0e21025c280a12d9",
+            "c56c996ed3a756ae5",
+            "c6ce8fd0eba0dcf2b",
+            "cd8152942e28921eb"
+          ],
+          "status": "unresolved-role-assessment"
+        }
+      ]
+    },
+    "capa0922a743e440a3e": {
+      "id": "capa0922a743e440a3e",
+      "title": "Display documentation for SDK configuration and provide interactive code blocks for copying.",
+      "responsibility": "Display documentation for SDK configuration and provide interactive code blocks for copying.",
+      "scopeIds": [
+        "uc1ce23639c09848b"
+      ],
+      "operationIds": [
+        "c43b077815c50c379",
+        "c626bbbb209e6fbda",
+        "c968eb95b918128bc",
+        "ca46afacf3c6a0705"
+      ],
+      "supports": [
+        "c43b077815c50c379",
+        "c626bbbb209e6fbda",
+        "c968eb95b918128bc",
+        "ca46afacf3c6a0705"
+      ],
+      "status": "provisional",
+      "kind": "responsibility-level-hypothesis",
+      "uncertainty": "Saved responsibility is a hypothesis, not a verified product feature.",
+      "unknowns": [
+        "Exact implementation of automaticBehavior array",
+        "Behavior of Link component in Next.js",
+        "Details of automaticBehavior array items"
+      ],
+      "assessment": {
+        "role": "supporting-responsibility",
+        "title": "Render documentation and interactive code blocks",
+        "outcome": "Display documentation for SDK configuration and provide interactive code blocks for copying",
+        "reason": "This operation renders the documentation and interactive code blocks, which are essential for user guidance and interaction.",
+        "supports": [
+          "c43b077815c50c379",
+          "c626bbbb209e6fbda",
+          "c968eb95b918128bc",
+          "ca46afacf3c6a0705"
+        ]
+      },
+      "challenges": [
+        {
+          "reason": "This operation renders the documentation and interactive code blocks, which are essential for user guidance and interaction.",
+          "supports": [
+            "c43b077815c50c379",
+            "c626bbbb209e6fbda",
+            "c968eb95b918128bc",
+            "ca46afacf3c6a0705"
+          ],
+          "status": "unresolved-role-assessment"
+        },
+        {
+          "id": "capa0922a743e440a3e",
+          "reason": "Exact implementation of automaticBehavior array and behavior of Link component in Next.js are unknown.",
+          "supports": [
+            "c43b077815c50c379",
+            "c626bbbb209e6fbda",
+            "c968eb95b918128bc",
+            "ca46afacf3c6a0705"
+          ]
+        }
+      ]
+    },
+    "cap42aef1a7fa584856": {
+      "id": "cap42aef1a7fa584856",
+      "title": "Fetch and return ClickHouse explorer data based on query parameters.",
+      "responsibility": "Fetch and return ClickHouse explorer data based on query parameters.",
+      "scopeIds": [
+        "ue09762855dab9f51"
+      ],
+      "operationIds": [
+        "c8870b822689e61cd",
+        "ca404505f87385e6e",
+        "ccbb2debd13fb4bca",
+        "cd4aef6c18c020ad7"
+      ],
+      "supports": [
+        "c8870b822689e61cd",
+        "ca404505f87385e6e",
+        "ccbb2debd13fb4bca",
+        "cd4aef6c18c020ad7"
+      ],
+      "status": "provisional",
+      "kind": "responsibility-level-hypothesis",
+      "uncertainty": "Saved responsibility is a hypothesis, not a verified product feature.",
+      "unknowns": [
+        "How the internal API key is managed and secured.",
+        "What happens if the upstream API is down or unavailable.",
+        "How the dynamic import is used and its impact on performance."
+      ],
+      "assessment": {
+        "role": "uncertain",
+        "reason": "Conflicting role assessments; all original decisions remain in events.",
+        "supports": [
+          "c8870b822689e61cd",
+          "ca404505f87385e6e",
+          "ccbb2debd13fb4bca",
+          "cd4aef6c18c020ad7"
+        ]
+      },
+      "challenges": [
+        {
+          "reason": "This operation ensures that the API request is handled gracefully, providing a meaningful error response if the request fails.",
+          "supports": [
+            "cd4aef6c18c020ad7"
+          ],
+          "status": "unresolved-role-assessment"
+        },
+        {
+          "id": "cap42aef1a7fa584856",
+          "reason": "Ensures the API request is handled gracefully, providing a meaningful error response if the request fails.",
+          "supports": [
+            "cd4aef6c18c020ad7"
+          ]
+        }
+      ]
+    },
+    "capdb6e79424faae6d9": {
+      "id": "capdb6e79424faae6d9",
+      "title": "Transform ClickHouse log rows into normalized LogEvent objects for real-time logging.",
+      "responsibility": "Transform ClickHouse log rows into normalized LogEvent objects for real-time logging.",
+      "scopeIds": [
+        "uee64ce3844ab8b1b"
+      ],
+      "operationIds": [
+        "c8b4302b73ae2ab5b",
+        "c96c003bcafba5845",
+        "ca0affafa0b97c88a",
+        "cf6bd2bd90626389b"
+      ],
+      "supports": [
+        "c8b4302b73ae2ab5b",
+        "c96c003bcafba5845",
+        "ca0affafa0b97c88a",
+        "cf6bd2bd90626389b"
+      ],
+      "status": "provisional",
+      "kind": "responsibility-level-hypothesis",
+      "uncertainty": "Saved responsibility is a hypothesis, not a verified product feature.",
+      "unknowns": [
+        "How `clickhouse-log.transformer.ts` is used in the product.",
+        "The exact conditions under which `backendLiveLog` is called.",
+        "The impact of `rumRowEvent` and `historyFilters` on the transformation process."
+      ],
+      "assessment": {
+        "role": "capability",
+        "title": "Transform ClickHouse log rows into LogEvent objects",
+        "outcome": "Normalize log data for real-time processing",
+        "reason": "This operation transforms raw ClickHouse log rows into structured LogEvent objects for real-time logging and analysis.",
+        "supports": [
+          "c8b4302b73ae2ab5b",
+          "c96c003bcafba5845",
+          "ca0affafa0b97c88a",
+          "cf6bd2bd90626389b"
+        ]
+      },
+      "challenges": [
+        {
+          "id": "capdb6e79424faae6d9",
+          "reason": "The exact conditions under which `backendLiveLog` is called are not clear.",
+          "supports": [
+            "c8b4302b73ae2ab5b",
+            "c96c003bcafba5845",
+            "ca0affafa0b97c88a",
+            "cf6bd2bd90626389b"
+          ]
+        }
+      ]
+    },
+    "capmerge53dd2284485d8ebd": {
+      "id": "capmerge53dd2284485d8ebd",
+      "title": "Process and validate log and telemetry events",
+      "outcome": "Classify and persist log entries and system telemetry events for smart grouping and telemetry usage",
+      "status": "candidate",
+      "members": [
+        "cap07431697266b7a4a",
+        "cap1b88a345ce861b63"
+      ],
+      "scopeIds": [
+        "u20c2d4d8f3ea3636",
+        "u4e576673a24e1f96"
+      ],
+      "operationIds": [
+        "c012a9ac1c1ff67b1",
+        "c0f51caa60cf478cf",
+        "c18978ee10ada280e",
+        "c22885061cc76c16f",
+        "c73b3a253a14ea309",
+        "c9d264346a265c102",
+        "caa2f8a9b47b57c74",
+        "ce2efe30588589504"
+      ],
+      "supports": [
+        "c012a9ac1c1ff67b1",
+        "c0f51caa60cf478cf",
+        "c18978ee10ada280e",
+        "c22885061cc76c16f",
+        "c73b3a253a14ea309",
+        "c9d264346a265c102",
+        "caa2f8a9b47b57c74",
+        "ce2efe30588589504"
+      ],
+      "unknowns": [
+        "Behavior of unclassified logs",
+        "Detailed error messages for failed operations",
+        "Details of session revocation logic.",
+        "Error handling for NATS publish failures.",
+        "Error handling for invalid or conflicting subgroup definitions",
+        "Exact implementation of validation logic for specific fields in system telemetry events."
+      ],
+      "uncertainty": "Model-proposed equivalence; original candidates and evidence remain available."
+    }
+  },
+  "events": [
+    {
+      "type": "role",
+      "scope": "u02836916778724f9",
+      "role": "capability",
+      "reason": "The application fetches and streams live metrics data to the client, ensuring real-time updates.",
+      "supports": [
+        "c1dbbf6f9815aa0e8",
+        "c74151410e1560832",
+        "cb5a54bab48db522a",
+        "cc1f98691974e9860"
+      ]
+    },
+    {
+      "type": "role",
+      "scope": "u04625d616c97c36d",
+      "role": "supporting-responsibility",
+      "reason": "The application manages SSE clients and broadcasts logs to them, ensuring real-time log updates.",
+      "supports": [
+        "c09343856e3539ebe",
+        "c3804a4ab07d76782",
+        "c64c0e6a610887cc0",
+        "c69d1d70631fd6f83"
+      ]
+    },
+    {
+      "type": "role",
+      "scope": "u20c2d4d8f3ea3636",
+      "role": "supporting-responsibility",
+      "reason": "The application processes and categorizes log entries, ensuring they are correctly grouped and used for telemetry.",
+      "supports": [
+        "c0f51caa60cf478cf",
+        "c22885061cc76c16f",
+        "c9d264346a265c102",
+        "ce2efe30588589504"
+      ]
+    },
+    {
+      "type": "role",
+      "scope": "u35658bb4da2b0450",
+      "role": "supporting-responsibility",
+      "reason": "The `publishRumMessage` function is called within the `RumProducer` class, which is responsible for generating and publishing RUM messages.",
+      "supports": [
+        "c706fd58ff36fe908",
+        "cd960df1e0d30194c"
+      ]
+    },
+    {
+      "type": "role",
+      "scope": "u4ddf77229debce61",
+      "role": "supporting-responsibility",
+      "reason": "The `ExtensionService` class contains methods for retrieving session information and revoking sessions, which are part of session management. The `validateToken` function is referenced, indicating token validation is handled.",
+      "supports": [
+        "c4d22f0219bc245b4",
+        "c5af9e38e7e7fabc9",
+        "c8c20758532e4bfed",
+        "ce7d29aacbd6a915a"
+      ]
+    },
+    {
+      "type": "role",
+      "scope": "u4e576673a24e1f96",
+      "role": "supporting-responsibility",
+      "reason": "The `SystemTelemetry` class is responsible for validating and processing system telemetry events, and the `ExtensionController` handles session-related operations.",
+      "supports": [
+        "c012a9ac1c1ff67b1",
+        "c18978ee10ada280e",
+        "c73b3a253a14ea309",
+        "caa2f8a9b47b57c74"
+      ]
+    },
+    {
+      "type": "role",
+      "scope": "u5ff39ca315d59eba",
+      "role": "supporting-responsibility",
+      "reason": "This operation sets up the processor with initial state limits, which is a foundational step for processing RUM events.",
+      "supports": [
+        "c31dcb5123e2f6a0b"
+      ]
+    },
+    {
+      "type": "role",
+      "scope": "u99c4090355faed4a",
+      "role": "supporting-responsibility",
+      "reason": "This operation handles different HTTP responses based on the scenario, which is a key part of the application's behavior.",
+      "supports": [
+        "c0e21025c280a12d9",
+        "c56c996ed3a756ae5",
+        "c6ce8fd0eba0dcf2b",
+        "cd8152942e28921eb"
+      ]
+    },
+    {
+      "type": "role",
+      "scope": "uc1ce23639c09848b",
+      "role": "supporting-responsibility",
+      "reason": "This operation renders the documentation and interactive code blocks, which are essential for user guidance and interaction.",
+      "supports": [
+        "c43b077815c50c379",
+        "c626bbbb209e6fbda",
+        "c968eb95b918128bc",
+        "ca46afacf3c6a0705"
+      ]
+    },
+    {
+      "type": "role",
+      "scope": "ue09762855dab9f51",
+      "role": "capability",
+      "reason": "This operation fetches data from the ClickHouse API based on query parameters and returns it to the client.",
+      "supports": [
+        "c8870b822689e61cd",
+        "ca404505f87385e6e",
+        "ccbb2debd13fb4bca",
+        "cd4aef6c18c020ad7"
+      ]
+    },
+    {
+      "type": "role",
+      "scope": "ue09762855dab9f51",
+      "role": "supporting-responsibility",
+      "reason": "This operation ensures that the API request is handled gracefully, providing a meaningful error response if the request fails.",
+      "supports": [
+        "cd4aef6c18c020ad7"
+      ]
+    },
+    {
+      "type": "role",
+      "scope": "uee64ce3844ab8b1b",
+      "role": "capability",
+      "reason": "This operation transforms raw ClickHouse log rows into structured LogEvent objects for real-time logging and analysis.",
+      "supports": [
+        "c8b4302b73ae2ab5b",
+        "c96c003bcafba5845",
+        "ca0affafa0b97c88a",
+        "cf6bd2bd90626389b"
+      ]
+    },
+    {
+      "type": "merge",
+      "id": "capmerge53dd2284485d8ebd",
+      "members": [
+        "cap07431697266b7a4a",
+        "cap1b88a345ce861b63"
+      ],
+      "reason": "Both responsibilities involve processing and validating log and telemetry events, ensuring they are correctly grouped and used for telemetry.",
+      "supports": [
+        "c012a9ac1c1ff67b1",
+        "c0f51caa60cf478cf",
+        "c18978ee10ada280e",
+        "c22885061cc76c16f",
+        "c73b3a253a14ea309",
+        "c9d264346a265c102",
+        "caa2f8a9b47b57c74",
+        "ce2efe30588589504"
+      ]
+    },
+    {
+      "type": "challenge",
+      "id": "cap07431697266b7a4a",
+      "reason": "Error handling for invalid or conflicting subgroup definitions is not fully addressed.",
+      "supports": [
+        "c0f51caa60cf478cf",
+        "c22885061cc76c16f",
+        "c9d264346a265c102",
+        "ce2efe30588589504"
+      ]
+    },
+    {
+      "type": "challenge",
+      "id": "cap1b88a345ce861b63",
+      "reason": "Exact implementation of validation logic for specific fields in system telemetry events is not fully understood.",
+      "supports": [
+        "c012a9ac1c1ff67b1",
+        "c18978ee10ada280e",
+        "c73b3a253a14ea309",
+        "caa2f8a9b47b57c74"
+      ]
+    },
+    {
+      "type": "challenge",
+      "id": "cap3a971bc992e9d223",
+      "reason": "No direct proof of execution or call for `rumMessageId` function.",
+      "supports": [
+        "c706fd58ff36fe908",
+        "cd960df1e0d30194c"
+      ]
+    },
+    {
+      "type": "rejected-merge",
+      "proposal": {
+        "members": [
+          "cap94058d645a9d7fdc",
+          "capa1afd312cec6a46f"
+        ],
+        "title": "Handle HTTP responses and log management",
+        "outcome": "Ensure logs are broadcasted and clients are managed, and serve different HTTP responses based on the scenario parameter",
+        "reason": "Both responsibilities involve managing logs and serving HTTP responses, which are critical for the application's real-time and scenario-based behavior.",
+        "supports": [
+          "c09343856e3539ebe",
+          "c3804a4ab07d76782",
+          "c64c0e6a610887cc0",
+          "c69d1d70631fd6f83",
+          "c8870b822689e61cd",
+          "c968eb95b918128bc",
+          "ca404505f87385e6e",
+          "cd8152942e28921eb"
+        ]
+      },
+      "reason": "Merge needs traceable evidence"
+    },
+    {
+      "type": "challenge",
+      "id": "cap42aef1a7fa584856",
+      "reason": "Ensures the API request is handled gracefully, providing a meaningful error response if the request fails.",
+      "supports": [
+        "cd4aef6c18c020ad7"
+      ]
+    },
+    {
+      "type": "challenge",
+      "id": "capa0922a743e440a3e",
+      "reason": "Exact implementation of automaticBehavior array and behavior of Link component in Next.js are unknown.",
+      "supports": [
+        "c43b077815c50c379",
+        "c626bbbb209e6fbda",
+        "c968eb95b918128bc",
+        "ca46afacf3c6a0705"
+      ]
+    },
+    {
+      "type": "challenge",
+      "id": "cap94058d645a9d7fdc",
+      "reason": "Exact conditions under which `safeWrite` returns false and impact of `anomaly` on the log processing flow are unknown.",
+      "supports": [
+        "c09343856e3539ebe",
+        "c3804a4ab07d76782",
+        "c64c0e6a610887cc0",
+        "c69d1d70631fd6f83"
+      ]
+    },
+    {
+      "type": "rejected-merge",
+      "members": [
+        "capa87453e2750de69d",
+        "capdb6e79424faae6d9"
+      ],
+      "reason": "Merge evidence does not cover every member",
+      "proposal": {
+        "members": [
+          "capa87453e2750de69d",
+          "capdb6e79424faae6d9"
+        ],
+        "title": "Transform and store RUM and ClickHouse log events",
+        "outcome": "Normalize and store log data for real-time processing",
+        "reason": "Both capabilities involve transforming raw log data into structured objects for efficient storage and real-time processing.",
+        "supports": [
+          "c8b4302b73ae2ab5b",
+          "c96c003bcafba5845",
+          "ca0affafa0b97c88a",
+          "cf6bd2bd90626389b"
+        ]
+      }
+    },
+    {
+      "type": "challenge",
+      "id": "capa87453e2750de69d",
+      "reason": "The deduplication and efficient storage mechanisms are not fully understood.",
+      "supports": [
+        "c31dcb5123e2f6a0b",
+        "c86ef488b7fc15b44",
+        "c8e840fc3aeb57dc3",
+        "cf2aff8c4f44df32a"
+      ]
+    },
+    {
+      "type": "challenge",
+      "id": "capbb35ce66bc7b80eb",
+      "reason": "The exact URI and authentication details are unknown.",
+      "supports": [
+        "c1dbbf6f9815aa0e8",
+        "c74151410e1560832",
+        "cb5a54bab48db522a",
+        "cc1f98691974e9860"
+      ]
+    },
+    {
+      "type": "challenge",
+      "id": "capdb6e79424faae6d9",
+      "reason": "The exact conditions under which `backendLiveLog` is called are not clear.",
+      "supports": [
+        "c8b4302b73ae2ab5b",
+        "c96c003bcafba5845",
+        "ca0affafa0b97c88a",
+        "cf6bd2bd90626389b"
+      ]
+    }
+  ]
+}

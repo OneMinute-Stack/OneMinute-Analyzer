@@ -1,0 +1,58 @@
+{
+  "id": "logs-backend-source-enrichment-sol-reference-v1",
+  "status": "reference-single-sample-not-general-reliability-proof",
+  "scope": "Frozen Logs backend sample only",
+  "model": "gpt-6.2-sol",
+  "reasoning": "medium",
+  "requests": 1,
+  "costUSD": 0.028706,
+  "comparison": "Same messages, source evidence, relationships and schema as Qwen 7B; unequal reasoning/output allowances.",
+  "preservation": "Keep these artifacts unchanged. Future evaluations write separate run directories; verify these SHA-256 hashes before comparison.",
+  "files": [
+    {
+      "path": "artifacts/openai-comparison/REQUEST.json",
+      "sha256": "384c7dbfd6132effd5ae9cbd43466bb401d16c95d79aeeb0ccc2af4ce1472f66"
+    },
+    {
+      "path": "artifacts/openai-comparison/RESPONSE.json",
+      "sha256": "c370486a5d1bb395d4008420fbacddac99eaaf029b3ef4f8a111c06f97cab9f5"
+    },
+    {
+      "path": "artifacts/openai-comparison/OUTPUT.txt",
+      "sha256": "a0467d981ca6e22da314fd55ba7614a9445754b573918fa69913081febd3280b"
+    },
+    {
+      "path": "artifacts/openai-comparison/QWEN_OUTPUT.txt",
+      "sha256": "5a726e62aca161c3b3a94252d6c41e17f2063b1d29cd0b11db8c4a9acca781ca"
+    },
+    {
+      "path": "artifacts/openai-comparison/COMPARISON.json",
+      "sha256": "e44d5618b419f886a37dfd5bfe2c5286aa339d50fe599591b3671b2ddfc520b0"
+    },
+    {
+      "path": "artifacts/openai-comparison/ATTEMPT.json",
+      "sha256": "046bf60f248220c4042ef48f0e9bc6ec5a29a9536d3c0a2e079d5941528612a0"
+    },
+    {
+      "path": "artifacts/openai-comparison/REPORT.txt",
+      "sha256": "09e0385ce2924e2fcfac61b343409db31d4e213a748faf3c30da5d3efd300ea9"
+    },
+    {
+      "path": "artifacts/source-enrichment/results/logs.json",
+      "sha256": "79f58232f7daeea4c053529b7709adc4d1cf795932b13fa9e8ae1c2d2ba1c6f3"
+    },
+    {
+      "path": "artifacts/source-enrichment/results/state.json",
+      "sha256": "c312a2bf2b1f963d88c040b70ca174228f92f01fa5143f987b2e743212ea64eb"
+    },
+    {
+      "path": "artifacts/hierarchical-poc/logs-final/plan.json",
+      "sha256": "5528281098b039a51f78d2bed8640aa7a9973ef1824a25786ec4bda0a289314e"
+    },
+    {
+      "path": "artifacts/hierarchical-poc/logs-retention-validated/inventory.json",
+      "sha256": "45d42ae6c9c36e87ff132017ba0916f909bbe49a964a234207a4af5d10a650b1"
+    }
+  ],
+  "credentialsIncluded": false
+}

@@ -1,0 +1,195 @@
+{
+  "modelRequested": "gpt-6.2-sol",
+  "modelReturned": "gpt-6.2-sol",
+  "reasoningEffort": "medium",
+  "requests": 1,
+  "unitAnalysisRequests": 0,
+  "elapsedMs": 23226,
+  "inputEvidenceIdentical": true,
+  "messagesIdentical": true,
+  "schemaIdentical": true,
+  "schemaValid": true,
+  "findings": [
+    {
+      "index": 0,
+      "enables": "Request revocation of a specific session scoped to their user ID, so they can target one session without revoking all of their sessions.",
+      "mechanicalErrors": [],
+      "sourceCitations": [
+        {
+          "id": "s0",
+          "file": "services/src/modules/extension/extension.service.ts",
+          "startLine": 252,
+          "endLine": 270,
+          "contentHash": "12339e68972580ea267f2c872d2587febab94890d082612eea7426c7ffd2e2bd"
+        }
+      ],
+      "reviewStatus": "supported-with-stated-limitations"
+    },
+    {
+      "index": 1,
+      "enables": "Receive backend log rows as normalized, project-associated events through the live broadcast path, so clients using that path do not need to interpret raw ClickHouse rows.",
+      "mechanicalErrors": [],
+      "sourceCitations": [
+        {
+          "id": "s5",
+          "file": "services/src/nats/consumer.ts",
+          "startLine": 215,
+          "endLine": 233,
+          "contentHash": "88800534a68432554be081c1878d63f9d36d5ed869a3e13c9ebbb7c8e2ae5d4b"
+        }
+      ],
+      "reviewStatus": "supported-with-stated-limitations"
+    },
+    {
+      "index": 2,
+      "enables": "Use subgroup IDs on classified rows to associate them with the definitions returned by classification. The shown branch rejects conflicting definitions for the same ID rather than returning an ambiguous mapping.",
+      "mechanicalErrors": [],
+      "sourceCitations": [
+        {
+          "id": "s1",
+          "file": "services/src/modules/logs/smart-grouping/ingress.ts",
+          "startLine": 60,
+          "endLine": 67,
+          "contentHash": "0e0c66d33bd62c14399ba3f4a41a3fe7434e7a9502b8a9397f3d23f0f37f3722"
+        }
+      ],
+      "reviewStatus": "supported-with-stated-limitations"
+    },
+    {
+      "index": 3,
+      "enables": "Submit monitoring batches identified by project and batch ID and, on the consumer side, distinguish matching repeats from conflicting reuse of a batch ID while producing counts such as JavaScript error occurrences and network requests.",
+      "mechanicalErrors": [],
+      "sourceCitations": [
+        {
+          "id": "s7",
+          "file": "services/src/nats/rum.producer.ts",
+          "startLine": 11,
+          "endLine": 19,
+          "contentHash": "c08bc1bdc6b2b4bae338fe75041fff9c0f8004e949caa88f8c7958e58df26518"
+        },
+        {
+          "id": "s6",
+          "file": "services/src/nats/rum.consumer.ts",
+          "startLine": 56,
+          "endLine": 77,
+          "contentHash": "3f91636a22f83c81b38a60c27cd7d606691b7e61dea64fac9300bbc59142001e"
+        },
+        {
+          "id": "s2",
+          "file": "services/src/modules/rum/rum.processor.ts",
+          "startLine": 84,
+          "endLine": 112,
+          "contentHash": "cf1ab8c0c754b3232e4b3cd2e1a1e71ebd8b04c9633ff4c091c53b0c49803aa6"
+        },
+        {
+          "id": "s3",
+          "file": "services/src/modules/rum/rum.processor.ts",
+          "startLine": 143,
+          "endLine": 193,
+          "contentHash": "2ef5c6635eb16c9df28579454c33728fead15648cec2026eb71ed95d6c2589c0"
+        }
+      ],
+      "reviewStatus": "supported-with-stated-limitations"
+    },
+    {
+      "index": 4,
+      "enables": "Store system events as structured log rows that retain user, session, and execution IDs alongside decisions and reason codes, so those events keep their execution context in storage.",
+      "mechanicalErrors": [],
+      "sourceCitations": [
+        {
+          "id": "s8",
+          "file": "services/src/nats/system-ingestion.ts",
+          "startLine": 34,
+          "endLine": 54,
+          "contentHash": "97f79136e7518d4695e286e6e0f394810cf608c0f79a635f36b08e1cef0feed4"
+        }
+      ],
+      "reviewStatus": "supported-with-stated-limitations"
+    }
+  ],
+  "semanticReview": [
+    {
+      "outcome": 0,
+      "judgment": "Supported",
+      "basis": "s0 updates revoked_at with both session ID and user ID predicates, then removes two cache entries. l9 is the candidate revoke controller binding. The output correctly does not promise a matched row or immediate token invalidation."
+    },
+    {
+      "outcome": 1,
+      "judgment": "Supported",
+      "basis": "s5 normalizes rows via toLogEvent, associates projectId, calls broadcastLogs and publishes project events. l8 points to the normalization method. Client receipt and runtime branch execution are explicitly left unproven."
+    },
+    {
+      "outcome": 2,
+      "judgment": "Supported narrow outcome",
+      "basis": "s1 rejects conflicting subgroup definitions, associates SubgroupId with returned rows and returns definitions. It does not establish the full classification algorithm, and the model says so. This can belong under a broader log-management capability; it is not necessarily a separate major feature."
+    },
+    {
+      "outcome": 3,
+      "judgment": "Supported conditional outcome",
+      "basis": "s7 publishes with project/batch identity; s2 detects repeated versus conflicting batch fingerprints; s3 counts JavaScript error occurrences and network requests. s6 exposes optional persistence/usage/handoff. l12 supplies the qualified producer-consumer subject match. The model explicitly avoids equating that match with runtime delivery. It correctly identifies that saved operation o24 was mislabeled: its source range is processor.process, not consumer startup.",
+      "remainingGap": "Network-error event handling is present in s3 but not separately explained. Source is sufficient for this narrower outcome; no exhaustive RUM coverage claimed."
+    },
+    {
+      "outcome": 4,
+      "judgment": "Supported narrow outcome",
+      "basis": "s8 calls storage.insert for logs.system_logs and maps user/session/execution IDs, decisions and reason codes. Output explicitly limits the claim to the attempt and mapping, not successful persistence or an end-to-end extension workflow."
+    }
+  ],
+  "cost": {
+    "currency": "USD",
+    "uncachedInputTokens": 3,
+    "cacheWrite30mTokens": 6704,
+    "cachedReadTokens": 0,
+    "outputTokensIncludingReasoning": 1194,
+    "reasoningTokens": 293,
+    "visibleOutputTokens": 901,
+    "ratesPerMillion": {
+      "uncachedInput": 2,
+      "cacheWrite30m": 2.5,
+      "cachedRead": 0.1,
+      "output": 10
+    },
+    "uncachedInputUSD": 0.000006,
+    "cacheWriteUSD": 0.01676,
+    "cachedReadUSD": 0,
+    "outputUSD": 0.01194,
+    "totalUSD": 0.028706,
+    "basis": "Calculated from actual API usage and published standard rates, excluding taxes/account discounts; not reconciled against an invoice. Cache-write rates replace ordinary input rates; reasoning is already included in output tokens. Chat default cache TTL is 30m."
+  },
+  "targetAreaAssessment": {
+    "RUM": "Separate, source-grounded and runtime-qualified",
+    "logging": "Separate live-log and grouping outcomes; no invented end-to-end ingestion guarantee",
+    "extensionSessions": "Separate scoped revocation outcome"
+  },
+  "metric": {
+    "correctlySeparatedTargetAreas": 3,
+    "costPerCorrectlySeparatedTargetAreaUSD": 0.009568666666666666,
+    "supportedBoundedOutcomes": 5,
+    "note": "Post-run source review on one partial sample, not a reliability estimate or proof of the cheapest model. Count three user-requested capability areas, not five outcomes as five independent major features. Human review/engineering cost is not monetized."
+  },
+  "qwen": {
+    "usage": {
+      "completion_tokens": 676,
+      "prompt_tokens": 6495,
+      "total_tokens": 7171,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "elapsedMs": 37155,
+    "outcomes": 1,
+    "fullySupportedConnectedOutcomes": 0,
+    "reason": "Generic outcome merges all seven responsibilities, claims efficiency and omits l12. Some individual statements are true; zero refers to complete outcome passing this review, not zero knowledge.",
+    "costPerCorrectCapability": "Not estimable: local compute cost unmeasured and no complete outcome passed."
+  },
+  "limitations": [
+    "One fixed sample and one response per model; not a repeated reliability test.",
+    "GPT max combined reasoning/output 4096 vs Qwen visible-output cap 1400; not equal compute. Both finished below their limits.",
+    "No authorization/token exchange/session lookup feature inferred beyond excerpts.",
+    "Does not prove whole-application understanding, runtime delivery, production readiness or lowest-cost model choice."
+  ],
+  "pricingSources": [
+    "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+    "https://developers.openai.com/api/docs/guides/prompt-caching.md"
+  ]
+}

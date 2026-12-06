@@ -3,6 +3,19 @@ name: oma-project-intelligence
 description: Use graph-first navigation for nontrivial work on unfamiliar project behavior, dependencies or implementation paths. Retrieve relevant context before broad repository exploration; skip trivial edits and context already understood.
 ---
 
+Before using OMA, independently determine the intended workspace's absolute root
+from the active checkout, not from an MCP response. Never select a connection solely
+by a tool-name suffix (for example, the first tool ending in oma_context).
+Call oma_identity on the explicitly selected connection with expectedWorkspaceRoot.
+Verify project.workspaceRoot and project.id before consuming evidence; symlink aliases
+must resolve to the same canonical root. Pass expectedWorkspaceRoot on every subsequent
+project-scoped call and verify its returned project identity. Missing identity means an
+unverified/older server: do not consume its evidence; use targeted local inspection and
+report the connection limitation. A mismatch must never trigger automatic root switching
+or removal of expectedWorkspaceRoot to retry. Protocol version describes the OMA identity
+contract, not the MCP transport version. Workspace IDs identify canonical local locations
+and change when a workspace moves. Identity verification is not authorization to contribute.
+
 For a relevant nontrivial task, read applicable repository instructions, then use
 OMA before broad file listings, searches or speculative source reads. Use
 `oma_context({query, paths?})` for functional context and implementation paths;

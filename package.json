@@ -1,6 +1,6 @@
 {
   "name": "oneminute-analyzer",
-  "version": "0.1.2",
+  "version": "0.1.4",
   "description": "Understand what AI builds, explore code changes visually, and track your project's token consumption.",
   "type": "module",
   "bin": {
@@ -27,7 +27,8 @@
     "build": "tsup && vite build",
     "typecheck": "tsc --noEmit",
     "dev": "npm run build && node dist/cli.js analyze init",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "test": "npm run build && node --import tsx --test tests/*.test.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

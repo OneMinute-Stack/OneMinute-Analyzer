@@ -1,0 +1,66 @@
+{
+  "sampleExplanation": "The captured source supports several separate outcomes for extension users and telemetry developers. It shows what specific methods and branches can do, not which paths run in a deployed application. Matching queue topics indicate intended pairings, not confirmed delivery.",
+  "outcomes": [
+    {
+      "sourceExcerpts": ["s0"],
+      "audience": "Extension users managing their sessions",
+      "enables": "Request revocation of a specific session scoped to their user ID, so they can target one session without revoking all of their sessions.",
+      "responsibilities": ["r3", "r4"],
+      "operations": ["o8", "o3"],
+      "relationships": ["l9"],
+      "limitations": [
+        "The controller-to-service binding is a static candidate. The excerpt shows an update scoped by session and user ID, followed by cache eviction, but does not show whether a row matched or when subsequent token checks would reject the session."
+      ]
+    },
+    {
+      "sourceExcerpts": ["s5"],
+      "audience": "Developers consuming live backend logs",
+      "enables": "Receive backend log rows as normalized, project-associated events through the live broadcast path, so clients using that path do not need to interpret raw ClickHouse rows.",
+      "responsibilities": ["r0", "r6"],
+      "operations": ["o1", "o14"],
+      "relationships": ["l8"],
+      "limitations": [
+        "The excerpt shows conversion and a broadcast call in one branch. It does not establish when that branch runs, which clients receive events, or whether delivery succeeds."
+      ]
+    },
+    {
+      "sourceExcerpts": ["s1"],
+      "audience": "Developers consuming smart-grouped backend logs",
+      "enables": "Use subgroup IDs on classified rows to associate them with the definitions returned by classification. The shown branch rejects conflicting definitions for the same ID rather than returning an ambiguous mapping.",
+      "responsibilities": ["r1"],
+      "operations": ["o18"],
+      "relationships": [],
+      "limitations": [
+        "The excerpt does not show how subgroup membership is chosen, what happens to unclassified rows, or whether the returned definitions are stored."
+      ]
+    },
+    {
+      "sourceExcerpts": ["s7", "s6", "s2", "s3"],
+      "audience": "Developers integrating real user monitoring (RUM)",
+      "enables": "Submit monitoring batches identified by project and batch ID and, on the consumer side, distinguish matching repeats from conflicting reuse of a batch ID while producing counts such as JavaScript error occurrences and network requests.",
+      "responsibilities": ["r2", "r5"],
+      "operations": ["o11", "o21", "o16", "o24"],
+      "relationships": ["l12"],
+      "limitations": [
+        "The shared subject does not prove delivery between the producer and consumer. The producer checks the stream named in the acknowledgement; that check does not establish downstream processing.",
+        "The cited o24 lines show batch processing, not consumer startup. The shown batch tracking is bounded, and storage, usage recording, and accepted handoff are optional in the captured consumer path."
+      ]
+    },
+    {
+      "sourceExcerpts": ["s8"],
+      "audience": "Developers working with stored system telemetry",
+      "enables": "Store system events as structured log rows that retain user, session, and execution IDs alongside decisions and reason codes, so those events keep their execution context in storage.",
+      "responsibilities": ["r4"],
+      "operations": ["o12"],
+      "relationships": [],
+      "limitations": [
+        "The excerpt shows the insert attempt and field mapping, not successful writes, retention, query access, or end-to-end delivery from extension submission."
+      ]
+    }
+  ],
+  "unknowns": [
+    "The supplied excerpts are insufficient to establish separate session lookup, authorization, or token exchange outcomes.",
+    "The backend consumer calls telemetry persistence with a subgroup catalog, but the shown call alone does not establish what gets stored or how usage is recorded.",
+    "The evidence does not establish that RUM results reach live-log clients or that submitted system telemetry reaches the shown storage handler at runtime."
+  ]
+}

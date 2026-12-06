@@ -1,0 +1,40 @@
+Single-request OpenAI vs Qwen comparison
+
+Result
+GPT-6.2 Sol (medium) materially improved this frozen partial Logs case. Its five bounded outcomes separate session revocation, live backend logs, subgroup association, RUM processing, and structured system telemetry. All five pass schema/reference/connectivity checks and post-run source review with their stated limitations. This is a strong initial signal, not proof of reliability or the cheapest reliable model.
+
+Exactly one API request was sent. No retry, follow-up inference, discovery, unit analysis, or extra test case. Frozen messages and schema match byte-content hashes. Production and dashboard were not changed. The on-disk ATTEMPT.json prevents another dispatch by run-once.mjs.
+
+What changed semantically
+- RUM: GPT cites l12, describes repeated/conflicting batch identity and JavaScript-error/network-request counts, and preserves optional storage/usage/handoff conditions. Qwen omitted l12 and merged RUM with everything else. GPT does not enumerate every network-error subcase, so it is not exhaustive.
+- Logging: GPT identifies normalized project-associated live events and subgroup-definition consistency. It does not claim an unverified complete ingestion-to-UI pipeline. Grouping and live delivery are related log-management outcomes, not necessarily two separate major features.
+- Extension/session: GPT isolates revocation scoped by both user and session ID and notes uncertainty about matching rows and later token checks. Hashing is not promoted.
+- Evidence: GPT detects mislabeled saved operation o24 (processor code described as consumer startup). It follows the actual excerpt rather than repeating the generated label.
+- Bounds: GPT distinguishes static candidates/topic matches from proven runtime execution, and insert attempts from successful persistence. Qwen repeated unqualified efficiency claims and stale unknowns.
+
+Actual API usage and cost
+Input: 6707 tokens = 3 ordinary + 6704 cache writes + 0 cached reads.
+Output: 1194 tokens, including 293 reasoning and 901 visible tokens.
+Cost: 3*$2/M + 6704*$2.50/M + 0*$0.10/M + 1194*$10/M = $0.028706 (approximately 2.87 US cents).
+Elapsed: 23.226 seconds. Ceiling: $0.30. Pre-dispatch worst-case reservation: $0.280906.
+Cache writes are priced instead of, not in addition to, ordinary input for those tokens. The preflight deliberately reserved both conservatively; actual billing calculation does not double-charge them. Reasoning tokens are not charged a second time. This is a usage-based calculation at published rates, not an invoice reconciliation.
+
+Qwen on identical evidence: 6495 input / 676 output tokens, 37.155 seconds; one generic outcome failing connectivity and semantic review. Its local monetary compute cost was not measured.
+
+Cost per correctly understood capability
+The three requested target areas (RUM, backend logging, extension/session behavior) are separately understood within the available evidence. Model API cost per correctly separated target area: $0.009569 (about 0.96 cents). This metric excludes unpriced human review/engineering effort and is descriptive for this one request. Do not extrapolate it to whole repositories or count every small operation as a capability to improve the metric.
+
+Scope and stop
+The original small sample remains unchanged. No whole-application completeness claim, no production integration, no automatic model adoption. One case cannot establish general reliability, repeatability, or that cheaper models would fail. Comparison stopped regardless of this positive result.
+
+Artifacts
+OUTPUT.txt: exact GPT message content.
+QWEN_OUTPUT.txt: Qwen's previous parsed JSON output.
+RESPONSE.json: full API response and usage.
+REQUEST.json: exact request body, without authentication headers.
+COMPARISON.json: per-outcome citations/review, cost math, caveats.
+ATTEMPT.json: one-request guard, status, timings and usage.
+
+Pricing documentation
+https://developers.openai.com/api/docs/models/gpt-6.2-sol
+https://developers.openai.com/api/docs/guides/prompt-caching.md

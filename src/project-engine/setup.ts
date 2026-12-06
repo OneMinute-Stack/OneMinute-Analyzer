@@ -1,3 +1,4 @@
+import os from 'node:os';
 import {runtimeFile,packageFile} from '../runtime-paths.js';
 import {setupVersion} from '../agents/setup-version.js';
 import {legacyMcp,codexMcpBlock,legacyCodexBlock} from './managed-mcp.js';
@@ -9,6 +10,7 @@ import { fileURLToPath } from "node:url";
 
 // Only known, unmodified legacy defaults are migrated; user-written skills are retained.
 const legacySkillHashes = new Set([
+  "8bdd47f77a644ca95daea5efbe60f351d623dae843a83145537c027bae226142",
   "4b5187fd1d1f2721749b0588763596a58cead3b75269d8279c3d56484a5e3814",
   "82ed88fc7fc143bac8c7dbaa90b113c1045c43519ad0904d134974bb3fbf77bb",
 ]);
@@ -138,12 +140,49 @@ export async function setupProjectAgents(root: string, database?: string) {
   } else report.push("Agent skill: custom instructions retained");
   report.push(...await syncIntegrationInstructions(root,await integrationPolicy(root)));
   report.push("Existing Codex/Claude sessions: reconnect the project MCP server and start a new session to load project instructions and tools; approve project MCP access if prompted.");
+  report.push(...await mcpConflictDiagnostics(root));
   return report;
+}
+
+/** Read only: report conflicting known OMA launchers without exposing settings or credentials. */
+async function mcpConflictDiagnostics(root:string) {
+  const reports:string[]=[];
+  const files=[path.join(root,'.codex/config.toml'),path.join(root,'.mcp.json'),
+    path.join(process.env.CODEX_HOME ?? path.join(os.homedir(),'.codex'),'config.toml'),
+    path.join(process.env.CLAUDE_CONFIG_DIR ?? os.homedir(),'.claude.json')];
+  for (const file of new Set(files)) {
+    try {
+      if ((await fs.stat(file)).size > 2_000_000) continue;
+      const text=await fs.readFile(file,'utf8');
+      const entries:any[]=[];
+      if (file.endsWith('.toml')) {
+        for (const block of text.matchAll(/^\s*\[mcp_servers\.(?:oma|oneminute|"oma"|"oneminute")\]\s*\n([\s\S]*?)(?=^\s*\[|(?![\s\S]))/gm)) {
+          const args=/^\s*args\s*=\s*(\[[^\n]*\])/m.exec(block[1]);
+          if(args) {try {entries.push({args:JSON.parse(args[1])});}catch{/* Unrecognized TOML remains untouched. */}}
+        }
+      } else {
+        const config=JSON.parse(text);for(const name of ['oma','oneminute'])if(config.mcpServers?.[name])entries.push(config.mcpServers[name]);
+      }
+      for(const entry of entries) {
+        const args=entry.args;
+        if(!Array.isArray(args)||args[1]!=='mcp'||typeof args[2]!=='string'||!path.isAbsolute(args[2]))continue;
+        let target:string;try{target=await fs.realpath(args[2]);}catch{target=path.normalize(args[2]);}
+        if(target!==root)reports.push(`MCP workspace conflict in ${file}: configured root ${target}; expected ${root}. Configuration retained. Verify oma_identity in the client before using evidence.`);
+      }
+    } catch {/* Missing/unreadable global configuration is not a setup failure. */}
+  }
+  return reports;
 }
 
 const instructionStart = "<!-- oneminute:graph-first:start";
 const instructionEnd = "<!-- oneminute:graph-first:end -->";
 const graphInstructions = `## OMA project navigation
+Independently determine the workspace root. Never choose MCP connections solely by
+tool-name suffix. Call oma_identity with expectedWorkspaceRoot and verify the canonical
+root and project ID before consuming evidence. Include expectedWorkspaceRoot on every
+project-scoped request and verify response identity. Missing identity or a mismatch means
+stop using that connection and inspect local source; never silently switch roots or retry
+without the guard.
 For nontrivial work on unfamiliar project behavior or dependencies, query OMA before
 broad repository listings, searches or speculative source reads. Use oma_context
 with the task and known file/directory paths; use oma_search and targeted graph tools

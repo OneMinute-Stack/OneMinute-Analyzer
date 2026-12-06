@@ -1,0 +1,35 @@
+{
+  "status": "received",
+  "startedAt": "2026-11-25T18:17:59.598Z",
+  "requestCount": 1,
+  "model": "gpt-6.2-sol",
+  "phase": "logs:1",
+  "inputReservation": 34278,
+  "maxCompletionTokens": 4096,
+  "maximumReservedUSD": 0.280906,
+  "spendingCeilingUSD": 0.3,
+  "messagesHash": "7175fd951ab8424ae43a473033ef3e73713b52b6821f4090365a8e0404ea8b0f",
+  "schemaHash": "fa63cc652086d5c173f2b20b1bf94c9469f5a762a00252100eaf3b19e75e7588",
+  "httpStatus": 200,
+  "responseId": "chatcmpl-EoBr8hjg4gP66GICkBUAKFCLagx68",
+  "returnedModel": "gpt-6.2-sol",
+  "usage": {
+    "prompt_tokens": 6707,
+    "completion_tokens": 1194,
+    "total_tokens": 7901,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 6704,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 293,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "finishReason": "stop",
+  "elapsedMs": 23226,
+  "finishedAt": "2026-11-25T18:18:22.825Z"
+}
