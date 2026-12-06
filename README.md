@@ -7,8 +7,9 @@
     </picture>
   </a>
 
-  <p><strong>AI writes your code. Now understand what it actually wrote.</strong></p>
-  <p>A free, open-source developer tool for Codex and Claude Code.</p>
+**AI writes your code. Now understand what it actually wrote.**
+
+A free, open-source developer tool for Codex and Claude Code.
 
   <p>
     <a href="https://www.npmjs.com/package/oneminute-analyzer"><img src="https://img.shields.io/npm/v/oneminute-analyzer?style=flat-square&amp;color=10b981" alt="npm version"></a>
@@ -19,134 +20,158 @@
     <a href="#your-code-your-control"><img src="https://img.shields.io/badge/local--first-10b981?style=flat-square" alt="Local-first"></a>
   </p>
 
-  <p>Understand changes visually, ask questions about any line of code, track your project's token consumption, and give your AI agents a deeper understanding of your codebase.</p>
+Your AI agents understand your codebase while they're working on it. But what happens when you start a new conversation? And more importantly, how much do you actually understand about the code they're writing for you?
 
-  <p>
-    <a href="SETUP.md">Setup guide</a> ·
-    <a href="#what-can-you-do">Features</a> ·
-    <a href="https://www.oneminutestack.com/">Website</a>
-  </p>
-</div>
+We built OneMinute Analyzer to solve both of these problems.
 
-Open a terminal in your project and run:
+Open a terminal inside your project and run:
 
 ```bash
 npx oneminute-analyzer init
 ```
 
 > [!TIP]
-> **Lightweight on your AI usage.** Efficient models and focused code context keep token usage low. Use your existing supported AI subscription—no extra OneMinute Analyzer subscription needed.
+> **Already paying for Codex or Claude Code? That's all you need.** OneMinute Analyzer uses lightweight AI models and focused code context to keep token consumption low. No additional subscription required.
 
-![Visual explanation of application behavior before and after an AI coding request](assets/1.gif)
+![OneMinute Analyzer in action](assets/1.gif)
 
-## Why OneMinute Analyzer?
+## Why did we build this?
 
-AI coding agents are incredibly powerful. But when an agent changes hundreds of lines across multiple files, do you actually understand everything it did?
+AI agents write code faster than we can comfortably review it. A simple request can result in hundreds of lines of changes across multiple files.
 
-Reading hundreds of lines of diffs isn't fun. Neither is copying code into another chatbot just to understand it.
+Now imagine your AI agent gets stuck on a bug. How are you supposed to fix something if you don't understand how it works?
 
-We built OneMinute Analyzer to change that.
+As engineers, we shouldn't lose control over our own projects just because we're using AI to build them.
 
-## What can you do?
+At the same time, our AI agents often need to rediscover how different parts of our application work. Why should they repeatedly figure out something they already understood yesterday?
 
-### Understand what AI changed
+We wanted to build a system that helps both developers and AI agents understand the same codebase.
 
-See how your application worked before an AI coding request and what changed afterward.
+That's OneMinute Analyzer.
 
-Instead of reading a massive diff, explore a simple visual explanation of the changes.
+## One project. Two kinds of intelligence.
 
-### Select any code. Ask anything.
+### 1. Intelligence for your AI agents
 
-Don't understand a function, condition, or particular line of code?
+Before using any AI model, OneMinute Analyzer analyzes your project locally using AST parsing and symbol resolution.
 
-Highlight it, click **Ask clarification**, and get a simple explanation directly inside the dashboard.
+It builds a relationship graph connecting your files, functions, classes, imports, and supported dependencies.
 
-No copying code. No switching tabs. No manually providing context.
+But we don't stop there.
 
-![Selecting code and asking for clarification in the dashboard](assets/2.gif)
+OMA also maintains a persistent knowledge layer where AI agents can save what they've learned about your application, along with references to the actual source code.
 
-### See how many tokens your project consumed
+Let's say your agent understands how your application's payment system works today. That knowledge can be saved and retrieved by another agent tomorrow through MCP.
 
-Ever wondered how many tokens you actually used to build an application?
+And if the code supporting that knowledge changes, OMA can identify that it needs to be reviewed.
 
-Track your project's token consumption, cache hit rate, activity over time, and usage across different coding agents.
+Your agents can search implementations, follow dependencies, retrieve relevant source code, and discover potentially affected parts of your application.
 
-OneMinute Analyzer even shows its own AI consumption separately.
+The graph stays updated as you work, without requiring AI inference to maintain its structural relationships.
 
-![Project token consumption, cache hit rate, and coding agent usage](assets/3.png)
+### 2. Intelligence for you
 
-### Give your AI agents project intelligence
+Every time you give your AI agent a coding request, OMA observes the code changes and associates them with that request when sufficient tracking evidence is available.
 
-OneMinute Analyzer maintains a local graph of your codebase, connecting files, functions, and dependencies.
+Once the agent finishes, you can explore a visual explanation of what changed.
 
-Codex and Claude Code can use this knowledge through MCP and project skills to navigate your codebase and discover existing implementations.
+Not just which lines were added or removed, but what those changes actually mean for your application.
 
-The graph stays updated as you work. You can enable or disable agent access directly from the dashboard.
+See how your application worked before the request and how it works afterward.
 
-## Built for developers, not just AI agents
+Want to see the actual implementation? Click **See Changes**.
 
-- Beginner-friendly code explanations.
-- Automatic code-change tracking.
-- Interactive before-and-after visualizations.
-- Context-aware AI chatbot.
-- Project-level token consumption.
-- Persistent codebase intelligence.
-- Works alongside Codex and Claude Code.
-- Free and open source.
+## Don't understand something? Just ask.
+
+You shouldn't need to copy a function into another chatbot, explain your project again, and hope the model understands what you're talking about.
+
+Select any piece of code, click **Ask clarification**, and ask whatever you want.
+
+Or simply ask a question about your application's behavior:
+
+- What happens if a customer removes a product after applying a coupon?
+- Why are we validating this information twice?
+- Will this data disappear when I refresh the page?
+- How does this function actually work?
+
+OMA uses the available project knowledge and relevant source code to help answer your questions.
+
+Whether you're an experienced engineer or someone learning programming while building with AI, the goal is the same: **understand what you're building.**
+
+![Ask OneMinute Analyzer about your code](assets/2.gif)
+
+## How many tokens did it actually take to build your project?
+
+We were curious about this too.
+
+Coding agents usually provide usage information at different levels, but we wanted to understand how much AI consumption was associated with an individual project.
+
+So we built token observability directly into OMA.
+
+Explore recorded input and output tokens, cached input, model usage, and development activity over time.
+
+You can even see how many tokens OneMinute Analyzer itself consumed, separately from your coding agents.
+
+![Project-level token consumption](assets/3.png)
+
+Missing usage information is reported as unavailable rather than counted as zero.
+
+## How does it work?
+
+OneMinute Analyzer combines several engineering concepts:
+
+- AST parsing and cross-file symbol resolution.
+- Persistent, incrementally updated relationship graphs.
+- Structural community detection.
+- Local code revision tracking and historical snapshots.
+- Native coding agent hooks and session observation.
+- Evidence-backed project knowledge through MCP.
+- Context retrieval and lightweight model inference.
+
+Most of the work happens programmatically on your device. We use AI where it makes sense: understanding and explaining code.
+
+We're not sending your entire codebase to an LLM every time you ask a question.
 
 ## Getting started
 
 You'll need Node.js 20.19 or newer and npm.
 
-Open your project directory and initialize OneMinute Analyzer:
+Run the following command inside your project:
 
 ```bash
 npx oneminute-analyzer init
 ```
 
-Init configures OMA's project MCP connections and capture hooks for installed, supported Codex and Claude versions. Repeat runs skip unchanged configuration and update OMA-managed entries when needed, preserving your other settings. If your agent asks, approve the project, hooks or MCP connection and restart existing agent sessions.
+Connect your supported AI account, approve the required agent integrations if prompted, and continue coding as usual.
 
-In an interactive terminal, init shows Claude and ChatGPT connection status. It selects a single connected account automatically, lets you choose when both are connected, and remembers that choice for Ask Analyzer and visual explanations. If neither is connected, choose a provider to open its official sign-in flow, or skip and connect later in Settings. Piped and unattended runs never prompt or open login. Visual explanations use the active native account: Claude Haiku or the existing lightweight Codex model. Set `NO_COLOR=1` for plain terminal output.
+You don't need to change your IDE or replace your favorite coding agent.
 
+Read the [setup guide](SETUP.md) for detailed installation instructions, supported agent versions, account connections, and troubleshooting.
 
-Connect your supported AI accounts from Settings, then continue working as usual.
+## Your code belongs to you
 
-## Your code, your control
+OneMinute Analyzer is local-first.
 
-OneMinute Analyzer runs locally on your computer. Code tracking, diffs, storage, and project indexing happen on your machine.
+Code tracking, historical revisions, graph construction, project indexing, and local storage happen on your machine.
 
-AI explanations use your connected provider and send relevant code context when inference is requested or automatic explanations are enabled.
+When AI explanations are requested, or automatic explanations are enabled, relevant code context is sent to your connected AI provider. Your provider's existing usage limits still apply.
 
-No additional OneMinute Analyzer subscription required. Your connected provider's usage limits still apply.
+You can disable agent access to OMA's project intelligence without disabling code tracking.
 
-Native project analysis currently focuses on JavaScript and TypeScript.
+Native structural analysis currently focuses on JavaScript and TypeScript.
 
-## Documentation
+## Let's fix vibe coding.
 
-Read the [setup guide](SETUP.md) for installation requirements, account connection, agent approvals, and troubleshooting.
+We don't think developers should stop using AI to write code.
 
-## Support the project
+We think developers should stop losing control over the software they're building with AI.
 
-If OneMinute Analyzer helps you understand AI-generated code, consider giving the repository a ⭐.
+OneMinute Analyzer is our attempt to make AI-assisted development a little more understandable, transparent, and enjoyable.
 
-We're building a future where developers don't just generate software with AI — they understand it.
+If you believe in the same idea, give the repository a ⭐, try OMA in your own project, and tell us what we can improve.
 
 ## License
 
-[MIT License](LICENSE)
+[MIT License](LICENSE). Third-party notices are included where applicable.
 
-Built with ❤️ by [OneMinute Stack](https://oneminutestack.com).
-
-## Building and packaging
-
-This repository contains the application source and build configuration. Generated `dist/` and installed `node_modules/` are ignored by Git.
-
-```bash
-npm ci
-npm run typecheck
-npm run build
-node dist/cli.js init /path/to/project
-npm pack
-```
-
-The build uses tsup for minified Node ESM bundles and Vite for the dashboard. `npm pack` rebuilds automatically and packages only `dist/`, the README, licenses/notices, and required OMA skill. Application sources, build configuration, and local data are excluded from npm. Native SQLite remains an npm dependency. Minification reduces size; it does not make JavaScript private.
+Built with ❤️ by [OneMinute Stack](https://www.oneminutestack.com/).
