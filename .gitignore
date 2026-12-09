@@ -7,3 +7,10 @@ dist/
 .oneminute/
 artifacts/
 tests/
+
+# Local environment and Python caches
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc

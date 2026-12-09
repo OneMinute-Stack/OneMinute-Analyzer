@@ -1,0 +1,19 @@
+# dist/ is intentionally INCLUDED. package.json files is the publish allowlist.
+src/
+dashboard/
+tests/
+scripts/
+node_modules/
+.oneminute/
+artifacts/
+.git/
+.github/
+AGENTS.md
+tsconfig*.json
+tsup.config.ts
+vite.config.ts
+.env
+.env.*
+*.tgz
+*.log
+.DS_Store
