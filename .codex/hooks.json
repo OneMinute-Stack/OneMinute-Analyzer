@@ -1,0 +1,81 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/shahriarsajeeb/.nvm/versions/node/v26.12.1/bin/node' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/dist/agents/hook.js' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/.oneminute/agents/c57041d0-71ce-4903-a46a-c699ffc93814.json'",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/shahriarsajeeb/.nvm/versions/node/v26.12.1/bin/node' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/dist/agents/hook.js' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/.oneminute/agents/c57041d0-71ce-4903-a46a-c699ffc93814.json'",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/shahriarsajeeb/.nvm/versions/node/v26.12.1/bin/node' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/dist/agents/hook.js' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/.oneminute/agents/c57041d0-71ce-4903-a46a-c699ffc93814.json'",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/shahriarsajeeb/.nvm/versions/node/v26.12.1/bin/node' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/dist/agents/hook.js' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/.oneminute/agents/c57041d0-71ce-4903-a46a-c699ffc93814.json'",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/shahriarsajeeb/.nvm/versions/node/v26.12.1/bin/node' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/dist/agents/hook.js' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/.oneminute/agents/c57041d0-71ce-4903-a46a-c699ffc93814.json'",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/shahriarsajeeb/.nvm/versions/node/v26.12.1/bin/node' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/dist/agents/hook.js' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/.oneminute/agents/c57041d0-71ce-4903-a46a-c699ffc93814.json'",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "'/Users/shahriarsajeeb/.nvm/versions/node/v26.12.1/bin/node' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/dist/agents/hook.js' '/Users/shahriarsajeeb/Desktop/oneminte-analyzer/.oneminute/agents/c57041d0-71ce-4903-a46a-c699ffc93814.json'",
+            "timeout": 2
+          }
+        ]
+      }
+    ]
+  }
+}

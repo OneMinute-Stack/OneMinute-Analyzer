@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "oma": {
+      "command": "/Users/shahriarsajeeb/.nvm/versions/node/v26.12.1/bin/node",
+      "args": [
+        "/Users/shahriarsajeeb/Desktop/oneminte-analyzer/dist/cli.js",
+        "mcp",
+        "/Users/shahriarsajeeb/Desktop/oneminte-analyzer"
+      ]
+    }
+  }
+}
