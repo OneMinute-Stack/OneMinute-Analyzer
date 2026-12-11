@@ -167,7 +167,9 @@ When AI explanations are requested, or autOneMinute Analyzertic explanations are
 
 You can disable agent access to OneMinute Analyzer's project intelligence without disabling code tracking.
 
-Native structural analysis currently focuses on JavaScript and TypeScript.
+JavaScript and TypeScript retain compiler-based intelligence. Lazy Tree-sitter packs add structural coverage for Rust, Python, Go, Java, C, C++, C#, Ruby, PHP and Bash, with qualified Tauri IPC links between TypeScript and Rust. Other languages can be added through declarative packs; deeper semantic resolution is optional. See [coverage and evidence guarantees](docs/language-extraction.md).
+
+The current graph is separate from retained request history. See [storage guardrails](docs/storage-guardrails.md) for semantic version limits, usage receipt retention, preserved evidence and per-process memory behavior.
 
 ## Let's fix vibe coding.
 

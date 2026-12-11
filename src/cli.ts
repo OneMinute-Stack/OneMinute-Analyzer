@@ -72,6 +72,8 @@ async function main() {
   const {replaceProjectInstance}=await import('./replace-instance.js');
   await replaceProjectInstance(root);
   const { tracker, close, report } = await initializeProjectAgents(root, {
+    // The dashboard owns retention; do not run a second copy in its collector.
+    retentionManagedExternally: true,
     databasePath: values["changes-db"] ? resolve(values["changes-db"]) : undefined,
     onWarning: message => console.error(`  ${message}`),
   });

@@ -27,7 +27,7 @@ export async function detect(
       timeout: 5000,
       maxBuffer: 8192,
     });
-    const version = /\b(\d+\.\d+\.\d+)\b/.exec(stdout)?.[1] ?? "unknown";
+    const version = /\b(\d+\.\d+\.\d+(?:-[\w.]+)?)/.exec(stdout)?.[1] ?? "unknown";
     return {
       provider,
       executable,

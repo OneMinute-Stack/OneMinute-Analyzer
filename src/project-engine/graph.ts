@@ -42,7 +42,7 @@ type Resolution =
 type Step = { node: Readonly<GraphNode>; edge: Readonly<GraphEdge>; direction: "outgoing" | "incoming" };
 const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
 const edgeKey = (e: GraphEdge) => JSON.stringify([e.from, e.to, e.kind, e.evidenceId, e.qualification, e.weight, e.confidence]);
-const dependencies = ["static-call", "static-construction", "imports", "di-method-reference",
+const dependencies = ["ipc-invokes", "semantic-reference", "static-call", "static-construction", "imports", "di-method-reference",
   "declared-method-reference", "constructed-method-reference"];
 function bound(value: number | undefined, fallback: number, max: number, min = 1) {
   const n = value ?? fallback;

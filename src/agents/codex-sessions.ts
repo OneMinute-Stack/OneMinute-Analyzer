@@ -1,3 +1,4 @@
+import {ProjectUsageStore} from '../project-usage.js';
 import fs from 'node:fs/promises';
 import {constants,readFileSync} from 'node:fs';
 import path from 'node:path';
@@ -73,7 +74,7 @@ export class CodexSessions {
   const task=this.journal.db.prepare("SELECT t.id,t.state FROM agent_tasks t JOIN agent_events e ON e.id=t.startEventId WHERE t.sessionId=? AND t.turnId=? AND json_extract(e.payload,'$.provider')='codex' LIMIT 1").get(s.session,s.turn) as {id:string;state:string}|undefined;
   if(!task)return;
   const totals=zero();for(const key of Object.keys(totals) as (keyof Counts)[]){if(s.total[key]<s.base[key])return;totals[key]=s.total[key]-s.base[key];}
-  await new Store(path.join(this.root,'.oneminute/change-explanations')).put('finding',{type:'agent-token-usage',taskId:task.id,provider:'codex',state:task.state,usage:{...totals,models:s.models?.length?s.models:[s.model],source:'Native Codex turn totals',coverage:'Reported turn usage'}});
+  new ProjectUsageStore(this.journal).recordTask({type:'agent-token-usage',taskId:task.id,provider:'codex',state:task.state,usage:{...totals,models:s.models?.length?s.models:[s.model],source:'Native Codex turn totals',coverage:'Reported turn usage'}});
  }
  private async row(c:Cursor,r:any,live:boolean){
   const s=c.state,p=r.payload??{},time=typeof r.timestamp==='string'?r.timestamp:'';

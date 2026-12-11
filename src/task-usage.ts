@@ -1,3 +1,4 @@
+import {ProjectUsageStore,migrateAgentUsage} from './project-usage.js';
 import type {ChangeJournal} from './changes/store.js';
 import {AgentStore} from './agents/store.js';
 import {captureAgentUsage} from './agents/usage.js';
@@ -5,10 +6,10 @@ import {Store} from './explanation/providers/store.js';
 import type {Completion,Plan} from './explanation/providers/types.js';
 export async function taskUsage(journal:ChangeJournal,root:string,directory:string,taskId:string){
  const task=new AgentStore(journal,false).inspect(taskId).task;
+ await migrateAgentUsage(journal,directory);
  await captureAgentUsage(journal,root,taskId,directory);
  const store=new Store(directory),findings=await store.list<any>('finding');
- const snapshots=findings.filter(r=>r.data.type==='agent-token-usage'&&r.data.taskId===taskId).map(r=>r.data);
- const agent=snapshots.sort((a,b)=>b.usage.inputTokens-a.usage.inputTokens)[0]??null;
+ const agent=new ProjectUsageStore(journal).task(taskId);
  const plans=new Set<string>();
  for(const {data:r} of findings){if(r.taskId===taskId&&r.planId)plans.add(r.planId);if(r.packet?.taskId===taskId&&r.packet.planId)plans.add(r.packet.planId);}
  const completions=(await store.list<Completion>('completion')).filter(r=>plans.has(r.data.planId));

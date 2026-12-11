@@ -1,3 +1,5 @@
+import {extractionRevision,type ExtractionOptions} from '../extraction/pipeline.js';
+import {registryRevision} from '../extraction/registry.js';
 import { captureFile } from "../changes/capture.js";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -7,10 +9,11 @@ const hash = (s: Buffer) => createHash("sha256").update(s).digest("hex");
 
 // Fingerprint the same inventory scopes used by the navigator, plus ignore rules.
 // Checking contents detects edits even when file timestamps are preserved.
-export async function fingerprint(root: string) {
+export async function fingerprint(root: string, options:ExtractionOptions={}) {
   const inventory = await inventoryProject(root, {profile:'analyzer',maxFiles:20001});
   if(inventory.limited || inventory.unavailable.length) throw Error('Freshness inventory incomplete');
-  const files = new Set(inventory.files.filter(file=>classifyFile(file).fingerprint));
+  const inputs=new Set((options.semanticResolvers??[]).flatMap(r=>[...(r.inputs??[])]));
+  const files = new Set(inventory.files.filter(file=>classifyFile(file).fingerprint||inputs.has(file)));
   const directories = new Set([""]);
   for (const file of inventory.files) {
     let dir = path.posix.dirname(file);
@@ -20,7 +23,7 @@ export async function fingerprint(root: string) {
     }
   }
   for (const dir of directories) files.add(path.posix.join(dir, ".gitignore"));
-  const result = new Map<string, string>();
+  const result = new Map<string, string>([["@oma:providers",registryRevision()],["@oma:resolvers",extractionRevision(options)]]);
   let bytes = 0;
   for (const file of [...files].sort()) {
     try {

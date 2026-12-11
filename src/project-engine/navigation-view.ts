@@ -14,7 +14,7 @@ export function navigationView(input: GraphInput, index: EvidenceIndex, sources:
   const byId = new Map(nodes.map(n => [n.id, n]));
   const captured = new Map(sources.map(s => [s.nodeId, s]));
   const fileSources = new Map(nodes.filter(n => n.kind === "file").map(n => [n.file, captured.get(n.id)!]));
-  const items = new Map([...index.files, ...index.symbols, ...index.calls, ...index.references].map(e => [e.id, e]));
+  const items = new Map([...index.files, ...index.symbols, ...index.calls, ...index.references, ...(index.relations ?? []).flatMap(r => r.parts)].map(e => [e.id, e]));
   const evidence: EvidenceResult = { index, getExcerpt(id) {
     const item = items.get(id), source = item && fileSources.get(item.file);
     if (!item || !source) throw Error("Unknown captured evidence");

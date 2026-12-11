@@ -1,7 +1,8 @@
 
 /** A deterministic policy, never a model-authored exclusion list. Unknown text
  * remains eligible; generated interfaces keep the same structural coverage. */
-export const FILE_POLICY_VERSION = 'files-v2';
+import {languageForFile,typescriptExtension} from './extraction/registry.js';
+export const FILE_POLICY_VERSION = 'files-v3';
 export const skippedDirectories = new Set(['node_modules','vendor','dist','dist-ssr','build','target','coverage','__pycache__','venv','Pods','obj','output']);
 const binary = /\.(?:wasm|exe|dll|dylib|so|a|o|class|pyc|icns|ico|png|jpe?g|svg|gif|webp|pdf|zip|gz|tar|7z|woff2?|ttf|otf|mp[34]|mov|map|log|pem|key|p12)$/i;
 const lockfile = /(?:\.lock$|^(?:package-lock\.json|pnpm-lock\.yaml|npm-shrinkwrap\.json)$)/i;
@@ -23,7 +24,7 @@ export function classifyFile(file: string, directory = false, bytes?: number) {
   } else if(!directory && /\.(?:json|csv|tsv)$/i.test(name)) {
     kind=bytes!==undefined&&bytes>64*1024?'reference':'data';reason=kind==='reference'?'large application data':'application data';
   }
-  const structural=kind!=='excluded'&&/\.[cm]?[jt]sx?$/.test(name);
+  const structural=kind!=='excluded'&&(typescriptExtension(name)||!!languageForFile(name));
   return {kind,reason,generated,structural,capture:kind!=='excluded'&&kind!=='reference',retrieve:kind!=='excluded',fingerprint:structural||kind==='configuration'||kind==='documentation'};
 }
 export function binaryPrefix(bytes: Buffer) {
@@ -31,4 +32,5 @@ export function binaryPrefix(bytes: Buffer) {
     ['feedface','feedfacf','cefaedfe','cffaedfe','cafebabe'].includes(bytes.subarray(0,4).toString('hex')) ||
     bytes.subarray(0,2).toString('ascii')==='MZ';
 }
-export const sourceExtension = (file:string)=>classifyFile(file).structural;
+// Compatibility boundary: legacy analyzer/history clients still require TypeScript ASTs.
+export const sourceExtension = (file:string)=>classifyFile(file).structural&&typescriptExtension(file);

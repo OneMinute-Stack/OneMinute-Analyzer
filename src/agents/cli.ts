@@ -20,7 +20,7 @@ export async function agentsCli(namespace: string, args: string[]) {
     },
   });
   const usage =
-    "oneminute agents doctor codex|detect|connect codex|claude|disconnect codex|claude|status [--project directory] [--executable path] [--version verified-version]\noneminute tasks list|diff|inspect|evidence --id ID [--project directory] [--db path]\nRun oneminute changes watch PROJECT for local collection. Codex requires /hooks trust review. Full prompts are not retained. Optional local prefixes: agents prompt-titles on|off --project PROJECT.";
+    "oneminute agents doctor codex|detect|connect codex|claude|disconnect codex|claude|status [--project directory] [--executable path] [--version verified-version]\noneminute tasks list|diff|inspect|evidence --id ID [--project directory] [--db path]\noneminute agents usage-migrate --project ROOT\nRun oneminute changes watch PROJECT for local collection. Codex requires /hooks trust review. Full prompts are not retained. Optional local prefixes: agents prompt-titles on|off --project PROJECT.";
   if (values.help) {
     console.log(usage);
     return;
@@ -94,6 +94,14 @@ export async function agentsCli(namespace: string, args: string[]) {
           "Run changes watch; task boundary quality and event receipts show actual delivery, not merely configured hooks.",
       });
       return;
+    }
+    if(command==='usage-migrate'){
+      const {migrateAgentUsage}=await import('../project-usage.js');
+      const file=path.join(root,'.oneminute/changes.sqlite');
+      if(await fs.realpath(file)!==file)throw Error('Journal path must not contain symlinks');
+      const journal=new ChangeJournal(file,false);
+      if(journal.metadata('root')!==root){journal.close();throw Error('Journal belongs to another project');}
+      try{print(await migrateAgentUsage(journal,path.join(root,'.oneminute/change-explanations')));}finally{journal.close();}return;
     }
     if (!["codex", "claude"].includes(provider)) throw Error(usage);
     if (command === "connect") {

@@ -24,7 +24,10 @@ export type SymbolKind =
   | "interface"
   | "type-alias"
   | "variable"
-  | "property";
+  | "property"
+  | "struct"
+  | "enum"
+  | "module";
 export interface SymbolEvidence extends EvidenceLocation {
   kind: SymbolKind;
   name: string;
@@ -56,6 +59,12 @@ export interface CallEvidence extends EvidenceLocation {
 }
 export type EvidenceItem =
   FileEvidence | SymbolEvidence | ReferenceEvidence | CallEvidence;
+export interface RelationEvidence {
+  id: string;
+  producer: string;
+  parts: EvidenceLocation[];
+  qualification: string;
+}
 export interface EvidenceIndex {
   version: 1;
   files: FileEvidence[];
@@ -63,6 +72,7 @@ export interface EvidenceIndex {
   references: ReferenceEvidence[];
   calls: CallEvidence[];
   warnings: string[];
+  relations?: RelationEvidence[];
 }
 export interface EvidenceResult {
   index: EvidenceIndex;

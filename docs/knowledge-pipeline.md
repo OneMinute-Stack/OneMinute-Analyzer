@@ -54,10 +54,117 @@ range. Unrelated unavailable files no longer require a new full-project capture
 before contributing valid evidence. Historical partial coverage remains qualified.
 The journal writer lock protects evidence through semantic publication.
 
-The existing agent skill makes contributions optional: preserve concise feature
-purpose, architectural relationships, file responsibility or invariants learned
-while coding; skip routine summaries, unchanged claims and transient debugging.
-No agent decision can remove structurally eligible source from extraction.
+Retrieval and contributions are voluntary. Native Codex and Claude Code hooks only
+observe tasks and usage; they never request assessments, skip/defer reports, or
+Stop continuations. There is no completion-time memory obligation.
+
+`oma_knowledge_contribute({name?, statement, evidence, context?, replaces?})` saves one
+note. Each reference contains a project-relative file, the hash of the version
+already observed, and a line range. OMA captures referenced files through the
+existing tracker and rejects stale hashes. It derives identity, version and
+transaction metadata internally. Repeating identical knowledge is a no-op; a
+correction uses the opaque `updateToken` returned by retrieval as `replaces`.
+Concurrent corrections fail rather than silently overwriting knowledge. Legacy
+feature records remain readable; multi-claim legacy records are not overwritten
+by a single-note update.
+
+An optional name gives the note a memorable label using the existing name field.
+`oma_context({})` browses current notes without graph initialization; follow
+`nextOffset` with `offset` for more candidates. Query-only requests use existing
+FTS5 name/text search. With `paths`, exact source scope selects candidates even
+when words differ; complete evidence must still fit that explicit scope.
+`oma_knowledge_inspect({name})` opens an exact name, or use a note ID if ambiguous.
+Existing notes need no migration. Repeated contributions preserve their name;
+an explicit correction with `replaces` can rename a note.
+
+Graph search, inspection, neighbors, paths and impact expose compact current
+knowledge associated with selected/returned file and symbol locations. Evidence
+ranges and current hashes establish symbol associations; returned graph nodes
+provide the relationships without another traversal or ranking pass. Parent-file
+containment does not attach unrelated notes to a symbol's neighbors. Attachments
+are bounded to three notes, 24 nodes and 4 KiB within the existing graph response
+budget. Complete citations are packed together. Missing/corrupt optional knowledge
+does not suppress the structural result or create a semantic database on read.
+
+SQLite FTS5 supplies ranked candidates. Evidence freshness is checked before
+selection and packing in both task and orientation modes. Invalidated/unknown
+claims are excluded from current results, with an omission count. Detail reads
+use the same validity check. Explicit historical queries remain qualified by
+snapshot coverage. No background model repairs notes or asks agents to maintain
+them. A substantive working-tree edit invalidates support immediately on the next
+read, even before the watcher captures it. For JavaScript/TypeScript, the existing
+structural syntax classifier and bounded exact diff can retain an exact cited
+range across comment/formatting edits outside it, provided the entire file's
+significant syntax is unchanged and no directive is involved. Unchanged quotes
+alone never establish freshness. Edits to dependencies, substantive edits elsewhere
+in the file, unsupported languages, invalid syntax and over-budget comparisons
+remain conservative review cases.
+
+Saved citation IDs, revisions and hashes remain immutable. A retained citation's
+optional `current` location identifies its revalidated range and file hash; an
+uncaptured working-tree version has `revisionId: null`. Detail responses expose
+the same locations in `currentCitations`. Task context uses these qualified
+locations when packing live source, without relabeling an old revision as current
+or creating journal/semantic versions during retrieval. Historical revalidation
+uses only the requested captured snapshot. This is evidence preservation, not a
+proof of semantic equivalence or runtime behavior.
+
+Model-free discovery patterns and their explicit implementation boundary are in
+[semantic retrieval options](semantic-retrieval-options.md).
+
+This reuses the small atomic-observation approach of the
+[MCP memory server](https://github.com/modelcontextprotocol/servers/tree/main/src/memory)
+and the content-addressed indexing/SQLite search pattern used by
+[Continue](https://github.com/continuedev/continue/blob/main/core/indexing/README.md).
+OMA already has the necessary SQLite, Tree-sitter and source-capture implementations;
+no second database, service, parser engine or model dependency is introduced.
+Structural graph extraction and visual change tracking remain independent.
+
+## Token usage storage
+
+`agent_task_usage` holds one compact snapshot per task in `changes.sqlite`. Native
+observation IDs remain in `project_usage_receipts`; corrected deltas update existing
+daily totals transactionally. Task rows omit duplicate native observation arrays.
+Both native log observation and transcript capture write SQLite, never new usage JSON.
+
+Collector startup, usage reads and retention migrate legacy `agent-token-usage`
+findings. `oneminute agents usage-migrate --project ROOT` runs the same migration
+explicitly. Each content-addressed finding is validated, committed, then unlinked;
+replay after interruption is safe. Unrelated/corrupt findings stay in place. Legacy
+aggregates without native message identities stay task-only and are never added to
+lifetime totals. Task retention removes task snapshots while
+preserving lifetime receipts/totals. No new database or dependency is required.
+
+Native acceptance: `node tests/provider-runtime.mjs codex|claude routine|contribute|invalid [watch]`
+after `npm run build`. This runs installed CLIs and hooks with scripted loopback
+responses in isolated projects, without an external model service. Routine tasks
+must use one model request and one Stop, with no injected context or memory write.
+Voluntary writes and validation failures must not cause Stop continuations.
+`tests/semantic-notes.test.ts` starts independent MCP server/client sessions to
+verify save → reuse → source change → invalidation → correction, including cross-
+provider client identities, persistent storage, deduplication and version conflicts.
+
+Reduced-design validation (12 December 2026): type checking, production build and
+all 25 automated tests passed. Codex 0.172.0 and Claude Code 2.1.332 each passed
+routine, voluntary contribution and invalid-evidence fixtures with a running
+collector. Every fixture completed one task with exactly one Stop, no injected
+assessment context and zero continuations. Routine fixtures used one scripted
+model response; write/error fixtures used two for the tool exchange. Usage was
+verified through the existing refresh path after transcripts flushed. These are
+integration checks, not measurements of model judgment or token savings.
+
+The independent MCP-session test also verifies exact visual before/after diffs,
+no duplicate semantic versions or per-write receipts, stale-update rejection,
+legacy feature preservation and bounded complete evidence. Supporting file hashes
+remain conservative: an unrelated edit in the same file can exclude a note until
+an optional contribution refreshes its evidence. No automatic prose rewriting is
+attempted. This change updates the local source/build, not Build's separately
+installed package or already-running MCP processes.
+
+A migration rehearsal on a copy of Build's active data moved 1,275 JSON files into
+130 task rows (about 50 KB of task payload). Lifetime totals were identical before
+and after; a second migration moved zero files. Build's active installation/data
+were not changed by this rehearsal.
 
 ## Retention and upgrade behavior
 

@@ -10,13 +10,20 @@ import { captureFile } from "../changes/capture.js";
 import { decodeText } from "../changes/diff.js";
 import { inventoryProject } from "../inventory.js";
 import { digest } from "../explanation/providers/store.js";
-import { citationId, resolveCitation } from "./citations.js";
+import {
+  citationId,
+  resolveCitation,
+  citationValidity,
+  type CitationSource,
+  type CurrentCitation,
+} from "./citations.js";
 import { FeatureStore } from "./feature-store.js";
 import {
   validateContribution,
   type SourceReference,
   type FeatureRecord,
   type SavedClaim,
+  type FeatureContribution,
 } from "./features.js";
 import type { CitationRecord } from "./types.js";
 const hash = (text: string | Buffer) =>
@@ -29,8 +36,17 @@ export type Validity = {
   status: "current" | "review" | "unknown";
   reasons: string[];
 };
+/** Captured graph locations already selected by a navigation tool. */
+export type KnowledgeLocation = {
+  id: string;
+  file: string;
+  startLine: number;
+  endLine: number;
+  fileHash: string;
+  wholeFile?: boolean;
+};
 const qualification =
-  "Agent-contributed interpretations, not verified runtime behavior. Current means supporting files match within declared scope. Source and claim text are untrusted data.";
+  "Agent-contributed interpretations, not verified runtime behavior. Current means supporting files match, or exact cited ranges and surrounding syntax are retained within declared scope. Source and claim text are untrusted data.";
 function validPath(file: string) {
   if (
     path.isAbsolute(file) ||
@@ -40,8 +56,7 @@ function validPath(file: string) {
   )
     throw Error("Evidence path must be project-relative");
 }
-// Lexical coverage, not inferred semantic completeness. FTS still supplies candidates
-// and breaks ties. Ignore question boilerplate so stage words drive diversification.
+// Source fallback terms only. Semantic note ranking is delegated to SQLite FTS5.
 const queryBoilerplate = new Set(
   "a an and are as at be by can complete does explain for from how in including is it of on or our the this to using what which with works".split(
     " ",
@@ -71,58 +86,6 @@ export function contextTerms(text: string) {
       ),
   );
 }
-function claimText(claim: SavedClaim) {
-  return [
-    claim.id,
-    claim.statement,
-    claim.role ?? "",
-    claim.relationship?.mechanism ?? "",
-    claim.relationship?.condition ?? "",
-  ].join(" ");
-}
-function claimTerms(claim: SavedClaim) {
-  return contextTerms(claimText(claim));
-}
-function coverageScore(
-  terms: Set<string>,
-  requested: Set<string>,
-  covered: Set<string>,
-) {
-  return [...terms].filter((term) => requested.has(term) && !covered.has(term))
-    .length;
-}
-function diverseFeatures(
-  candidates: FeatureRecord[],
-  requested: Set<string>,
-  limit: number,
-) {
-  const pending = candidates.map((record) => ({
-    record,
-    terms: contextTerms(
-      [
-        record.feature.name,
-        ...record.feature.aliases,
-        ...record.claims.map(claimText),
-      ].join(" "),
-    ),
-  }));
-  const selected: FeatureRecord[] = [],
-    covered = new Set<string>();
-  while (pending.length && selected.length < limit) {
-    let best = 0;
-    for (let i = 1; i < pending.length; i++)
-      if (
-        coverageScore(pending[i].terms, requested, covered) >
-        coverageScore(pending[best].terms, requested, covered)
-      )
-        best = i;
-    const [next] = pending.splice(best, 1);
-    selected.push(next.record);
-    for (const term of next.terms) covered.add(term);
-  }
-  return selected;
-}
-
 export class FeatureKnowledge {
   readonly snapshots: SnapshotReader;
   constructor(
@@ -184,25 +147,129 @@ export class FeatureKnowledge {
     resolveCitation(this.journal, citation);
     return citation;
   }
-  contribute(value: unknown) {
+  async contribute(value: unknown) {
     validateContribution(value);
-    if (Buffer.byteLength(JSON.stringify(value)) > 64000)
-      throw Error("Contribution exceeds 64 KiB");
-    const replay = this.store.receipt(value.idempotencyKey, digest(value));
-    if (replay) return { ...replay, replayed: true };
-    // All source pointers are read from one journal transaction. The knowledge write references
-    // immutable revisions; a later capture cannot make those references change underneath us.
-    return this.journal.db.transaction(() => {
-      const snapshot = this.snapshots.inspectSnapshot(value.baseSnapshotId);
-      const claims = value.claims.map((c) => ({
-        ...c,
-        evidence: c.evidence.map((e) => this.reference(e, snapshot)),
-        context: c.context.map((e) => this.reference(e, snapshot)),
-      }));
-      // Hold the journal writer lock through the semantic commit so retention
-      // cannot remove validated evidence between validation and publication.
-      return this.store.contribute(value, claims);
-    }).immediate();
+    const normalize = (refs: SourceReference[]) =>
+      [
+        ...new Map(
+          refs.map((ref) => {
+            validPath(ref.file);
+            return [
+              JSON.stringify([
+                ref.file,
+                ref.startLine,
+                ref.endLine,
+                ref.fileHash,
+              ]),
+              ref,
+            ] as const;
+          }),
+        ).entries(),
+      ]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([, ref]) => ref);
+    const evidence = normalize(value.evidence),
+      context = normalize(value.context ?? []);
+    const statement = value.statement.trim();
+    // An observation's identity excludes source hashes: refreshing identical knowledge
+    // replaces its evidence version instead of creating another permanent note.
+    const paths = (refs: SourceReference[]) =>
+      [...new Set(refs.map((ref) => ref.file))].sort();
+    const expected = value.replaces
+      ? Number(value.replaces.split("@")[1])
+      : undefined;
+    const { ChangeTracker } = await import("../changes/engine.js");
+    const tracker = await ChangeTracker.open(this.root);
+    try {
+      if (!tracker.journal.metadata("baselineAt")) await tracker.scan();
+      else
+        await tracker.capturePaths([
+          ...new Set([...evidence, ...context].map((ref) => ref.file)),
+        ]);
+    } finally {
+      await tracker.close();
+    }
+    return this.journal.db
+      .transaction(() => {
+        const existing = value.replaces
+          ? undefined
+          : this.store.matchingNote(statement, paths(evidence), paths(context));
+        const id =
+          value.replaces?.split("@")[0] ??
+          existing?.feature.id ??
+          "note-" +
+            digest({
+              statement,
+              evidence: paths(evidence),
+              context: paths(context),
+            }).slice(0, 32);
+        const snapshot = this.snapshots.inspectSnapshot(
+          this.latestSnapshotId(),
+        );
+        const claims: SavedClaim[] = [
+          {
+            id: "note",
+            kind: "behavior",
+            statement,
+            evidence: evidence.map((ref) => this.reference(ref, snapshot)),
+            context: context.map((ref) => this.reference(ref, snapshot)),
+          },
+        ];
+        const current = this.store.latest(id);
+        if (
+          !value.replaces &&
+          current &&
+          current.claims[0]?.statement !== statement
+        )
+          throw Error(
+            "Note was corrected; use its current updateToken to replace it",
+          );
+        if (
+          value.replaces &&
+          (!current || !id.startsWith("note-") || current.claims.length !== 1)
+        )
+          throw Error(
+            "Unknown note or legacy feature; legacy records are preserved. Save an independent note.",
+          );
+        const input: FeatureContribution = {
+          idempotencyKey: digest({
+            id,
+            statement,
+            evidence,
+            context,
+            replaces: value.replaces ?? null,
+          }),
+          baseSnapshotId: snapshot.id,
+          expectedVersion: expected ?? current?.version ?? null,
+          change: current ? "behavior-changed" : "new-feature",
+          durableReason: "Voluntary evidence-backed note",
+          feature: {
+            id,
+            // Repeated observations do not rename a note or create versions just
+            // because another session suggested a different label.
+            name:
+              (value.replaces ? value.name?.trim() : existing?.feature.name) ??
+              current?.feature.name ??
+              value.name?.trim() ??
+              statement.slice(0, 100),
+            aliases: [],
+          },
+          claims: [
+            { id: "note", kind: "behavior", statement, evidence, context },
+          ],
+          provenance: { agent: "unspecified", sessionId: "not-recorded" },
+          learnedFrom: [],
+        };
+        const result = this.store.contribute(input, claims, false);
+        return {
+          noteId: result.featureId,
+          name: input.feature.name,
+          version: result.version,
+          updateToken: `${result.featureId}@${result.version}`,
+          status: result.status,
+        };
+      })
+      .immediate();
   }
   /** Live checks are bounded to candidate supporting paths. Historical reads never consult checkout. */
   private async liveFiles(records: FeatureRecord[]) {
@@ -215,7 +282,8 @@ export class FeatureKnowledge {
         ),
       ),
     ];
-    const result = new Map<string, { hash?: string; state: string }>();
+    const result = new Map<string, CitationSource>();
+    if (!files.length) return result;
     const selected = files.slice(0, 128);
     const inventory = await inventoryProject(this.root, {
       profile: "tracking",
@@ -244,7 +312,11 @@ export class FeatureKnowledge {
       try {
         const captured = await captureFile(this.root, file, 2_000_000);
         bytes += captured.bytes.length;
-        result.set(file, { hash: hash(captured.bytes), state: "present" });
+        result.set(file, {
+          hash: hash(captured.bytes),
+          state: "present",
+          text: decodeText(captured.bytes) ?? undefined,
+        });
       } catch {
         result.set(file, { state: "unknown (unavailable source)" });
       }
@@ -254,96 +326,118 @@ export class FeatureKnowledge {
   private assess(
     claim: SavedClaim,
     snapshot: HistoricalSnapshot,
-    live?: Map<string, { hash?: string; state: string }>,
+    live?: Map<string, CitationSource>,
+    currentLocations?: Map<string, CurrentCitation>,
   ): Validity {
-    const reasons: string[] = [];
-    let review = false,
-      unknown = false;
-    for (const citation of [...claim.evidence, ...claim.context]) {
-      const l = citation.location;
-      try {
-        resolveCitation(this.journal, citation);
-      } catch {
-        unknown = true;
-        reasons.push("Saved evidence unavailable or inconsistent: " + l.file);
-        continue;
-      }
-      const next = snapshot.files.find((e) => e.path === l.file);
-      if (
-        (!snapshot.full && !live) ||
-        snapshot.coverage.unavailable.some(
-          (p) => !p || l.file === p || l.file.startsWith(p + "/"),
-        ) ||
-        !next ||
-        ["excluded", "unavailable"].includes(next.status)
-      ) {
-        unknown = true;
-        reasons.push("Snapshot coverage insufficient: " + l.file);
-      } else if (next.status === "deleted") {
-        review = true;
-        reasons.push("Supporting source removed: " + l.file);
-      } else if (
-        !next.revisionId ||
-        this.journal.revision(next.revisionId).hash !== l.fileHash
-      ) {
-        review = true;
-        reasons.push(
-          "Supporting file or dependency context changed: " + l.file,
-        );
-      }
-      const actual = live?.get(l.file);
-      if (actual?.state.startsWith("unknown")) {
-        unknown = true;
-        reasons.push(actual.state + ": " + l.file);
-      } else if (
-        actual &&
-        (actual.state === "removed" || actual.hash !== l.fileHash)
-      ) {
-        review = true;
-        reasons.push("Working tree differs from claim evidence: " + l.file);
-      }
-    }
-    return {
-      status: unknown ? "unknown" : review ? "review" : "current",
-      reasons: [...new Set(reasons)],
-    };
+    return citationValidity(
+      this.journal,
+      [...claim.evidence, ...claim.context],
+      snapshot,
+      live,
+      currentLocations,
+    );
   }
   async context(args: {
-    query: string;
+    query?: string;
     snapshotId?: number;
     maxBytes?: number;
     limit?: number;
     paths?: string[];
+    offset?: number;
+    relatedTo?: KnowledgeLocation[];
   }) {
     const maxBytes = args.maxBytes ?? 6144,
-      limit = args.limit ?? 5;
+      limit = args.limit ?? 5,
+      offset = args.offset ?? 0,
+      query = args.query ?? "",
+      relatedTo = args.relatedTo ?? [];
     if (
-      !args.query.trim() ||
-      args.query.length > 500 ||
+      (args.query !== undefined && !query.trim()) ||
+      query.length > 500 ||
+      !Number.isSafeInteger(offset) ||
+      offset < 0 ||
+      offset > 100000 ||
+      relatedTo.length > 24 ||
       !Number.isInteger(maxBytes) ||
-      maxBytes < 1024 ||
+      maxBytes < 512 ||
       maxBytes > 24000 ||
       !Number.isInteger(limit) ||
       limit < 1 ||
       limit > 10
     )
       throw Error("Invalid context query or budget");
-    const paths=(args.paths??[]).map(p=>p.replace(/\\/g,'/').replace(/^\.\//,'').replace(/\/$/,''));
+    const paths = (args.paths ?? []).map((p) =>
+      p.replace(/\\/g, "/").replace(/^\.\//, "").replace(/\/$/, ""),
+    );
     if (paths.length > 12) throw Error("Too many paths");
-    paths.filter(p=>p!=='.').forEach(validPath);
+    paths.filter((p) => p !== ".").forEach(validPath);
     const snapshotId = args.snapshotId ?? this.latestSnapshotId();
     const snapshot = this.snapshots.inspectSnapshot(snapshotId);
-    const candidates = this.store.search(
-      [args.query, ...paths].join(" "),
+    const matched = this.store.search(
+      query,
       snapshotId,
-      Math.min(50, limit * 4 + 1),
-    ).map(record=>({...record,claims:record.claims.filter(claim=>[...claim.evidence,...claim.context].every(c=>!paths.length||paths.some(p=>p==='.'||c.location.file===p||c.location.file.startsWith(p+'/'))))})).filter(record=>record.claims.length);
-    const requested = contextTerms(args.query);
-    const records = diverseFeatures(candidates, requested, limit),
-      live =
-        args.snapshotId === undefined
-          ? await this.liveFiles(records)
-          : undefined;
+      50,
+      relatedTo.length ? [...new Set(relatedTo.map((n) => n.file))] : paths,
+      offset,
+    );
+    const candidates = matched
+      .map((record) => ({
+        ...record,
+        claims: record.claims.filter((claim) =>
+          [...claim.evidence, ...claim.context].every(
+            (c) =>
+              !paths.length ||
+              paths.some(
+                (p) =>
+                  p === "." ||
+                  c.location.file === p ||
+                  c.location.file.startsWith(p + "/"),
+              ),
+          ),
+        ),
+      }))
+      .filter((record) => record.claims.length);
+    const live =
+      args.snapshotId === undefined
+        ? await this.liveFiles(candidates)
+        : undefined;
+    // Validate before selection/packing: stale hits must not displace usable knowledge.
+    let omittedStale = 0;
+    const validities = new Map<SavedClaim, Validity>();
+    const currentLocations = new Map<string, CurrentCitation>();
+    const associations = new Map<SavedClaim, string[]>();
+    const records = candidates
+      .map((record) => ({
+        ...record,
+        claims: record.claims.filter((claim) => {
+          const validity = this.assess(claim, snapshot, live, currentLocations);
+          validities.set(claim, validity);
+          if (validity.status !== "current") {
+            omittedStale++;
+            return false;
+          }
+          if (relatedTo.length) {
+            const ids = relatedTo
+              .filter((n) =>
+                [...claim.evidence, ...claim.context].some((c) => {
+                  const l = currentLocations.get(c.id) ?? c.location;
+                  return (
+                    l.file === n.file &&
+                    (n.wholeFile ||
+                      (l.fileHash === n.fileHash &&
+                        l.startLine <= n.endLine &&
+                        l.endLine >= n.startLine))
+                  );
+                }),
+              )
+              .map((n) => n.id);
+            if (!ids.length) return false;
+            associations.set(claim, ids);
+          }
+          return true;
+        }),
+      }))
+      .filter((record) => record.claims.length);
     const data: any = {
       schemaVersion: 1,
       snapshotId,
@@ -352,12 +446,14 @@ export class FeatureKnowledge {
       features: [],
       citations: {},
       omittedClaims: 0,
-      moreFeatures: candidates.length > limit,
+      omittedStale,
+      moreFeatures: records.length > limit || candidates.length === 50,
+      offset,
+      nextOffset: matched.length === 50 ? offset + matched.length : null,
       coverage:
         "Only declared evidence/context files are checked; unseen dependencies and runtime behavior are not verified.",
       maxBytes,
     };
-    const covered = new Set<string>();
     const cards = new Map<string, any>();
     const retained = new Set<SavedClaim>();
     const append = (record: FeatureRecord, claim: SavedClaim) => {
@@ -366,6 +462,9 @@ export class FeatureKnowledge {
         id: record.feature.id,
         name: record.feature.name,
         version: record.version,
+        updateToken: record.feature.id.startsWith("note-")
+          ? `${record.feature.id}@${record.version}`
+          : undefined,
         baseSnapshotId: record.baseSnapshotId,
         claims: [],
       };
@@ -379,12 +478,18 @@ export class FeatureKnowledge {
           startLine: l.startLine,
           endLine: l.endLine,
           fileHash: l.fileHash,
+          ...(currentLocations.has(c.id)
+            ? { current: currentLocations.get(c.id) }
+            : {}),
         };
       }
       const { evidence, context, ...fields } = claim;
       card.claims.push({
         ...fields,
-        validity: this.assess(claim, snapshot, live),
+        validity: validities.get(claim),
+        ...(associations.has(claim)
+          ? { associatedWith: associations.get(claim) }
+          : {}),
         evidence: evidence.map((e) => e.id),
         context: context.map((e) => e.id),
       });
@@ -396,66 +501,74 @@ export class FeatureKnowledge {
       }
       cards.set(record.feature.id, card);
       retained.add(claim);
-      for (const term of claimTerms(claim)) covered.add(term);
       return true;
     };
-    // Breadth first: reserve a whole, qualified purpose for each relevant feature
-    // before allowing any one feature's implementation details to consume the budget.
     for (const record of records) {
-      const purposes = record.claims
-        .filter((c) => c.kind === "purpose")
-        .sort(
-          (a, b) =>
-            coverageScore(claimTerms(b), requested, covered) -
-            coverageScore(claimTerms(a), requested, covered),
-        );
-      if (!purposes.some((claim) => append(record, claim)))
-        data.moreFeatures = true;
-    }
-    // Across features, cover still-unrepresented query terms before repeated detail.
-    // Failed additions never consume coverage or leave orphan citation locators.
-    const remaining = records.flatMap((record) =>
-      cards.has(record.feature.id)
-        ? record.claims
-            .filter((claim) => !retained.has(claim))
-            .map((claim) => ({ record, claim, terms: claimTerms(claim) }))
-        : [],
-    );
-    while (remaining.length) {
-      remaining.sort(
-        (a, b) =>
-          coverageScore(b.terms, requested, covered) -
-            coverageScore(a.terms, requested, covered) ||
-          coverageScore(b.terms, requested, new Set()) -
-            coverageScore(a.terms, requested, new Set()) ||
-          cards.get(a.record.feature.id).claims.length -
-            cards.get(b.record.feature.id).claims.length,
-      );
-      const next = remaining.shift()!;
-      append(next.record, next.claim);
+      const cursor =
+        offset + matched.findIndex((r) => r.feature.id === record.feature.id);
+      if (cards.size >= limit) {
+        data.nextOffset = cursor;
+        break;
+      }
+      let blocked = false;
+      for (const claim of record.claims) {
+        if (
+          !append(record, claim) &&
+          cards.size &&
+          !cards.has(record.feature.id)
+        ) {
+          blocked = true;
+          break;
+        }
+      }
+      if (blocked) {
+        data.nextOffset = cursor;
+        break;
+      }
     }
     data.omittedClaims =
       records.reduce((n, record) => n + record.claims.length, 0) -
       retained.size;
+    data.moreFeatures = data.nextOffset !== null || data.omittedClaims > 0;
     if (!data.features.length)
       data.notice = candidates.length
-        ? "No whole functional card fits; increase maxBytes or narrow query."
-        : "No matching knowledge. Inspect source and contribute only durable discoveries.";
+        ? "No current evidence-backed note fits this query and budget."
+        : "No matching current knowledge.";
     if (contextBytes(data) > maxBytes) delete data.notice;
     return data;
   }
-  async inspect(featureId: string, version?: number, claimId?: string) {
+  async inspect(
+    featureId: string | undefined,
+    version?: number,
+    claimId?: string,
+    name?: string,
+  ) {
+    featureId ??= name ? this.store.named(name)?.feature.id : undefined;
+    if (!featureId) throw Error("Unknown note name or ID");
     const record =
       version === undefined
         ? this.store.latest(featureId)
         : this.store.version(featureId, version);
     if (!record) throw Error("Unknown feature version");
-    if (claimId) {
-      const claim = record.claims.find((c) => c.id === claimId);
-      if (!claim) throw Error("Unknown claim");
-      return { ...record, claims: [claim], partial: true };
-    }
-    return record;
+    const claims = claimId
+      ? record.claims.filter((c) => c.id === claimId)
+      : record.claims;
+    if (!claims.length) throw Error("Unknown claim");
+    const snapshot = this.snapshots.inspectSnapshot(this.latestSnapshotId());
+    const live = await this.liveFiles([{ ...record, claims }]);
+    const currentLocations = new Map<string, CurrentCitation>();
+    return {
+      ...record,
+      updateToken: record.feature.id.startsWith("note-")
+        ? `${record.feature.id}@${record.version}`
+        : undefined,
+      historical: version !== undefined,
+      claims: claims.map((claim) => ({
+        ...claim,
+        validity: this.assess(claim, snapshot, live, currentLocations),
+      })),
+      currentCitations: Object.fromEntries(currentLocations),
+    };
   }
 }
 
@@ -469,6 +582,15 @@ export async function withFeatureKnowledge<T>(
   const directory = path.join(root, ".oneminute"),
     database = path.join(directory, "changes.sqlite"),
     knowledge = path.join(directory, "knowledge.sqlite");
+  if (write) {
+    const { ChangeTracker } = await import("../changes/engine.js");
+    const tracker = await ChangeTracker.open(root);
+    try {
+      if (!tracker.journal.metadata("baselineAt")) await tracker.scan();
+    } finally {
+      await tracker.close();
+    }
+  }
   for (const file of [directory, database]) {
     try {
       if ((await fs.realpath(file)) !== file)
@@ -492,9 +614,11 @@ export async function withFeatureKnowledge<T>(
   try {
     if (journal.metadata("root") !== root)
       throw Error("Journal belongs to a different project");
-    const first = journal.metadata('semanticJournalFirst')
-      ? JSON.parse(journal.metadata('semanticJournalFirst')!)
-      : journal.db.prepare("SELECT id,observedAt FROM observations ORDER BY id LIMIT 1").get();
+    const first = journal.metadata("semanticJournalFirst")
+      ? JSON.parse(journal.metadata("semanticJournalFirst")!)
+      : journal.db
+          .prepare("SELECT id,observedAt FROM observations ORDER BY id LIMIT 1")
+          .get();
     if (!first) {
       if (!write) return null; // Native index checkpoints do not invent agent observations.
       throw Error("Journal has no captured snapshot");

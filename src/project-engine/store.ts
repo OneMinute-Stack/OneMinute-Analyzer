@@ -1,3 +1,4 @@
+import type {ExtractionOptions} from '../extraction/pipeline.js';
 import {encodeGraphValue,decodeGraphValue} from './storage-codec.js';
 import {maintainGraphStorage} from './storage-maintenance.js';
 import { createHash } from "node:crypto";
@@ -5,17 +6,17 @@ import { realpathSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import {GraphFiles, type GraphManifest, type FactReference} from "./file-storage.js";
 import path from "node:path";
-import ts from "typescript";
+
 import { ChangeJournal } from "../changes/store.js";
 import { buildNativeProjectEngine } from "./build.js";
 import { NativeProjectGraph, type GraphInput } from "./graph.js";
 import { fingerprint, differences } from "./fingerprint.js";
-import { NativeParseCache } from "./parse-cache.js";
+import { NativeParseCache,TYPESCRIPT_FACT_REVISION } from "./parse-cache.js";
 import { navigationView } from "./navigation-view.js";
 import type { EvidenceIndex } from "../evidence-types.js";
 
 // Bump whenever extraction, graph normalization, inventory or checkpoint semantics change.
-export const NATIVE_EXTRACTOR_REVISION = `oma-native-3-v2:typescript-${ts.version}:v8-${process.versions.v8}`;
+export const NATIVE_EXTRACTOR_REVISION = `oma-native-4:${TYPESCRIPT_FACT_REVISION}:v8-${process.versions.v8}`;
 type Capture = Awaited<ReturnType<typeof buildNativeProjectEngine>>;
 type StoredSource = Omit<Capture["checkpoint"]["sources"][number], "text"> & { blobHash: string };
 interface Checkpoint {
@@ -43,7 +44,7 @@ export class NativeProjectIndex {
   readonly root: string;
   private readonly parser: NativeParseCache;
   constructor(private readonly journal: ChangeJournal, root: string,
-    private readonly extractor = NATIVE_EXTRACTOR_REVISION) {
+    private readonly extractor = NATIVE_EXTRACTOR_REVISION, private readonly extractionOptions:ExtractionOptions={}) {
     this.root = realpathSync(root);
     if (journal.filename !== ":memory:") {
       const relative = path.relative(this.root, realpathSync(journal.filename));
@@ -72,8 +73,8 @@ export class NativeProjectIndex {
     })();
     this.storageDirectory=journal.filename===":memory:"?mkdtempSync(path.join(tmpdir(),'oma-graph-')):journal.filename+'.graph';
     this.files=new GraphFiles(this.storageDirectory,this.root);
-    this.parser = new NativeParseCache(this.root, {loadFacts:(file,contentHash)=>{
-      try{return this.files.facts(file,contentHash,this.extractor);}
+    this.parser = new NativeParseCache(this.root, {loadFacts:(file,contentHash,extractor)=>{
+      try{return this.files.facts(file,contentHash,extractor);}
       catch(error){this.badFacts.add(file);throw error;}
     }});
     this.compactStorage();
@@ -128,7 +129,7 @@ export class NativeProjectIndex {
   private async update(force: boolean) {
     if (this.closed) throw Error("Index is closed");
     this.lastWrite={cacheUpserts:0,cacheDeletes:0,cacheBytes:0,checkpointBytes:0,manifestBytes:0};
-    const before = await fingerprint(this.root), previous = this.row();
+    const before = await fingerprint(this.root,this.extractionOptions), previous = this.row();
     let old: Checkpoint | undefined;
     try { if (previous) old = this.decode(previous); } catch { /* corrupt cache is rebuilt, never served */ }
     const changedFiles = old ? differences(new Map(old.inventory), before) : [...before.keys()];
@@ -138,12 +139,12 @@ export class NativeProjectIndex {
         generation: previous.generation, changedFiles, freshness: "current" as const,
         parsing: { parsedFiles: [] as string[], reusedFiles: [] as string[], restoredFiles: [] as string[], uncachedFiles: [] as string[], extractedFiles: [] as string[], reusedExtractionFiles: [] as string[], reconciliation: "none" as const, cacheScope: "persistent" as const } };
     }
-    this.parser.begin(force || previous?.extractor !== this.extractor || !old);
+    this.parser.begin(force || !old);
     let capture: Capture;
-    try { capture = await buildNativeProjectEngine(this.root, this.parser); }
+    try { capture = await buildNativeProjectEngine(this.root, this.parser,this.extractionOptions); }
     catch (error) { this.parser.clear(); throw error; }
     const parsing = this.parser.finish();
-    const after = await fingerprint(this.root);
+    const after = await fingerprint(this.root,this.extractionOptions);
     if (differences(before, after).length) throw Error("Source changed during graph build; checkpoint preserved");
     // Check captured source hashes as well as before/after inventory (which is not an atomic FS snapshot).
     const capturedSources = new Map(capture.checkpoint.sources.map(source => [source.nodeId, source]));
@@ -172,11 +173,11 @@ export class NativeProjectIndex {
       const prior=this.files.manifest(),facts:Record<string,FactReference>=Object.create(null);
       for(const entry of this.parser.records()){
         const existing=prior?.facts[entry.file];
-        if(existing?.hash===entry.hash&&existing.extractor===this.extractor&&!this.badFacts.has(entry.file)){
+        if(existing?.hash===entry.hash&&existing.extractor===entry.extractor&&!this.badFacts.has(entry.file)){
           facts[entry.file]=existing;continue;
         }
         const saved=this.files.object('extraction',encodeGraphValue(entry.facts));
-        facts[entry.file]={hash:entry.hash,extractor:this.extractor,checksum:saved.checksum};
+        facts[entry.file]={hash:entry.hash,extractor:entry.extractor,checksum:saved.checksum};
         this.lastWrite.cacheUpserts++;this.lastWrite.cacheBytes+=saved.bytes;
       }
       this.lastWrite.cacheDeletes=Object.keys(prior?.facts??{}).filter(file=>!facts[file]).length;
@@ -260,7 +261,7 @@ export class NativeProjectIndex {
     if (!row) return { status: "missing" as const, changedFiles: [] };
     try {
       const data = this.decode(row);
-      const changedFiles = differences(new Map(data.inventory), await fingerprint(this.root));
+      const changedFiles = differences(new Map(data.inventory), await fingerprint(this.root,this.extractionOptions));
       const maintenance = this.maintenance();
       return { status: maintenance?.state === "updating" ? "updating" as const
         : maintenance?.state === "pending" || row.extractor !== this.extractor || changedFiles.length ? "stale" as const : "current" as const,

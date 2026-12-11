@@ -1,3 +1,4 @@
+import {compactUsage} from '../usage-retention.js';
 import {pruneHistory} from '../changes/retention.js';
 import {syncProjectUsage} from '../project-usage.js';
 import fs from 'node:fs/promises';
@@ -25,6 +26,7 @@ export async function pruneChats(database:string,directory:string,limit?:number)
    if(retiring.length){const {captureAgentUsage}=await import('./usage.js');for(const task of retiring)await captureAgentUsage(journal,root,task.id,directory);}
   }
   await syncProjectUsage(journal,directory);
+  compactUsage(journal);
   const retired:Retired[]=db.transaction(()=>{
    if(limit!==undefined)journal.setMetadata('chatRetentionLimit',String(limit));
    const pending=JSON.parse(journal.metadata('chatRetentionPending')??'[]') as Retired[];
@@ -35,6 +37,7 @@ export async function pruneChats(database:string,directory:string,limit?:number)
    if(cutoff.time)journal.setMetadata('chatRetentionCutoff',cutoff.time);
    for(const row of rows){
     db.prepare('DELETE FROM agent_associations WHERE taskId=?').run(row.id);
+    db.prepare('DELETE FROM agent_task_usage WHERE taskId=?').run(row.id);
     db.prepare('DELETE FROM agent_tasks WHERE id=?').run(row.id);
     if(row.sessionId&&row.turnId)db.prepare('DELETE FROM agent_request_titles WHERE sessionId=? AND turnId=? AND NOT EXISTS (SELECT 1 FROM agent_tasks WHERE sessionId=? AND turnId=?)').run(row.sessionId,row.turnId,row.sessionId,row.turnId);
    }

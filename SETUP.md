@@ -115,6 +115,17 @@ their task; there is no mandatory graph-first step or knowledge contribution.
 Workspace identity checks still apply when OMA is used. Per-agent integration
 settings continue to control access independently.
 
+Native hooks observe task boundaries and usage only. They never request semantic
+assessment, skip/defer reports or Stop continuations. Contributions and retrieval
+are voluntary; a routine task needs no OMA call.
+Reconnect existing integrations through normal setup and restart agent sessions to load
+the updated hook runtime. Review native hook trust when prompted by your provider.
+
+Token usage now uses the existing SQLite journal rather than one JSON file per update.
+Legacy usage findings migrate automatically during collector startup or usage access.
+To run only this migration: `oneminute agents usage-migrate --project /path/to/project`.
+Committed lifetime totals remain intact; unrelated explanation records are preserved.
+
 ## Troubleshooting
 
 ### The dashboard does not open

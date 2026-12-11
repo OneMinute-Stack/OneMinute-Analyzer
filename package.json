@@ -18,6 +18,7 @@
     "SETUP.md",
     "LICENSE",
     "third-party/project-engine",
+    "third-party/languages",
     ".agents/skills/oma-project-intelligence/SKILL.md"
   ],
   "engines": {
@@ -33,6 +34,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",
     "@types/better-sqlite3": "9.6.0",
+    "@vscode/tree-sitter-wasm": "0.3.1",
     "ajv": "^8.20.0",
     "better-sqlite3": "12.11.1",
     "chokidar": "5.0.0",

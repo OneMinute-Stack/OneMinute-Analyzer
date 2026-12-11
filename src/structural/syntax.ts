@@ -2,6 +2,8 @@ import ts from "typescript";
 import { createHash } from "node:crypto";
 export const digest = (text: string) =>
   createHash("sha256").update(text).digest("hex");
+export const hasSyntaxDirective = (text: string) =>
+  /@ts-|@jsx|@__PURE__|#__PURE__|<reference|sourceMappingURL|eslint|istanbul|webpack|vite/i.test(text);
 /** AST shape plus exact significant leaf spelling. Never a semantic-equivalence proof. */
 export function syntaxValue(
   node: ts.Node,
@@ -110,11 +112,7 @@ export function textClassification(
     return "syntax-preserving-text";
   if (JSON.stringify(a.comments) !== JSON.stringify(b.comments)) {
     if (
-      [...a.comments, ...b.comments].some((c) =>
-        /@ts-|@jsx|@__PURE__|#__PURE__|<reference|sourceMappingURL|eslint|istanbul|webpack|vite/i.test(
-          c,
-        ),
-      )
+      [...a.comments, ...b.comments].some(hasSyntaxDirective)
     )
       return "directive-or-annotation";
     return "comment-only";

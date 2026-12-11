@@ -65,6 +65,7 @@ export class AgentStore {
     const cutoff=this.journal.metadata('chatRetentionCutoff');
     if(event.kind==='task-start'&&cutoff&&Date.parse(event.occurredAt)<Date.parse(cutoff))return false;
     db.transaction(() => {
+      const turnId=event.turnId;
       db.prepare(
         "INSERT INTO agent_events(id,installationId,sessionId,turnId,kind,cursor,receivedAt,quality,payload) VALUES(?,?,?,?,?,?,?,?,?)",
       ).run(
@@ -85,7 +86,7 @@ export class AgentStore {
         .all(event.provider, event.sessionId) as AgentTask[];
       if (event.kind === "task-start" && event.sessionId) {
         // Native turn identity is shared by hooks and local session observation.
-        const same=event.provider==='codex'&&event.turnId ? db.prepare("SELECT t.id FROM agent_tasks t JOIN agent_events e ON e.id=t.startEventId WHERE t.sessionId=? AND t.turnId=? AND json_extract(e.payload,'$.provider')='codex' LIMIT 1").get(event.sessionId,event.turnId) : undefined;
+        const same=event.provider==='codex'&&turnId ? db.prepare("SELECT t.id FROM agent_tasks t JOIN agent_events e ON e.id=t.startEventId WHERE t.sessionId=? AND t.turnId=? AND json_extract(e.payload,'$.provider')='codex' LIMIT 1").get(event.sessionId,turnId) as {id:string}|undefined : undefined;
         if(same)return;
         // Missing a previous Stop is not completion. Keep the loss explicit.
         for (const t of active) {
@@ -95,13 +96,14 @@ export class AgentStore {
             ).run(cursor, t.id);
           }
         }
+        const taskId=randomUUID();
         db.prepare(
           "INSERT INTO agent_tasks VALUES(?,?,?,?,?,?,?,NULL,'active',?)",
         ).run(
-          randomUUID(),
+          taskId,
           event.installationId,
           event.sessionId,
-          event.turnId,
+          turnId,
           event.id,
           null,
           (quality === "synchronized" || event.source === "codex-session-log")
@@ -126,7 +128,7 @@ export class AgentStore {
         ].includes(event.kind)
       ) {
         const matches = active.filter((t) =>
-          event.turnId ? t.turnId === event.turnId : true,
+          turnId ? t.turnId === turnId : true,
         );
         for (const t of matches) {
           const state =

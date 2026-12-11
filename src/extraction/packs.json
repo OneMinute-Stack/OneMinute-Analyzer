@@ -1,0 +1,111 @@
+[
+  {
+    "id": "rust",
+    "extensions": [
+      ".rs"
+    ],
+    "version": "1",
+    "wasm": "@vscode/tree-sitter-wasm/wasm/tree-sitter-rust.wasm",
+    "sha256": "0dac14947cb04d94466e3df659f80a4e264c216a60b3eda175eae4cf12ed7a8d",
+    "query": "(function_item name: (identifier) @name) @definition.function\n(struct_item name: (type_identifier) @name) @definition.struct\n(enum_item name: (type_identifier) @name) @definition.enum\n(trait_item name: (type_identifier) @name) @definition.interface\n(mod_item name: (identifier) @name) @definition.module\n(type_item name: (type_identifier) @name) @definition.type-alias\n(use_declaration) @import\n(call_expression function: (_) @callee) @call"
+  },
+  {
+    "id": "python",
+    "extensions": [
+      ".py",
+      ".pyi"
+    ],
+    "version": "1",
+    "wasm": "@vscode/tree-sitter-wasm/wasm/tree-sitter-python.wasm",
+    "sha256": "16108b50df4ee9a30168794252ab55e7c93bfc5765d7fa0aa3e335752c515f47",
+    "query": "(function_definition name: (identifier) @name) @definition.function\n(class_definition name: (identifier) @name) @definition.class\n(import_statement) @import\n(import_from_statement) @import\n(call function: (_) @callee) @call"
+  },
+  {
+    "id": "go",
+    "extensions": [
+      ".go"
+    ],
+    "version": "1",
+    "wasm": "@vscode/tree-sitter-wasm/wasm/tree-sitter-go.wasm",
+    "sha256": "9504573f352b20be7f2f1911754d710622aedc15afff16d5ed8fb5645681aee7",
+    "query": "(function_declaration name: (identifier) @name) @definition.function\n(method_declaration name: (field_identifier) @name) @definition.method\n(type_spec name: (type_identifier) @name) @definition.type-alias\n(import_spec) @import\n(call_expression function: (_) @callee) @call"
+  },
+  {
+    "id": "java",
+    "extensions": [
+      ".java"
+    ],
+    "version": "1",
+    "wasm": "@vscode/tree-sitter-wasm/wasm/tree-sitter-java.wasm",
+    "sha256": "4fdeac4ca6ca089f06c6f7e562abcac1733cd465728cc7031ebb73c2019122c4",
+    "query": "(class_declaration name: (identifier) @name) @definition.class\n(interface_declaration name: (identifier) @name) @definition.interface\n(enum_declaration name: (identifier) @name) @definition.enum\n(method_declaration name: (identifier) @name) @definition.method\n(constructor_declaration name: (identifier) @name) @definition.constructor\n(import_declaration) @import\n(method_invocation name: (identifier) @callee) @call"
+  },
+  {
+    "id": "csharp",
+    "extensions": [
+      ".cs"
+    ],
+    "version": "1",
+    "wasm": "@vscode/tree-sitter-wasm/wasm/tree-sitter-c-sharp.wasm",
+    "sha256": "d12d85996c25957b4c1b71e26db2d7cc8a294997b60642e9c2a3b031b2c66dd3",
+    "query": "(class_declaration name: (identifier) @name) @definition.class\n(interface_declaration name: (identifier) @name) @definition.interface\n(struct_declaration name: (identifier) @name) @definition.struct\n(enum_declaration name: (identifier) @name) @definition.enum\n(method_declaration name: (identifier) @name) @definition.method\n(constructor_declaration name: (identifier) @name) @definition.constructor\n(using_directive) @import\n(invocation_expression function: (_) @callee) @call"
+  },
+  {
+    "id": "cpp",
+    "extensions": [
+      ".cpp",
+      ".cc",
+      ".cxx",
+      ".hpp",
+      ".hh",
+      ".hxx"
+    ],
+    "version": "1",
+    "wasm": "@vscode/tree-sitter-wasm/wasm/tree-sitter-cpp.wasm",
+    "sha256": "77a65bd42f43c2dcd69af40c12a6c32d6ed81d360c025e9feb28911f8339fd69",
+    "query": "(function_definition declarator: (function_declarator declarator: (_) @name)) @definition.function\n(class_specifier name: (type_identifier) @name) @definition.class\n(struct_specifier name: (type_identifier) @name) @definition.struct\n(enum_specifier name: (type_identifier) @name) @definition.enum\n(namespace_definition name: (namespace_identifier) @name) @definition.module\n(preproc_include) @import\n(call_expression function: (_) @callee) @call"
+  },
+  {
+    "id": "c",
+    "extensions": [
+      ".c",
+      ".h"
+    ],
+    "version": "1",
+    "wasm": "bundled:tree-sitter-c.wasm",
+    "sha256": "c852c2a85ebf2beb636aa3b0ef7f7e70458684d74f6741b20dcb296885bed9f9",
+    "query": "(function_definition declarator: (function_declarator declarator: (_) @name)) @definition.function\n(struct_specifier name: (type_identifier) @name) @definition.struct\n(enum_specifier name: (type_identifier) @name) @definition.enum\n(type_definition declarator: (type_identifier) @name) @definition.type-alias\n(preproc_include) @import\n(call_expression function: (_) @callee) @call"
+  },
+  {
+    "id": "ruby",
+    "extensions": [
+      ".rb",
+      ".rake"
+    ],
+    "version": "1",
+    "wasm": "@vscode/tree-sitter-wasm/wasm/tree-sitter-ruby.wasm",
+    "sha256": "09a96427d7c72f0613ed470cd9812223fc4a91d6a9c025c0235cc6bd59ff96f4",
+    "query": "(method name: (identifier) @name) @definition.method\n(singleton_method name: (_) @name) @definition.method\n(class name: (_) @name) @definition.class\n(module name: (_) @name) @definition.module\n(call method: (_) @callee) @call"
+  },
+  {
+    "id": "php",
+    "extensions": [
+      ".php"
+    ],
+    "version": "1",
+    "wasm": "@vscode/tree-sitter-wasm/wasm/tree-sitter-php.wasm",
+    "sha256": "d4df6a6ff08c87c3ec4f9cbb785fe09998a0cb570e03f57d7b19b3acfb146aa7",
+    "query": "(function_definition name: (name) @name) @definition.function\n(class_declaration name: (name) @name) @definition.class\n(interface_declaration name: (name) @name) @definition.interface\n(trait_declaration name: (name) @name) @definition.interface\n(method_declaration name: (name) @name) @definition.method\n(namespace_use_declaration) @import\n(function_call_expression function: (_) @callee) @call"
+  },
+  {
+    "id": "bash",
+    "extensions": [
+      ".sh",
+      ".bash"
+    ],
+    "version": "1",
+    "wasm": "@vscode/tree-sitter-wasm/wasm/tree-sitter-bash.wasm",
+    "sha256": "a14e9ed880b2c3f16cd00c796c38d237a3e9b028bdec5b4315c76976e67b01ca",
+    "query": "(function_definition name: (word) @name) @definition.function\n(command name: (command_name) @callee) @call"
+  }
+]

@@ -125,4 +125,12 @@ export { RequestHistory } from './agents/requests.js';
 
 export { FeatureKnowledge, withFeatureKnowledge } from "./knowledge/feature-service.js";
 export { FeatureStore } from "./knowledge/feature-store.js";
-export type { FeatureContribution, FeatureRecord, FeatureClaim as SemanticFeatureClaim } from "./knowledge/features.js";
+export type { NoteContribution, FeatureContribution, FeatureRecord, FeatureClaim as SemanticFeatureClaim } from "./knowledge/features.js";
+
+export {registerLanguagePack,languagePacks} from './extraction/registry.js';
+export type {LanguagePack} from './extraction/registry.js';
+export type {SemanticResolver,SemanticLink} from './extraction/types.js';
+export type {ExtractionOptions} from './extraction/pipeline.js';
+export type {RelationEvidence} from './evidence-types.js';
+export {capturedSemanticIndex} from './extraction/semantic-index.js';
+export type {IndexedSemanticLink} from './extraction/semantic-index.js';

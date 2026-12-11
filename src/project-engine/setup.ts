@@ -191,6 +191,10 @@ connection. Never switch roots or remove the guard to bypass a mismatch.
 Use oma_context with focused paths or targeted graph tools as useful. Treat graph
 edges and semantic claims as qualified evidence; check freshness and inspect source
 where needed. If OMA is unavailable or unhelpful, continue with ordinary tools.
+Examples: search a command and use neighbors/impact before changing its callers;
+use oma_context with a module path or browse named notes to reuse prior knowledge.
+Optionally save an evidence-backed purpose or invariant already learned during work;
+routine edits need no note, assessment or completion report.
 For OMA usage details, see .agents/skills/oma-project-intelligence/SKILL.md.`;
 
 function managedRange(text: string) {
@@ -277,14 +281,14 @@ export async function syncIntegrationInstructions(root:string,policy:Integration
 
 
 /** Setup and maintenance share the existing change tracker and journal. */
-export async function initializeProjectAgents(root: string, options: import("../changes/types.js").TrackingOptions & {detectAgent?:typeof import("../agents/setup.js").detect} = {}) {
+export async function initializeProjectAgents(root: string, options: import("../changes/types.js").TrackingOptions & {detectAgent?:typeof import("../agents/setup.js").detect;retentionManagedExternally?:boolean} = {}) {
   const report = await setupProjectAgents(root, options.databasePath);
   const {setupCaptureHooks}=await import('../agents/auto-setup.js');
   report.push(...await setupCaptureHooks(root,options.detectAgent));
   const { ChangeTracker } = await import("../changes/engine.js");
   const tracker = await ChangeTracker.open(root, options);
   const { AgentCollector } = await import("../agents/collector.js");
-  const collector = new AgentCollector(tracker);
+  const collector = new AgentCollector(tracker,{},!options.retentionManagedExternally);
   const close = async () => {
     try { await collector.close(); } finally { await tracker.close(); }
   };

@@ -2,7 +2,6 @@ import path from 'node:path';
 import os from 'node:os';
 import fs from 'node:fs/promises';
 import {readRegular} from './delivery.js';
-import {Store} from '../explanation/providers/store.js';
 import {AgentStore} from './store.js';
 import type {ChangeJournal} from '../changes/store.js';
 import {ProjectUsageStore,usageDay,tokenFields,type Counts,type UsageEntry} from '../project-usage.js';
@@ -59,17 +58,17 @@ export async function captureAgentUsage(journal:ChangeJournal,root:string,taskId
  const request={id:`request:${start.provider}:${task.sessionId??task.id}:${task.turnId??task.id}`,day:usageDay(start.occurredAt),agent:start.provider,model:'Unattributed request',request:true};
  usageStore.record([{...request,hasUsage:false}],true);
  if(!task.sessionId||!/^[\w-]{1,200}$/.test(task.sessionId))return null;
- const base=start.provider==='codex'?path.join(process.env.CODEX_HOME??path.join(os.homedir(),'.codex'),'sessions'):path.join(os.homedir(),'.claude','projects');
+ const base=start.provider==='codex'?path.join(process.env.CODEX_HOME??path.join(os.homedir(),'.codex'),'sessions'):path.join(process.env.CLAUDE_CONFIG_DIR??path.join(os.homedir(),'.claude'),'projects');
  let files:string[]=[];
  try{files=(await fs.readdir(base,{recursive:true})).filter(f=>f.endsWith('.jsonl')&&path.basename(f).includes(task.sessionId!)).map(f=>path.join(base,f));}catch{return null;}
  // A session is one main transcript. Ambiguous matches are not added together.
  if(files.length!==1)return null;
  try{
   const real=await fs.realpath(files[0]),realBase=await fs.realpath(base);if(!real.startsWith(realBase+path.sep))return null;
-  const usage=parseUsage(await readRegular(real,32*1024*1024),start.provider,task.sessionId,task.turnId,start.occurredAt,end?.occurredAt??null);
+  const text=await readRegular(real,32*1024*1024);
+  const usage=parseUsage(text,start.provider,task.sessionId!,task.turnId,start.occurredAt,end?.occurredAt??null);
   if(!usage)return null;
-  usageStore.record([{...request,hasUsage:!!usage.records.length},...usage.records],true);
-  const data={type:'agent-token-usage',taskId,provider:start.provider,state:task.state,usage};
-  await new Store(directory).put('finding',data);return data;
+  const data={type:'agent-token-usage' as const,taskId,provider:start.provider,state:task.state,usage};
+  journal.db.transaction(()=>{usageStore.record([{...request,hasUsage:!!usage.records.length}],true);usageStore.recordTask(data);})();return data;
  }catch{return null;}
 }

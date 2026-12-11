@@ -6,7 +6,9 @@ dist/
 # Local OMA history and generated development fixtures
 .oneminute/
 artifacts/
-tests/
+tests/*
+!tests/*.test.ts
+!tests/provider-runtime.mjs
 
 # Local environment and Python caches
 .env

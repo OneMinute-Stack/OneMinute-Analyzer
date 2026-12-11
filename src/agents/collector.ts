@@ -15,11 +15,12 @@ export class AgentCollector {
   readonly store: AgentStore;
   private timer?: NodeJS.Timeout;
   private lastCleanup = 0;
+  private lastRetentionState?: string;
   private running?: Promise<void>;
   private lock?: Awaited<ReturnType<typeof fs.open>>;
   private readonly dir: string;
   private sessions?: CodexSessions;
-  constructor(readonly tracker: ChangeTracker, private sessionOptions: {directory?:string;retainTitles?:boolean} = {}) {
+  constructor(readonly tracker: ChangeTracker, private sessionOptions: {directory?:string;retainTitles?:boolean} = {}, private readonly manageHistory=true) {
     this.store = new AgentStore(tracker.journal);
     this.dir = agentDirectory(tracker.root);
     tracker.journal.db.exec(
@@ -56,6 +57,8 @@ export class AgentCollector {
     // A restart does not invalidate persisted boundary snapshots. Intermediate
     // edits may be missed, but a subsequent end snapshot still establishes net state.
     if(options.oneShotEventId){await this.consume(options.oneShotEventId);return;}
+    const {migrateAgentUsage}=await import('../project-usage.js');
+    await migrateAgentUsage(this.tracker.journal,path.join(this.tracker.root,'.oneminute/change-explanations'));
     const {installations}=await import('./setup.js');
     const installed=await installations(this.tracker.root);
     this.sessions=new CodexSessions(this.tracker.journal,this.tracker.root,(event,quality)=>this.captureSessionEvent(event,quality),{...this.sessionOptions,retainTitles:this.sessionOptions.retainTitles??(installed.find(i=>i.provider==='codex')?.retainPromptTitle ?? true)});
@@ -202,7 +205,7 @@ export class AgentCollector {
           );
         })();
     });
-    // ACKs are transport receipts; SQLite retains event deduplication permanently.
+    // ACKs are transport receipts; retained SQLite events provide deduplication.
     if (Date.now() - this.lastCleanup < 60_000) return;
     this.lastCleanup = Date.now();
     for (const name of await fs.readdir(path.join(this.dir, "acks"))) {
@@ -210,6 +213,22 @@ export class AgentCollector {
       if (Date.now() - (await fs.lstat(file)).mtimeMs > 60_000)
         await fs.rm(file, { force: true });
 
+    }
+    // Reuse the same serialized retention path for headless collectors. Run after
+    // acknowledgements, at most once a minute; never add work to one-shot hooks.
+    if (this.sessions && this.manageHistory) {
+      try {
+        const db=this.tracker.journal.db;
+        const state=JSON.stringify([new Date().toISOString().slice(0,10),
+          db.prepare('SELECT MAX(id) id FROM observations').get(),
+          db.prepare('SELECT MAX(sequence) sequence FROM agent_events').get()]);
+        if(state===this.lastRetentionState)return;
+        const {pruneChats}=await import('./retention.js');
+        await this.tracker.serialized(()=>pruneChats(this.tracker.journal.filename,path.join(this.tracker.root,'.oneminute/change-explanations')));
+        this.lastRetentionState=state;
+      } catch (error) {
+        this.tracker.journal.setMetadata('historyRetentionError',String(error).slice(0,500));
+      }
     }
   }
   private async captureSessionEvent(event:AgentEvent,quality:BoundaryQuality){

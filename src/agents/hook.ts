@@ -16,30 +16,49 @@ async function main() {
     if (size > 2_000_000) return;
     chunks.push(bytes);
   }
-  const event = normalize(
-    JSON.parse(Buffer.concat(chunks).toString("utf8")),
-    install,
-  );
-  const boundary=event.kind.startsWith('task-') || event.kind==='session-end';
-  if(boundary)event.deadline=Date.now()+1000;
-  const receipt = await deliver(event, install,boundary?50:400);
-  if(receipt.status==='queued' && boundary){
+  const raw = JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  const event = normalize(raw, install);
+  const boundary =
+    event.kind.startsWith("task-") || event.kind === "session-end";
+  if (boundary) event.deadline = Date.now() + 1000;
+  const receipt = await deliver(event, install, boundary ? 50 : 400);
+  if (receipt.status === "queued" && boundary) {
     // Keep the original deadline: slow captures remain explicitly qualified as late.
-    try{
-    const {ChangeTracker}=await import('../changes/engine.js');
-    const {AgentCollector}=await import('./collector.js');
-    const tracker=await ChangeTracker.open(install.root);
-    const collector=new AgentCollector(tracker);
-    try{await collector.start({oneShotEventId:event.id});}
-    finally{await collector.close();await tracker.close();}
-    }catch(error:any){
+    try {
+      const { ChangeTracker } = await import("../changes/engine.js");
+      const { AgentCollector } = await import("./collector.js");
+      const tracker = await ChangeTracker.open(install.root);
+      const collector = new AgentCollector(tracker);
+      try {
+        await collector.start({ oneShotEventId: event.id });
+      } finally {
+        await collector.close();
+        await tracker.close();
+      }
+    } catch (error: any) {
       // Delivery already succeeded. A running collector owns this work.
-      if(!['SQLITE_BUSY','SQLITE_LOCKED'].includes(error.code)&&!/^Collector already running$/.test(error.message))throw error;
-    }finally{
+      if (
+        !["SQLITE_BUSY", "SQLITE_LOCKED"].includes(error.code) &&
+        !/^Collector already running$/.test(error.message)
+      )
+        throw error;
+    } finally {
       // If another collector won the lock, don't return while the signed event
       // still promises a synchronized boundary window.
-      const remaining=event.deadline-Date.now();
-      if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));
+      // A completed local capture already has an ACK; do not spend the rest of
+      // the one-second deadline sleeping on every prompt and completion.
+      while (Date.now() < event.deadline) {
+        try {
+          const ack = JSON.parse(
+            await readRegular(
+              `${install.root}/.oneminute/agents/acks/${event.id}.json`,
+              4096,
+            ),
+          );
+          if (ack.status === "committed") break;
+        } catch {}
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
     }
   }
 }

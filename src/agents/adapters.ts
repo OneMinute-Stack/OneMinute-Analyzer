@@ -15,6 +15,7 @@ export function capabilities(
   const legacy = provider === "claude" && version === "1.0.51";
   const codex = provider === "codex" && version === "0.164.0";
   const currentCodex = provider === "codex" && ["0.172.0", "0.171.0-alpha.13"].includes(version);
+  const testedCodex = provider === 'codex' && version === '0.172.0';
   const modern = provider === "claude" && version === "2.1.332";
   return {
     profile: legacy
@@ -29,20 +30,20 @@ export function capabilities(
     taskBoundaries: codex || currentCodex || modern,
     providerTurnIds: codex || currentCodex,
     toolIds: codex || currentCodex || modern,
-    verification: legacy || codex || modern ? "runtime" : currentCodex ? "documented" : "unsupported",
+    verification: legacy || codex || testedCodex || modern ? "runtime" : currentCodex ? "documented" : "unsupported",
     runtimeVerifiedEvents: legacy
       ? ["PreToolUse", "PostToolUse", "Stop"]
-      : codex || modern
+      : codex || testedCodex || modern
         ? [
             "SessionStart",
             "UserPromptSubmit",
             "PreToolUse",
             "PostToolUse",
             "Stop",
-            ...(modern ? ["SessionEnd"] : []),
+            ...(modern || testedCodex ? ["SessionEnd"] : []),
           ]
         : [],
-    diagnostics: currentCodex ? ["Documented native hook schema; verify discovery and real boundary receipts for this installed version."] : legacy
+    diagnostics: testedCodex ? ["Native lifecycle runtime-tested with a scripted local transport: task boundaries and usage accounting. Hook trust is still required."] : currentCodex ? ["Documented native hook schema; verify discovery and real boundary receipts for this installed version."] : legacy
       ? [
           "Legacy tool observation only; no reliable prompt boundaries or tool IDs.",
         ]
