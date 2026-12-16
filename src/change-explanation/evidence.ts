@@ -69,7 +69,7 @@ export async function requestEvidence(journal:ChangeJournal,task:ReturnType<Requ
     graphContext.push({label:'Supporting source referenced by the agent',citations:[add(entry.revisionId,'unchanged',start,end)]});
    }
   }
- }catch{/* Optional graph lookup: missing, malformed or oversized knowledge cannot block explanation. */}
+ }catch{/* Optional graph lookup: missing, malformed or oversized graph data cannot block explanation. */}
  if(!graphContext.length)limitations.push('No additional matching graph evidence was needed or available. Do not infer unseen dependencies.');
  return {files,citations,graphContext,limitations};
 }

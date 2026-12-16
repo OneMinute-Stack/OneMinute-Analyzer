@@ -1,5 +1,8 @@
 # Phase 12 — Ship the complete local tool
 
+> Historical specification: 0.1.7 removes semantic knowledge storage and retrieval.
+> Graph navigation, source history and dashboard behavior remain supported.
+
 **Goal.** A clean installation can start OneMinute Analyzer in a real project, capture coding requests, explain them, and inspect their evidence without relying on the development checkout.
 
 All product capabilities now exist. This phase finishes installation, process lifecycle, distribution, and end-to-end verification rather than adding another feature.

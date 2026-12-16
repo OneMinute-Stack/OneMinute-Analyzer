@@ -66,14 +66,6 @@ Before using any AI model, OneMinute Analyzer analyzes your project locally usin
 
 It builds a relationship graph connecting your files, functions, classes, imports, and supported dependencies.
 
-But we don't stop there.
-
-OneMinute Analyzer also maintains a persistent knowledge layer where AI agents can save what they've learned about your application, along with references to the actual source code.
-
-Let's say your agent understands how your application's payment system works today. That knowledge can be saved and retrieved by another agent tomorrow through MCP.
-
-And if the code supporting that knowledge changes, OneMinute Analyzer can identify that it needs to be reviewed.
-
 Your agents can search implementations, follow dependencies, retrieve relevant source code, and discover potentially affected parts of your application.
 
 The graph stays updated as you work, without requiring AI inference to maintain its structural relationships.
@@ -103,7 +95,7 @@ Or simply ask a question about your application's behavior:
 - Will this data disappear when I refresh the page?
 - How does this function actually work?
 
-OneMinute Analyzer uses the available project knowledge and relevant source code to help answer your questions.
+OneMinute Analyzer uses the relationship graph and relevant source code to help answer your questions.
 
 Whether you're an experienced engineer or someone learning programming while building with AI, the goal is the same: **understand what you're building.**
 
@@ -134,8 +126,8 @@ OneMinute Analyzer combines several engineering concepts:
 - Structural community detection.
 - Local code revision tracking and historical snapshots.
 - Native coding agent hooks and session observation.
-- Evidence-backed project knowledge through MCP.
-- Context retrieval and lightweight model inference.
+- Project relationship graph navigation through MCP.
+- Source lookup and lightweight model inference for dashboard explanations.
 
 Most of the work happens programmatically on your device. We use AI where it makes sense: understanding and explaining code.
 
@@ -150,6 +142,11 @@ Run the following command inside your project:
 ```bash
 npx oneminute-analyzer init
 ```
+
+Version **0.1.7** removes semantic note storage and agent context retrieval. Legacy
+`.oneminute/knowledge.sqlite` and its SQLite sidecars are deleted automatically
+when installing from that project or when the updated Analyzer next opens it.
+The relationship graph, dashboard, explanations, chat history and token tracking remain.
 
 Connect your supported AI account, approve the required agent integrations if prompted, and continue coding as usual.
 
@@ -169,7 +166,7 @@ You can disable agent access to OneMinute Analyzer's project intelligence withou
 
 JavaScript and TypeScript retain compiler-based intelligence. Lazy Tree-sitter packs add structural coverage for Rust, Python, Go, Java, C, C++, C#, Ruby, PHP and Bash, with qualified Tauri IPC links between TypeScript and Rust. Other languages can be added through declarative packs; deeper semantic resolution is optional. See [coverage and evidence guarantees](docs/language-extraction.md).
 
-The current graph is separate from retained request history. See [storage guardrails](docs/storage-guardrails.md) for semantic version limits, usage receipt retention, preserved evidence and per-process memory behavior.
+The current graph is separate from retained request history. See [storage guardrails](docs/storage-guardrails.md) for usage receipt retention, preserved evidence and per-process memory behavior.
 
 ## Let's fix vibe coding.
 

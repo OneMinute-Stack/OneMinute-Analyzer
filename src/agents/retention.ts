@@ -13,7 +13,7 @@ export function validateChatLimit(value:unknown):number {
 }
 export function chatLimit(journal:ChangeJournal){return validateChatLimit(Number(journal.metadata('chatRetentionLimit')??DEFAULT_CHAT_LIMIT));}
 type Retired={id:string;sessionId:string|null;turnId:string|null};
-/** Delete conversation records, retaining shared source history used by the knowledge graph. */
+/** Delete conversation records, retaining shared source history used by the relationship graph. */
 export async function pruneChats(database:string,directory:string,limit?:number){
  if(limit!==undefined)validateChatLimit(limit);
  await fs.mkdir(path.dirname(database),{recursive:true});

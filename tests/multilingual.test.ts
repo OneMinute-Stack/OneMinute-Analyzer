@@ -20,7 +20,7 @@ import { NativeParseCache } from "../src/project-engine/parse-cache.js";
 import { ChangeJournal } from "../src/changes/store.js";
 import { typescriptProvider } from "../src/extraction/providers.js";
 import { capturedSemanticIndex } from "../src/extraction/semantic-index.js";
-import { taskContext } from "../src/knowledge/task-context.js";
+import { sourceContext } from "../src/project-engine/source-context.js";
 
 async function fixture(t: any, files: Record<string, string>) {
   const root = await fs.realpath(
@@ -474,7 +474,7 @@ test("optional captured semantic indexes require exact sources and participate i
   );
 });
 
-test("task context includes complete relationship proof or omits it under scope/budget/freshness constraints", async (t) => {
+test("dashboard source context includes complete relationship proof or omits it under scope/budget/freshness constraints", async (t) => {
   const { root, write } = await fixture(t, appFiles()),
     journal = new ChangeJournal(":memory:", false),
     index = new NativeProjectIndex(journal, root);
@@ -482,11 +482,9 @@ test("task context includes complete relationship proof or omits it under scope/
     index.close();
     journal.close();
   });
-  const { navigator } = await index.refresh(),
-    semantic = { features: [], citations: {}, missingContext: [] };
-  const context = await taskContext(
+  const { navigator } = await index.refresh();
+  const context = await sourceContext(
     root,
-    semantic,
     { query: "greet greetUser", maxBytes: 60000 },
     undefined,
     navigator,
@@ -496,9 +494,8 @@ test("task context includes complete relationship proof or omits it under scope/
   );
   assert.equal(edges.length, 1);
   assert.ok(edges[0].supportingEvidence.length >= 6);
-  const scoped = await taskContext(
+  const scoped = await sourceContext(
     root,
-    semantic,
     {
       query: "greet",
       paths: ["src/api.ts", "src-tauri/src/commands.rs"],
@@ -511,9 +508,8 @@ test("task context includes complete relationship proof or omits it under scope/
     scoped.executionPaths.filter((e: any) => e.kind === "ipc-invokes").length,
     0,
   );
-  const small = await taskContext(
+  const small = await sourceContext(
     root,
-    semantic,
     { query: "greet", maxBytes: 2500 },
     undefined,
     navigator,
@@ -523,9 +519,8 @@ test("task context includes complete relationship proof or omits it under scope/
     "src-tauri/src/lib.rs",
     registration.replace("commands::greet", ""),
   );
-  const stale = await taskContext(
+  const stale = await sourceContext(
     root,
-    semantic,
     { query: "greet", maxBytes: 60000 },
     undefined,
     navigator,
@@ -597,17 +592,16 @@ test('relationships precede large bodies and shared evidence is emitted only onc
  await write('src/api.ts',frontend+'\nexport function again(){return call("greet");}\n');
  await write('src-tauri/src/commands.rs',backend.replace('String::from("hello")',Array.from({length:140},(_,i)=>`let variable_${i}="greet incidental content";`).join('\n')+'String::from("hello")'));
  const journal=new ChangeJournal(':memory:',false),index=new NativeProjectIndex(journal,root);t.after(()=>{index.close();journal.close();});const {navigator}=await index.refresh();
- const context=await taskContext(root,{features:[],citations:{},omittedClaims:0},{query:'greet',maxBytes:12000},undefined,navigator);
+ const context=await sourceContext(root,{query:'greet',maxBytes:12000},undefined,navigator);
  const links=context.executionPaths.filter((p:any)=>p.kind==='ipc-invokes');assert.equal(links.length,2);assert.ok(Buffer.byteLength(JSON.stringify(context))<=12000);
  const pool=new Map(context.relationshipEvidence.map((p:any)=>[p.id,p]));for(const e of links)for(const id of e.supportingEvidence)assert.ok(pool.has(id));
  assert.ok(links[0].supportingEvidence.some((id:string)=>links[1].supportingEvidence.includes(id)));
  assert.equal(new Set(context.relationshipEvidence.map((p:any)=>JSON.stringify([p.file,p.fileHash,p.startOffset,p.endOffset]))).size,context.relationshipEvidence.length);
  for(const p of context.relationshipEvidence)assert.equal(verifiedExcerpt(p,await fs.readFile(path.join(root,p.file),'utf8')),p.text);
  for(const s of context.sources)assert.ok(!context.relationshipEvidence.some((p:any)=>p.file===s.file&&p.startLine<=s.endLine&&p.endLine>=s.startLine));
- const {NavigatorQueries}=await import('../src/mcp/server.js');const queries=new NavigatorQueries(root);t.after(()=>queries.close());
  for(const maxBytes of [1024,4096,8000,12000,24000]){
-  const response=await queries.call('oma_context',{query:'greet',maxBytes,expectedWorkspaceRoot:root});assert.ok(!response.isError,response.content[0].text);
-  assert.ok(Buffer.byteLength(response.content[0].text)<=maxBytes);const packet=JSON.parse(response.content[0].text);
-  for(const link of packet.executionPaths??[])for(const id of link.supportingEvidence??[])assert.ok(packet.relationshipEvidence.some((p:any)=>p.id===id),'identity packing must preserve complete proof');
+  const packet=await sourceContext(root,{query:'greet',maxBytes},undefined,navigator);
+  assert.ok(Buffer.byteLength(JSON.stringify(packet))<=maxBytes);
+  for(const link of packet.executionPaths??[])for(const id of link.supportingEvidence??[])assert.ok(packet.relationshipEvidence.some((p:any)=>p.id===id),'packing must preserve complete proof');
  }
 });

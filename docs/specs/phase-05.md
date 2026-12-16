@@ -1,5 +1,8 @@
 # Phase 5 — Give agents evidence-backed project knowledge
 
+> Historical specification: 0.1.7 removes semantic knowledge storage and retrieval.
+> Graph navigation, source history and dashboard behavior remain supported.
+
 **Goal.** An agent can ask for relevant code and connections, and explicitly save what a feature does with evidence that can become stale.
 
 The persistent structural graph and historical source already exist. Add a separate knowledge layer; do not relabel call edges as business meaning.

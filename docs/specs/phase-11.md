@@ -1,5 +1,8 @@
 # Phase 11 — Account for usage and retain the right history
 
+> Historical specification: 0.1.7 removes semantic knowledge storage and retrieval.
+> Graph navigation, source history and dashboard behavior remain supported.
+
 **Goal.** Show what the project and OMA consumed without double counting, and let old conversations expire without deleting shared source evidence or lifetime totals.
 
 Request capture, model receipts, chat, and Settings already exist. Finish their accounting and retention behavior together.

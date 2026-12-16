@@ -52,8 +52,7 @@ export class ChangeJournal {
           reason TEXT NOT NULL, attribution TEXT NOT NULL DEFAULT 'unknown', renameBasis TEXT);
         CREATE INDEX IF NOT EXISTS changes_path ON changes(path, id);
       `);
-      const first=this.db.prepare('SELECT id,observedAt FROM observations ORDER BY id LIMIT 1').get();
-      if(first&&!this.metadata('semanticJournalFirst'))this.setMetadata('semanticJournalFirst',JSON.stringify(first));
+      this.db.prepare("DELETE FROM metadata WHERE key='semanticJournalFirst'").run();
     }
   }
   metadata(key: string): string | undefined {

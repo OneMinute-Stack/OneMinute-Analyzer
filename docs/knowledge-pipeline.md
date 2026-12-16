@@ -1,7 +1,7 @@
-# Knowledge pipeline policy and measured results
+# Source pipeline policy and historical measurements
 
 This change reuses the inventory walker, capture primitive, deterministic extractor,
-semantic contribution store, context composer, journal and chat-retention lifecycle.
+relationship graph, source context composer, journal and chat-retention lifecycle.
 There are no new services, model calls, MCP tools or databases.
 
 ## Policy
@@ -34,91 +34,16 @@ validation of bounded content; it is not a general file-format parser. Hidden pa
 remain excluded under the existing policy. Global Git ignore files and `.ignore`
 are not newly supported.
 
-## Context and contributions
+## Relationship graph and dashboard source context
 
-`oma_context.paths` is a strict file/directory scope in task and orientation modes.
-Claims requiring citations outside that scope are omitted. Add dependency paths
-explicitly when needed. Missing paths never trigger a broad fallback.
+Version 0.1.7 removes semantic contributions, note storage and agent task-context
+retrieval. Agents use the [relationship graph](project-relationships.md) and their
+own source inspection. Dashboard chat retains its bounded source and dependency
+lookup, including historical snapshots, without consulting a semantic database.
 
-Task packets prioritize current, hash-supported semantic claims and structural
-relationships. Stale claims are omitted with a gap notice. Lexical matching remains
-a bounded fallback for discovery and unsupported languages, with stronger relevance
-requirements; it does not fill unused space with incidental matches. Primary
-implementation symbols get enough room to return complete bodies where the budget
-allows. Generic source matches are not labeled verified dependency contracts.
-Relative bulk-data import candidates are qualified references, not graph edges.
-
-Current semantic validity means cited source matches, not proven runtime behavior.
-The existing contribution tool validates each cited snapshot revision, hash and
-range. Unrelated unavailable files no longer require a new full-project capture
-before contributing valid evidence. Historical partial coverage remains qualified.
-The journal writer lock protects evidence through semantic publication.
-
-Retrieval and contributions are voluntary. Native Codex and Claude Code hooks only
-observe tasks and usage; they never request assessments, skip/defer reports, or
-Stop continuations. There is no completion-time memory obligation.
-
-`oma_knowledge_contribute({name?, statement, evidence, context?, replaces?})` saves one
-note. Each reference contains a project-relative file, the hash of the version
-already observed, and a line range. OMA captures referenced files through the
-existing tracker and rejects stale hashes. It derives identity, version and
-transaction metadata internally. Repeating identical knowledge is a no-op; a
-correction uses the opaque `updateToken` returned by retrieval as `replaces`.
-Concurrent corrections fail rather than silently overwriting knowledge. Legacy
-feature records remain readable; multi-claim legacy records are not overwritten
-by a single-note update.
-
-An optional name gives the note a memorable label using the existing name field.
-`oma_context({})` browses current notes without graph initialization; follow
-`nextOffset` with `offset` for more candidates. Query-only requests use existing
-FTS5 name/text search. With `paths`, exact source scope selects candidates even
-when words differ; complete evidence must still fit that explicit scope.
-`oma_knowledge_inspect({name})` opens an exact name, or use a note ID if ambiguous.
-Existing notes need no migration. Repeated contributions preserve their name;
-an explicit correction with `replaces` can rename a note.
-
-Graph search, inspection, neighbors, paths and impact expose compact current
-knowledge associated with selected/returned file and symbol locations. Evidence
-ranges and current hashes establish symbol associations; returned graph nodes
-provide the relationships without another traversal or ranking pass. Parent-file
-containment does not attach unrelated notes to a symbol's neighbors. Attachments
-are bounded to three notes, 24 nodes and 4 KiB within the existing graph response
-budget. Complete citations are packed together. Missing/corrupt optional knowledge
-does not suppress the structural result or create a semantic database on read.
-
-SQLite FTS5 supplies ranked candidates. Evidence freshness is checked before
-selection and packing in both task and orientation modes. Invalidated/unknown
-claims are excluded from current results, with an omission count. Detail reads
-use the same validity check. Explicit historical queries remain qualified by
-snapshot coverage. No background model repairs notes or asks agents to maintain
-them. A substantive working-tree edit invalidates support immediately on the next
-read, even before the watcher captures it. For JavaScript/TypeScript, the existing
-structural syntax classifier and bounded exact diff can retain an exact cited
-range across comment/formatting edits outside it, provided the entire file's
-significant syntax is unchanged and no directive is involved. Unchanged quotes
-alone never establish freshness. Edits to dependencies, substantive edits elsewhere
-in the file, unsupported languages, invalid syntax and over-budget comparisons
-remain conservative review cases.
-
-Saved citation IDs, revisions and hashes remain immutable. A retained citation's
-optional `current` location identifies its revalidated range and file hash; an
-uncaptured working-tree version has `revisionId: null`. Detail responses expose
-the same locations in `currentCitations`. Task context uses these qualified
-locations when packing live source, without relabeling an old revision as current
-or creating journal/semantic versions during retrieval. Historical revalidation
-uses only the requested captured snapshot. This is evidence preservation, not a
-proof of semantic equivalence or runtime behavior.
-
-Model-free discovery patterns and their explicit implementation boundary are in
-[semantic retrieval options](semantic-retrieval-options.md).
-
-This reuses the small atomic-observation approach of the
-[MCP memory server](https://github.com/modelcontextprotocol/servers/tree/main/src/memory)
-and the content-addressed indexing/SQLite search pattern used by
-[Continue](https://github.com/continuedev/continue/blob/main/core/indexing/README.md).
-OMA already has the necessary SQLite, Tree-sitter and source-capture implementations;
-no second database, service, parser engine or model dependency is introduced.
-Structural graph extraction and visual change tracking remain independent.
+Project setup, tracking and graph access delete legacy `knowledge.sqlite` files
+and their SQLite sidecars. The npm install hook performs the same cleanup for the
+installation's originating project. Other `.oneminute` data remains intact.
 
 ## Token usage storage
 
@@ -135,31 +60,12 @@ aggregates without native message identities stay task-only and are never added 
 lifetime totals. Task retention removes task snapshots while
 preserving lifetime receipts/totals. No new database or dependency is required.
 
-Native acceptance: `node tests/provider-runtime.mjs codex|claude routine|contribute|invalid [watch]`
-after `npm run build`. This runs installed CLIs and hooks with scripted loopback
-responses in isolated projects, without an external model service. Routine tasks
-must use one model request and one Stop, with no injected context or memory write.
-Voluntary writes and validation failures must not cause Stop continuations.
-`tests/semantic-notes.test.ts` starts independent MCP server/client sessions to
-verify save → reuse → source change → invalidation → correction, including cross-
-provider client identities, persistent storage, deduplication and version conflicts.
+Native acceptance: `node tests/provider-runtime.mjs codex|claude routine|graph|invalid [watch]`
+after `npm run build`. This uses scripted loopback responses in isolated projects.
+`tests/graph-only-upgrade.test.ts` checks independent MCP clients, upgrade cleanup,
+workspace guards, graph navigation and current/historical dashboard source lookup.
 
-Reduced-design validation (12 December 2026): type checking, production build and
-all 25 automated tests passed. Codex 0.172.0 and Claude Code 2.1.332 each passed
-routine, voluntary contribution and invalid-evidence fixtures with a running
-collector. Every fixture completed one task with exactly one Stop, no injected
-assessment context and zero continuations. Routine fixtures used one scripted
-model response; write/error fixtures used two for the tool exchange. Usage was
-verified through the existing refresh path after transcripts flushed. These are
-integration checks, not measurements of model judgment or token savings.
-
-The independent MCP-session test also verifies exact visual before/after diffs,
-no duplicate semantic versions or per-write receipts, stale-update rejection,
-legacy feature preservation and bounded complete evidence. Supporting file hashes
-remain conservative: an unrelated edit in the same file can exclude a note until
-an optional contribution refreshes its evidence. No automatic prose rewriting is
-attempted. This change updates the local source/build, not Build's separately
-installed package or already-running MCP processes.
+The following migration rehearsal and measurements predate 0.1.7:
 
 A migration rehearsal on a copy of Build's active data moved 1,275 JSON files into
 130 task rows (about 50 KB of task payload). Lifetime totals were identical before
@@ -178,8 +84,7 @@ The existing chat-retention pass now retains:
 
 - The newest 256 observations and 256 changes.
 - Retained task events, task change ranges and associated changes.
-- Snapshot/revision/content references from semantic versions, saved knowledge and
-  retained explanation artifacts.
+- Snapshot/revision/content references from retained explanation artifacts.
 - Current file state and current graph source blobs.
 
 Surviving snapshots are rebased across deleted gaps before old deltas are removed.
@@ -188,8 +93,7 @@ endpoints remain available for exact diffs. Stable journal identity survives pru
 Corrupt/unreadable reference storage aborts collection and records
 `historyRetentionError`; it never guesses which evidence to delete.
 
-This is reference-aware retention, not a hard disk quota: pinned history and durable
-semantic versions can outlive the recent window. Old snapshot IDs outside retention
+This is reference-aware retention, not a hard disk quota: pinned source history can outlive the recent window. Old snapshot IDs outside retention
 return an explicit unknown-snapshot error. Collection runs with existing chat
 maintenance, not on read-only retrieval or an idle polling loop. Incremental databases
 reclaim up to 256 free pages during maintenance once more than 256 pages are free;
@@ -197,7 +101,7 @@ legacy databases can reuse free pages and retain their existing explicit reclama
 operation. Existing WAL thresholds remain in effect. Downgrading to an older OMA
 reader after migration is not supported.
 
-## Real OneMinute Build comparison
+## Historical OneMinute Build comparison (before 0.1.7)
 
 Measured against `/Users/shahriarsajeeb/Desktop/oneminute-build`, comparing the
 unchanged pre-edit 0.1.4 source with the modified implementation. Each clean run used

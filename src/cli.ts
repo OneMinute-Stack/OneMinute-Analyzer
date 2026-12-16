@@ -19,10 +19,6 @@ async function main() {
     const { chatgptCli } = await import("./chatgpt/cli.js");
     return chatgptCli(process.argv.slice(3));
   }
-  if (process.argv[2] === "knowledge") {
-    const { knowledgeCli } = await import("./knowledge/cli.js");
-    return knowledgeCli(process.argv.slice(3));
-  }
   if (process.argv[2] === "structural") {
     const { structuralCli } = await import("./structural/cli.js");
     return structuralCli(process.argv.slice(3));

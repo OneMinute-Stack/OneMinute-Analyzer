@@ -1,4 +1,3 @@
-import Database from 'better-sqlite3';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import path from 'node:path';
 import type {ChangeJournal} from './store.js';
@@ -6,8 +5,7 @@ import {SnapshotReader} from './snapshots.js';
 import {maintainGraphStorage} from '../project-engine/storage-maintenance.js';
 
 export const RECENT_HISTORY = 256;
-/** Run under the existing explanation-store lock. The journal writer lock also
- * serializes semantic publication. Unknown/corrupt reference storage aborts GC. */
+/** Run under the existing explanation-store lock. Unknown/corrupt explanation reference storage aborts GC. */
 export function pruneHistory(journal:ChangeJournal, artifacts:string, recent=RECENT_HISTORY) {
   if(!Number.isSafeInteger(recent)||recent<1)throw Error('Invalid history window');
   const db=journal.db;
@@ -23,15 +21,6 @@ export function pruneHistory(journal:ChangeJournal, artifacts:string, recent=REC
       else if(Array.isArray(value))for(const item of value)visit(item,key.replace(/Ids$/,'Id'));
       else if(value&&typeof value==='object')for(const [name,item] of Object.entries(value))visit(item,name);
     };
-    const knowledge=path.join(path.dirname(journal.filename),'knowledge.sqlite');
-    if(existsSync(knowledge)){
-      const store=new Database(knowledge,{readonly:true,fileMustExist:true});
-      try {
-        for(const table of ['semantic_versions','knowledge_citations','knowledge_assessments','knowledge_graphs'])
-          if(store.prepare("SELECT 1 FROM sqlite_master WHERE name=?").get(table))
-            for(const row of store.prepare(`SELECT json FROM ${table}`).all() as {json:string}[])visit(JSON.parse(row.json));
-      }finally{store.close();}
-    }
     const walk=(directory:string)=>{
       if(!existsSync(directory))return;
       for(const entry of readdirSync(directory,{withFileTypes:true})){

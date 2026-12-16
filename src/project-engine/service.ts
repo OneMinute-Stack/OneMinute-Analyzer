@@ -1,3 +1,4 @@
+import {removeLegacyKnowledge} from '../../scripts/cleanup-legacy-knowledge.mjs';
 import { mkdir, realpath } from "node:fs/promises";
 import path from "node:path";
 import { ChangeJournal } from "../changes/store.js";
@@ -5,6 +6,7 @@ import { NativeProjectIndex } from "./store.js";
 
 export async function openProjectIndex(root: string, database = path.join(root, ".oneminute", "changes.sqlite")) {
   root = await realpath(root);
+  await removeLegacyKnowledge(root);
   await mkdir(path.dirname(database), { recursive: true });
   const journal = new ChangeJournal(database, false);
   try {

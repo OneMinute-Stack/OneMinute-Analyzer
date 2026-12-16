@@ -1,3 +1,4 @@
+import {removeLegacyKnowledge} from '../../scripts/cleanup-legacy-knowledge.mjs';
 import os from 'node:os';
 import {runtimeFile,packageFile} from '../runtime-paths.js';
 import {setupVersion} from '../agents/setup-version.js';
@@ -10,6 +11,9 @@ import { fileURLToPath } from "node:url";
 
 // Only known, unmodified legacy defaults are migrated; user-written skills are retained.
 const legacySkillHashes = new Set([
+  "11f4477b4fe6901d41a1e3dbfc31939a62afffa07a2bbf0361d8cb0b5abb37df",
+  "94ba2f4ae4f0f95b01f19871fe495fa927c5349cf014f5f634369d45b859ce3e",
+  "53fe5a22280b6e0b96a4f39eb509493fb35b4306fd473ecb705f35b41fb7ff47",
   "8bdd47f77a644ca95daea5efbe60f351d623dae843a83145537c027bae226142",
   "4b5187fd1d1f2721749b0588763596a58cead3b75269d8279c3d56484a5e3814",
   "82ed88fc7fc143bac8c7dbaa90b113c1045c43519ad0904d134974bb3fbf77bb",
@@ -20,6 +24,7 @@ export const nativeAgentSkillUrl = packageFile('.agents/skills/oma-project-intel
 /** Project-local setup only. Preserve existing server entries and user skills. */
 export async function setupProjectAgents(root: string, database?: string) {
   root = await fs.realpath(root);
+  await removeLegacyKnowledge(root);
   const nativeAgentSkill = await fs.readFile(nativeAgentSkillUrl, "utf8");
   const report: string[] = [];
   // Validate both files before writing either managed section or agent configuration.
@@ -176,26 +181,17 @@ async function mcpConflictDiagnostics(root:string) {
   return reports;
 }
 
+// Keep historical marker names so upgrades replace existing managed sections.
+// The guidance inside is optional; these markers do not impose graph-first usage.
 const instructionStart = "<!-- oneminute:graph-first:start";
 const instructionEnd = "<!-- oneminute:graph-first:end -->";
-const graphInstructions = `## Optional OMA project context
-OMA is available to Codex and Claude Code when enabled for that agent. Use it when
-you judge that project context, relationships or change history would help the task.
-Direct source inspection and other tools are equally valid; no preliminary OMA call
-is required. Persistent knowledge contributions are optional too.
-
-If you use OMA, first verify the connection with oma_identity and an independently
-determined expectedWorkspaceRoot. Verify the returned root and project ID, include
-expectedWorkspaceRoot on subsequent project requests, and stop using a mismatched
-connection. Never switch roots or remove the guard to bypass a mismatch.
-Use oma_context with focused paths or targeted graph tools as useful. Treat graph
-edges and semantic claims as qualified evidence; check freshness and inspect source
-where needed. If OMA is unavailable or unhelpful, continue with ordinary tools.
-Examples: search a command and use neighbors/impact before changing its callers;
-use oma_context with a module path or browse named notes to reuse prior knowledge.
-Optionally save an evidence-backed purpose or invariant already learned during work;
-routine edits need no note, assessment or completion report.
-For OMA usage details, see .agents/skills/oma-project-intelligence/SKILL.md.`;
+const graphInstructions = `## Optional OMA relationship graph
+OMA is an optional tool. Choose whichever tools best serve the task; OMA calls are
+never a prerequisite for reading, editing, testing or completing work. No notes,
+assessments, skip explanations or extra completion steps are required.
+If graph navigation would help, see .agents/skills/oma-project-intelligence/SKILL.md.
+If OMA is unavailable, unhelpful or connected to the wrong workspace, continue with
+ordinary source inspection. Do not pause the task or troubleshoot OMA unless asked.`;
 
 function managedRange(text: string) {
   const start = text.indexOf(instructionStart);
@@ -254,7 +250,7 @@ export async function syncIntegrationInstructions(root:string,policy:Integration
  for(const [agent,file] of [['codex','AGENTS.md'],['claude','CLAUDE.md']] as const){
   const enabled=policy.enabled&&policy[agent];
   const instructions=enabled?graphInstructions
-   :`## OneMinute Analyzer project intelligence\nProject intelligence is disabled for ${agent==='codex'?'Codex':'Claude Code'} in this project. Do not request OneMinute Analyzer MCP context, graph navigation or knowledge contributions. Use normal source inspection. Other agents follow their own integration setting. Code tracking, token accounting and visual explanations remain independent.`;
+   :`## OneMinute Analyzer project intelligence\nProject intelligence is disabled for ${agent==='codex'?'Codex':'Claude Code'} in this project. Do not request OneMinute Analyzer MCP graph navigation. Use normal source inspection. Other agents follow their own integration setting. Code tracking, token accounting and visual explanations remain independent.`;
   if(await updateInstructions(root,file,false,instructions))
    report.push(`${agent==='codex'?'Codex':'Claude'} project instructions: updated`);
  }

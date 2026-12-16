@@ -1,5 +1,7 @@
-import {withFeatureKnowledge} from './knowledge/feature-service.js';
-import {taskContext} from './knowledge/task-context.js';
+import {ChangeJournal} from './changes/store.js';
+import path from 'node:path';
+import {realpath} from 'node:fs/promises';
+import {sourceContext} from './project-engine/source-context.js';
 import {openProjectIndex} from './project-engine/service.js';
 import ts from 'typescript';
 
@@ -23,14 +25,21 @@ export function selectedCodeSymbols(selection:SelectedChatCode){
  return [...new Set([...calls,...names])];
 }
 
-/** Reuse oma_context's retriever locally; the chat model never gets tools. */
+/** Source and relationship lookup for dashboard chat; the model never gets tools. */
 export async function retrieveChatEvidence(root:string,query:string,paths:string[],snapshotId?:number,selection?:SelectedChatCode){
+ root=await realpath(root);
+ const database=path.join(root,'.oneminute','changes.sqlite');
+ for(const file of [path.dirname(database),database]){
+  try{if(await realpath(file)!==file)throw Error('Dashboard source paths must not contain symlinks');}
+  catch(error:any){if(error.code==='ENOENT')return null;throw error;}
+ }
  const symbols=selection?selectedCodeSymbols(selection):[];
  // Reserve room for the question even when a selection contains many identifiers.
  const search=symbols.length?symbols.join(' ').slice(0,350)+' '+query.slice(0,150):query.slice(0,500);
  const options={query:search,paths:[...new Set(paths)],snapshotId,maxBytes:18000};
- return withFeatureKnowledge(root,false,async service=>{
-  const semantic=await service.context({...options,maxBytes:2048});
+ const journal=new ChangeJournal(database);
+ try {
+  if(journal.metadata("root")!==root)throw Error("Journal belongs to a different project");
   let index:Awaited<ReturnType<typeof openProjectIndex>>|undefined;
   try{
    if(snapshotId===undefined)index=await openProjectIndex(root);
@@ -47,14 +56,14 @@ export async function retrieveChatEvidence(root:string,query:string,paths:string
     return [...scope];
    };
    options.paths=dependencyPaths(options.paths);
-   const result=await taskContext(root,semantic,options,service.journal,loaded?.navigator);
+   const result=await sourceContext(root,options,journal,loaded?.navigator);
    if(selection){
     // Resolve one more dependency layer from the retrieved implementations (for
     // example a hook's state actions). This is bounded, never a recursive crawl.
     const implementations=result.sources.filter((s:any)=>s.scope==='symbol'&&symbols.some(name=>selectedCodeSymbols({file:s.file,excerpts:[{text:s.text}]}).includes(name)));
     const dependencyNames=[...new Set<string>(implementations.flatMap((s:any)=>selectedCodeSymbols({file:s.file,excerpts:[{text:s.text}]})))].filter(name=>!symbols.includes(name));
     if(dependencyNames.length){
-     const dependencies=await taskContext(root,semantic,{...options,query:dependencyNames.join(' ').slice(0,350)+' '+search.slice(0,150),paths:dependencyPaths([...new Set<string>(implementations.map((s:any)=>s.file))])},service.journal,loaded?.navigator);
+     const dependencies=await sourceContext(root,{...options,query:dependencyNames.join(' ').slice(0,350)+' '+search.slice(0,150),paths:dependencyPaths([...new Set<string>(implementations.map((s:any)=>s.file))])},journal,loaded?.navigator);
      const seen=new Set(result.sources.map((s:any)=>s.id));
      result.sources.push(...dependencies.sources.filter((s:any)=>!seen.has(s.id)));
     }
@@ -72,5 +81,5 @@ export async function retrieveChatEvidence(root:string,query:string,paths:string
      qualification:snapshotId===undefined?'Current project source; may differ from the selected captured change.':'Source from the selected captured snapshot.'},
    }));
   }finally{index?.close();}
- });
+ }finally{journal.close();}
 }

@@ -112,20 +112,11 @@ export type {
 } from "./structural/types.js";
 export { structuralResultSchema } from "./structural/schema.js";
 
-export { ChangeKnowledge } from "./knowledge/context.js";
-export { KnowledgeStore } from "./knowledge/store.js";
-export { assessKnowledge } from "./knowledge/validity.js";
-export type { EvidenceValidity, KnowledgeAssessment, CitationRecord, ContextBudget, CompactContext, PreparedKnowledge } from "./knowledge/types.js";
-
 export type { ExplanationRecord, BehaviorExplanation } from "./change-explanation/types.js";
 
 export { createOpenAIProvider } from "./explanation/providers/openai.js";
 
 export { RequestHistory } from './agents/requests.js';
-
-export { FeatureKnowledge, withFeatureKnowledge } from "./knowledge/feature-service.js";
-export { FeatureStore } from "./knowledge/feature-store.js";
-export type { NoteContribution, FeatureContribution, FeatureRecord, FeatureClaim as SemanticFeatureClaim } from "./knowledge/features.js";
 
 export {registerLanguagePack,languagePacks} from './extraction/registry.js';
 export type {LanguagePack} from './extraction/registry.js';

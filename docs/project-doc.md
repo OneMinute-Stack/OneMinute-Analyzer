@@ -51,7 +51,6 @@ Once a request is in history, opening its code must not silently show today's fi
 Keep three kinds of information distinct:
 
 - **Source relationships.** Imports, declarations, containment, and calls extracted or resolved from code. These describe what static analysis can establish, with unresolved cases left visible.
-- **Recorded knowledge.** Purpose, behavior, or constraint claims contributed with evidence and provenance. Matching evidence can show that a claim is still applicable; it cannot prove that the claim was correct in the first place.
 - **Generated explanations.** A model's interpretation of a request and its evidence. These are useful reading aids, subject to validation and human review.
 
 Call the structural model a relationship graph. Do not imply complete semantic understanding or runtime verification. Likewise, an arrow between explanation steps describes reading order. It is not automatically a call edge from the source graph.
@@ -63,7 +62,7 @@ The complete product includes:
 - A local CLI that discovers the project, starts the dashboard, and configures supported agent integrations.
 - Scoped file discovery, AST extraction, relationship resolution, graph queries, and persistent incremental indexing.
 - An immutable change journal with captured revisions, exact diffs, request boundaries, and explicit attribution quality.
-- Agent-facing project context through MCP, including evidence-backed knowledge contributions and bounded retrieval.
+- Agent-facing project relationship graph navigation through MCP.
 - A dashboard for request history, explanations, captured code, follow-up chat, and settings.
 - Native account selection and isolated model execution, with bounded inputs, execution records, and visible failures.
 - Usage accounting, configurable request retention, and a distributable package that works outside the development checkout.
@@ -82,7 +81,7 @@ Each part has a separate responsibility. File capture must remain useful when no
 
 **A general-purpose agent inside the dashboard.** Follow-up chat explains evidence. It does not edit files, run shell commands, browse the web, or secretly delegate work.
 
-**An embedding database as a prerequisite.** Structural lookup and recorded knowledge use the existing local graph and search mechanisms. Do not introduce a new retrieval architecture simply because the product uses AI elsewhere.
+**An embedding database as a prerequisite.** Structural lookup uses the existing local graph and search mechanisms. Do not introduce a new retrieval architecture simply because the product uses AI elsewhere.
 
 ## How it works
 
@@ -112,9 +111,9 @@ Conversation capture also has limits. Codex session observation can supply reque
 
 ### Give agents bounded project context
 
-Expose graph navigation and evidence retrieval through MCP. Let agents ask for context relevant to their task rather than repeatedly scanning the whole repository.
+Expose graph navigation and source inspection through MCP. Agents select relevant source and interpret project behavior themselves.
 
-Knowledge contributions carry evidence, provenance, and revision information. Validate those references and preserve version history. Do not turn an arbitrary task summary into authoritative project knowledge automatically.
+Version 0.1.7 removes semantic contributions and retrieval. Automatically delete legacy semantic databases in `.oneminute` during project installation/startup while preserving graph, tracking and dashboard data.
 
 Current context and historical context have different evidence boundaries. A lookup that finds a newer file must not use it to fill a hole in an older request.
 
@@ -146,7 +145,7 @@ Follow-up questions use the selected request and code as bounded context. Preser
 
 Separate coding-agent usage from OMA's explanation and chat usage. Deduplicate receipts and account for corrections without counting the same work twice. Missing usage or cost is unknown, not zero.
 
-Request retention controls how much request history and associated private conversation data remain. Protect active work and account for usage before cleanup. Retention is not a promise to erase every underlying source revision, graph record, or knowledge claim; those stores have distinct responsibilities.
+Request retention controls how much request history and associated private conversation data remain. Protect active work and account for usage before cleanup. Retention is not a promise to erase every underlying source revision, or graph record; those stores have distinct responsibilities.
 
 ## The interface
 

@@ -108,16 +108,15 @@ changes, authentication problems, workspace conflicts, capture exclusions and
 runtime warnings remain visible without `--verbose`. Capture exclusions include
 file paths because they change future tracking; existing history is retained.
 
-OMA context retrieval is optional for both Codex and Claude Code. Setup maintains
+OMA relationship graph navigation is optional for both Codex and Claude Code. Setup maintains
 guidance in `AGENTS.md` and `CLAUDE.md`, respectively, plus the shared skill at
 `.agents/skills/oma-project-intelligence/SKILL.md`. Agents decide whether OMA helps
-their task; there is no mandatory graph-first step or knowledge contribution.
+their task and gather their own source context.
 Workspace identity checks still apply when OMA is used. Per-agent integration
 settings continue to control access independently.
 
 Native hooks observe task boundaries and usage only. They never request semantic
-assessment, skip/defer reports or Stop continuations. Contributions and retrieval
-are voluntary; a routine task needs no OMA call.
+assessment, skip/defer reports or Stop continuations. A routine task needs no OMA call.
 Reconnect existing integrations through normal setup and restart agent sessions to load
 the updated hook runtime. Review native hook trust when prompted by your provider.
 
@@ -157,3 +156,24 @@ The provider or captured session did not supply that usage field. Missing usage 
 OneMinute Analyzer stores project history and settings in the project's .oneminute/ directory. Keep it out of Git. Project integration files may also be created for your agents; review them before committing.
 
 Tracking and project indexing run locally. Explanation and chat requests send selected context to the connected AI provider. OneMinute Analyzer does not require an additional OneMinute Analyzer subscription.
+
+## Upgrading to 0.1.7
+
+Semantic storage and retrieval have been removed. The MCP tools `oma_context`,
+`oma_knowledge_contribute` and `oma_knowledge_inspect`, the `knowledge` CLI, and
+semantic knowledge library exports are no longer available. Agents can still
+search and inspect source and navigate neighbors, paths, impact and communities.
+Dashboard visual explanations, source-backed chat and token tracking remain.
+
+The npm install hook deletes `.oneminute/knowledge.sqlite` and its `-wal`, `-shm`
+and `-journal` sidecars in the directory where installation was requested. Projects
+elsewhere, npx runs, and installs with scripts disabled receive the same cleanup
+when opened through project setup, tracking or graph access. The cleanup is
+repeatable and does not remove the rest of `.oneminute`, custom files, the graph,
+source history, chat history, settings or explanations. Semantic notes are
+permanently removed; they are not migrated into another store.
+
+Run `npx oneminute-analyzer@0.1.7 init` in each project to load the new version and
+refresh managed agent instructions. Reconnect old MCP sessions so they use the
+new tool list. Customized skills remain user-owned and may need references to the
+removed tools updated manually.

@@ -1,3 +1,4 @@
+import {removeLegacyKnowledge} from '../../scripts/cleanup-legacy-knowledge.mjs';
 import {FILE_POLICY_VERSION} from '../file-policy.js';
 import { NativeProjectIndex } from "../project-engine/store.js";
 import { promises as fs } from "node:fs";
@@ -147,6 +148,7 @@ export class ChangeTracker {
       )
         throw Error(`Invalid ${name}`);
     const root = await fs.realpath(directory);
+    await removeLegacyKnowledge(root);
     if (!(await fs.stat(root)).isDirectory())
       throw Error("Project path must be a directory");
     const filename = path.resolve(

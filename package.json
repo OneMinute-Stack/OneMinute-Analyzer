@@ -1,6 +1,6 @@
 {
   "name": "oneminute-analyzer",
-  "version": "0.1.5",
+  "version": "0.1.7",
   "description": "Understand what AI builds, explore code changes visually, and track your project's token consumption.",
   "type": "module",
   "bin": {
@@ -19,7 +19,8 @@
     "LICENSE",
     "third-party/project-engine",
     "third-party/languages",
-    ".agents/skills/oma-project-intelligence/SKILL.md"
+    ".agents/skills/oma-project-intelligence/SKILL.md",
+    "scripts/*.mjs"
   ],
   "engines": {
     "node": ">=20.19"
@@ -29,7 +30,8 @@
     "typecheck": "tsc --noEmit",
     "dev": "npm run build && node dist/cli.js analyze init",
     "prepack": "npm run build",
-    "test": "npm run build && node --import tsx --test tests/*.test.ts"
+    "test": "npm run build && node --import tsx --test tests/*.test.ts",
+    "postinstall": "node scripts/postinstall.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

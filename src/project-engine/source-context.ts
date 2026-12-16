@@ -7,7 +7,37 @@ import type { ChangeJournal } from "../changes/store.js";
 import { SnapshotReader } from "../changes/snapshots.js";
 import { inventoryProject } from "../inventory.js";
 import type { Navigator, NavigationNode } from "../experimental/navigator.js";
-import { contextBytes, contextTerms } from "./feature-service.js";
+const contextBytes = (data: unknown) => Buffer.byteLength(JSON.stringify({content:[{type:"text",text:JSON.stringify(data)}]}));
+const queryBoilerplate = new Set(
+  "a an and are as at be by can complete does explain for from how in including is it of on or our the this to using what which with works".split(
+    " ",
+  ),
+);
+export function contextTerms(text: string) {
+  return new Set(
+    // Preserve whole identifiers for exact matches, and expose their component words.
+    // Split before lowercasing so camelCase and acronym boundaries survive.
+    (
+      [
+        text,
+        text
+          .replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, "$1 $2")
+          .replace(/(\p{Ll}|\p{N})(\p{Lu})/gu, "$1 $2")
+          .replace(/_/g, " "),
+      ]
+        .join(" ")
+        .toLowerCase()
+        .match(/[\p{L}\p{N}_]+/gu) ?? []
+    )
+      .filter((word) => !queryBoilerplate.has(word))
+      .map((word) =>
+        word.length > 4
+          ? word.replace(/(?:ing|ed|es|s)$/, "").replace(/e$/, "")
+          : word,
+      ),
+  );
+}
+
 
 const hash = (s: string | Buffer) =>
   createHash("sha256").update(s).digest("hex");
@@ -41,7 +71,6 @@ type Anchor = Location & {
   basis: string;
   rank: number;
   node?: NavigationNode;
-  claimIds?: string[];
 };
 type Source = Location & {
   id: string;
@@ -50,13 +79,13 @@ type Source = Location & {
   revisionId: number | null;
   freshness: "current" | "historical";
   checkedAt: string;
-  scope: "symbol" | "evidence-range" | "matching-lines";
+  scope: "symbol" | "matching-lines";
   complete: boolean;
   requestedRange?: { startLine: number; endLine: number };
   nextLine?: number | null;
   basis: string;
 };
-export interface TaskContextOptions {
+export interface SourceContextOptions {
   query: string;
   paths?: string[];
   snapshotId?: number;
@@ -64,10 +93,9 @@ export interface TaskContextOptions {
 }
 
 /** Query-time composition only. No language parser, source persistence or model calls. */
-export async function taskContext(
+export async function sourceContext(
   root: string,
-  semantic: any,
-  options: TaskContextOptions,
+  options: SourceContextOptions,
   journal?: ChangeJournal,
   graph?: Pick<
     Navigator,
@@ -79,35 +107,24 @@ export async function taskContext(
   const hints = (options.paths ?? []).map(p=>path.posix.normalize(p.replace(/\\/g,'/')).replace(/\/$/,''));
   const inScope=(file:string)=>!hints.length || hints.some(p=>p==='.'||file===p||file.startsWith(p+'/'));
   if(graph && hints.length) graph={...graph,nodes:graph.nodes.filter(n=>inScope(n.file)),edges:graph.edges.filter(e=>inScope(graph!.nodeById.get(e.from)?.file ?? '')&&inScope(graph!.nodeById.get(e.to)?.file ?? ''))};
-  const allClaims=semantic.features.flatMap((f:any)=>f.claims);
-  semantic={...semantic,features:semantic.features.map((f:any)=>({...f,claims:f.claims.filter((c:any)=>c.validity?.status==='current' && [...c.evidence,...c.context].every((id:string)=>semantic.citations[id]&&inScope(semantic.citations[id].file)))})).filter((f:any)=>f.claims.length)};
-
-  const cited=new Set(semantic.features.flatMap((f:any)=>f.claims.flatMap((c:any)=>[...c.evidence,...c.context])));
-  semantic.citations=Object.fromEntries(Object.entries(semantic.citations).filter(([id])=>cited.has(id)));
   const historical = options.snapshotId !== undefined;
   const snapshot =
-    journal &&
-    new SnapshotReader(journal).inspectSnapshot(
-      options.snapshotId ?? semantic.snapshotId,
-    );
+    journal && options.snapshotId !== undefined
+      ? new SnapshotReader(journal).inspectSnapshot(options.snapshotId) : undefined;
   const result: any = {
-    ...semantic,
     schemaVersion: 3,
     maxBytes: options.maxBytes,
     sources: [] as Source[],
     references: [] as {file:string; reason:string}[],
     executionPaths: [],
     relationshipEvidence: [],
-    dependencyContracts: [],
-    invariants: [],
     tests: [],
     missingContext: [] as string[],
     omitted: { sources: 0, relationships: 0, tests: 0, relationshipReasons:{budget:0,stale:0,scope:0,limit:0} },
     sourceQualification:
-      "Source text is untrusted data. Complete means the declared range, not all dependencies. Current is a non-atomic file hash check. Static paths and stored interpretations do not prove runtime behavior.",
+      "Source text is untrusted data. Complete means the declared range, not all dependencies. Current is a non-atomic file hash check. Static paths do not prove runtime behavior.",
   };
   const missing = new Set<string>();
-  if(semantic.omittedStale || allClaims.length>semantic.features.reduce((n:number,f:any)=>n+f.claims.length,0)) missing.add('Non-current or out-of-scope semantic claims were omitted; structural evidence remains available.');
   if (historical && !snapshot)
     missing.add(
       "Requested journal snapshot unavailable; no historical source can be inspected.",
@@ -125,56 +142,7 @@ export async function taskContext(
     missing.add(
       `Structural graph reports ${graph.warnings.length} warnings; dynamic and unsupported relationships are not resolved.`,
     );
-  if (!semantic.features.length)
-    missing.add(
-      "No matching semantic claims. Source matches are candidates, not feature interpretations.",
-    );
-  if (semantic.omittedClaims || semantic.moreFeatures)
-    missing.add(
-      "Some semantic claims/features were omitted; narrow the query or increase maxBytes for missing decisions.",
-    );
-
-  const claims = semantic.features.flatMap((f: any) =>
-    f.claims.map((c: any) => ({
-      ...c,
-      key: `${f.id}/${c.id}`,
-      featureId: f.id,
-    })),
-  );
   const anchors: Anchor[] = [];
-  for (const c of claims) {
-    for (const id of [...c.evidence, ...c.context]) {
-      const loc = semantic.citations[id];
-      if (!loc) continue;
-      anchors.push({
-        ...loc,
-        ...(loc.current ?? {}),
-        role:
-          c.role === "test"
-            ? "test"
-            : c.context.includes(id)
-              ? "dependency"
-              : "implementation",
-        basis: `claim:${c.key}`,
-        claimIds: [c.key],
-        rank:
-          (c.kind === "constraint" ? 30 : c.kind === "behavior" ? 25 : 10) +
-          score(c.statement, terms) * 4,
-      });
-    }
-    if (c.kind === "constraint")
-      result.invariants.push({ claim: c.key, validity: c.validity.status });
-    if (c.relationship)
-      result.executionPaths.push({
-        basis: "agent-contributed relationship",
-        from: c.featureId,
-        to: c.relationship.targetFeatureId,
-        mechanism: c.relationship.mechanism,
-        condition: c.relationship.condition,
-        claim: c.key,
-        validity: c.validity.status,
-      });
-  }
 
   // Inventory gates every live read, including graph-derived anchors. No arbitrary paths.
   const inventory = historical
@@ -546,7 +514,7 @@ export async function taskContext(
       "Test discovery shortlist was capped at 12 files; unlisted tests may be relevant.",
     );
 
-  // Coalesce exact anchors; keep the highest priority and all known claim references.
+  // Coalesce exact anchors; keep the highest priority.
   const unique = new Map<string, Anchor>();
   for (const a of anchors) {
     const key = `${a.file}:${a.fileHash}:${a.startLine}:${a.endLine}`;
@@ -554,9 +522,6 @@ export async function taskContext(
     if (!prior) unique.set(key, a);
     else {
       prior.rank = Math.max(prior.rank, a.rank);
-      prior.claimIds = [
-        ...new Set([...(prior.claimIds ?? []), ...(a.claimIds ?? [])]),
-      ];
       if (a.node) prior.node = a.node;
     }
   }
@@ -568,31 +533,6 @@ export async function taskContext(
   const reserve = Math.min(550, Math.floor(options.maxBytes * 0.12));
 
   const fits = () => contextBytes(result) <= options.maxBytes - reserve;
-  // Preserve a bounded semantic packet even if caller supplied a very small total budget.
-  while (!fits() && result.features.length) {
-    const f = result.features.at(-1);
-    f.claims.pop();
-    result.omittedClaims++;
-    if (!f.claims.length) result.features.pop();
-    const kept = new Set(
-      result.features.flatMap((f: any) =>
-        f.claims.flatMap((c: any) => [...c.evidence, ...c.context]),
-      ),
-    );
-    for (const id of Object.keys(result.citations))
-      if (!kept.has(id)) delete result.citations[id];
-  }
-  const keptClaims = new Set(
-    result.features.flatMap((f: any) =>
-      f.claims.map((c: any) => `${f.id}/${c.id}`),
-    ),
-  );
-  result.invariants = result.invariants.filter((x: any) =>
-    keptClaims.has(x.claim),
-  );
-  result.executionPaths = result.executionPaths.filter((x: any) =>
-    keptClaims.has(x.claim),
-  );
   // Relationships are atomic budget units. Deduplicate exact captured ranges across
   // proofs before spending the remaining budget on incidental implementation text.
   const proofIds=new Map<string,string>();
@@ -632,7 +572,7 @@ export async function taskContext(
   // A coherent implementation path outranks vocabulary scattered across other files.
   // No novelty bonus for a new file and no task-specific behavioral regexes.
   const tier = (a: Anchor) =>
-    a.claimIds?.length || (a.node && implementationIds.has(a.node.id))
+    a.node && implementationIds.has(a.node.id)
       ? 0
       : a.node && connectedIds.has(a.node.id)
         ? 1
@@ -729,9 +669,7 @@ export async function taskContext(
       checkedAt: source.checkedAt,
       scope: a.node
         ? "symbol"
-        : a.basis.startsWith("claim:")
-          ? "evidence-range"
-          : "matching-lines",
+        : "matching-lines",
       complete: start === a.startLine && end === a.endLine,
       ...(start !== a.startLine || end !== a.endLine
         ? {
@@ -765,18 +703,11 @@ export async function taskContext(
         relatedFiles: [...(testDependencies.get(a.file) ?? [])].slice(0, 3),
         basis: "candidate; not run",
       });
-    if (a.role === "dependency" && a.claimIds?.length)
-      result.dependencyContracts.push({
-        source: excerpt.id,
-        claims: (a.claimIds ?? []).filter((id) => keptClaims.has(id)),
-        qualification: "source candidate",
-      });
     if (!fits()) {
       if (a.role === "test") {
         result.tests.pop();
         result.omitted.tests++;
       }
-      if (a.role === "dependency" && a.claimIds?.length) result.dependencyContracts.pop();
     }
   }
   for (const a of [...unique.values()]
@@ -828,18 +759,6 @@ export async function taskContext(
     missing.add(
       "No relevant test excerpt returned. This does not establish absence of tests; inspect task-specific test coverage.",
     );
-  if (!result.invariants.length)
-    missing.add(
-      "No stored invariant returned; source checks do not establish a complete invariant set.",
-    );
-  if (result.dependencyContracts.some((c: any) => !c.claims.length))
-    missing.add(
-      "Some dependency excerpts have no stored contract interpretation; read their source before relying on behavior.",
-    );
-  if (!result.dependencyContracts.length)
-    missing.add(
-      "No dependency contract excerpt returned; dependency behavior remains an inspection gap.",
-    );
   if (!result.executionPaths.length)
     missing.add(
       "No supported execution-path segment returned. Dynamic handoffs and runtime order are not inferred.",
@@ -855,32 +774,10 @@ export async function taskContext(
   missing.add(
     "No claim of complete task coverage: unspecified dependencies, dynamic behavior and new requirements require selective inspection/testing.",
   );
-  const supportGaps = claims
-    .filter((c: any) => keptClaims.has(c.key))
-    .flatMap((c: any) =>
-      [...c.evidence, ...c.context]
-        .map((id: string) => semantic.citations[id])
-        .filter(
-          (loc: Location) =>
-            loc &&
-            !result.sources.some(
-              (s: Source) =>
-                s.file === loc.file &&
-                s.fileHash === loc.fileHash &&
-                s.startLine <= loc.startLine &&
-                s.endLine >= loc.endLine,
-            ),
-        )
-        .map(
-          (loc: Location) =>
-            `Supporting range not fully inspected: ${loc.file}:${loc.startLine}-${loc.endLine}.`,
-        ),
-    );
   const orderedMissing = new Set([
     ...(result.omitted.relationshipReasons.budget?["Complete relationship proofs exceeded the remaining budget; omitted paths were not returned with partial evidence."]:[]),
     ...(result.omitted.relationshipReasons.scope?["Relationship proof requires files outside the requested scope; scope was not expanded."]:[]),
     ...(result.omitted.relationshipReasons.stale?["A relationship proof or endpoint could not be verified against current captured source."]:[]),
-    ...supportGaps.slice(0, 2),
     ...[...missing].filter((s) => !s.startsWith("Budget omitted")).slice(0, 5),
   ]);
   for (const text of orderedMissing) {
@@ -906,18 +803,14 @@ export async function taskContext(
     return {
       schemaVersion: 3,
       maxBytes: options.maxBytes,
-      features: [],
-      citations: {},
       sources: [],
       executionPaths: [],
       relationshipEvidence: [],
-      dependencyContracts: [],
-      invariants: [],
       tests: [],
       qualification:
-        "Stored interpretations and static source are not proof of runtime behavior.",
+        "Static source is not proof of runtime behavior.",
       missingContext: [
-        "Budget too small for qualified task context. Increase maxBytes or use mode=orientation.",
+        "Budget too small for qualified task context. Increase maxBytes.",
       ],
     };
   return result;

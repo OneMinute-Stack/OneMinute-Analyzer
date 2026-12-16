@@ -1,5 +1,5 @@
 // Explicit native CLI acceptance test. Uses scripted loopback responses, never external inference.
-// Run after npm run build: node tests/provider-runtime.mjs [codex|claude] [routine|contribute|invalid] [watch]
+// Run after npm run build: node tests/provider-runtime.mjs [codex|claude] [routine|graph|invalid] [watch]
 import fs from "node:fs/promises";
 import path from "node:path";
 import os from "node:os";
@@ -108,7 +108,7 @@ const server = http.createServer(async (req, res) => {
         "../node_modules/tsx/dist/loader.mjs",
         import.meta.url,
       ).href;
-      const script = `import {readFile} from 'node:fs/promises';import {createHash} from 'node:crypto';import {NavigatorQueries} from ${JSON.stringify(module)};const root=${JSON.stringify(root)};const text=await readFile(root+'/service.ts');const q=new NavigatorQueries(root);try{const result=await q.call('oma_knowledge_contribute',{expectedWorkspaceRoot:root,statement:'Retries retain the original operation identity for the caller.',evidence:[{file:'service.ts',fileHash:${scenario === "invalid" ? "'0'.repeat(64)" : "createHash('sha256').update(text).digest('hex')"},startLine:1,endLine:2}]});console.log(JSON.stringify(result));}finally{q.close();}`;
+      const script = `import {NavigatorQueries} from ${JSON.stringify(module)};const root=${JSON.stringify(root)};const q=new NavigatorQueries(root);try{const result=await q.call(${JSON.stringify(scenario === "invalid" ? "oma_knowledge_contribute" : "oma_search")},{expectedWorkspaceRoot:root,query:'retries'});console.log(JSON.stringify(result));}finally{q.close();}`;
       command = [
         process.execPath,
         "--import",
@@ -442,17 +442,7 @@ try {
     );
     assert.notEqual(record.data.type, "agent-token-usage");
   }
-  if (scenario === "contribute" || scenario === "invalid") {
-    const knowledge = new Database(
-      path.join(root, ".oneminute/knowledge.sqlite"),
-      { readonly: true },
-    );
-    assert.equal(
-      knowledge.prepare("SELECT COUNT(*) n FROM semantic_versions").get().n,
-      scenario === "invalid" ? 0 : 1,
-    );
-    knowledge.close();
-  }
+  await assert.rejects(fs.stat(path.join(root, ".oneminute/knowledge.sqlite")), {code:"ENOENT"});
 } finally {
   collector?.kill("SIGTERM");
   server.closeAllConnections();
